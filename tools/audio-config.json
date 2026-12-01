@@ -1,0 +1,10 @@
+{
+  "_info": "Suara per peran: M = pria, W = wanita, N = narator. Format 'mesin:nama-suara'. Mesin: kokoro (open source, offline), edge (Microsoft Neural, gratis tanpa key), google (Google Cloud TTS, butuh GOOGLE_TTS_API_KEY). Lihat README bagian Audio listening.",
+  "voices": {
+    "M": "kokoro:am_michael",
+    "W": "kokoro:af_heart",
+    "N": "kokoro:am_fenrir"
+  },
+  "speed": 1.0,
+  "bitrate": "48k"
+}

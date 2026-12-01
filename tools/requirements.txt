@@ -1,0 +1,5 @@
+# Untuk tools/generate_audio.py. Juga butuh ffmpeg terpasang di sistem.
+kokoro-onnx>=0.4
+soundfile
+numpy
+edge-tts>=6.1
