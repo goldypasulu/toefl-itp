@@ -107,7 +107,10 @@ window.TOEFL_CONFIG = { dataUrl: ["data/bank-soal.json", "data/paket-2.csv"] };
 | `question` | Pertanyaan. Structure: rumpang ditulis `____`. Written Expression: tandai 4 bagian bergaris dengan `{A|teks}` … `{D|teks}`, kolom a-d boleh kosong |
 | `a` `b` `c` `d` | Pilihan jawaban |
 | `answer` | Kunci: A, B, C, atau D |
-| `explanation` | Pembahasan |
+| `explanation` | Pembahasan: mengapa kunci jawaban benar |
+| `fix` | Opsional. Perbaikan bagian yang salah (Written Expression), misalnya `student` |
+| `why_a` … `why_d` | Opsional. Mengapa pilihan itu salah. Pengguna melihat alasan untuk pilihan yang ia jawab, pilihan lain bisa dibuka. Kolom kunci jawaban dikosongkan |
+| `concept` | Opsional. Konsep yang diuji, misalnya `Determiner + noun tunggal` |
 
 Satu tryout penuh butuh 30 (LA) + 8 (LB) + 12 (LC) + 15 (S) + 25 (W) + 50 (R) = 140 soal. Paket yang belum lengkap tetap bisa dipakai; waktu dan skornya diskalakan.
 

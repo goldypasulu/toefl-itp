@@ -39,7 +39,7 @@ const CONV = {
 };
 const conv = (sec, c, t) => t ? CONV[sec][Math.round(c / t * SECS[sec].n)] : null;
 const totalOf = (l, s, r) => Math.min(677, Math.max(310, Math.round((l + s + r) * 10 / 3)));
-const FIELDS = ['type', 'id', 'paket', 'part', 'group', 'title', 'content', 'question', 'a', 'b', 'c', 'd', 'answer', 'explanation'];
+const FIELDS = ['type', 'id', 'paket', 'part', 'group', 'title', 'content', 'question', 'a', 'b', 'c', 'd', 'answer', 'explanation', 'fix', 'concept', 'why_a', 'why_b', 'why_c', 'why_d'];
 const ROLE = { M: 'Man', W: 'Woman', N: 'Narrator' };
 
 /* ---------- bank soal ---------- */
@@ -96,7 +96,7 @@ function normalize(rows) {
     }
     if (!ans || !'ABCD'.includes(ans)) { warnings.push(`${where}: kunci jawaban kosong atau bukan A-D, soal dilewati`); return; }
     if (opts.filter(Boolean).length < 2) { warnings.push(`${where}: pilihan jawaban kurang dari 2, soal dilewati`); return; }
-    qs.push({ id, part: p, paket, group: String(r.group || ''), content: String(r.content || ''), question, opts, answer: ans, expl: String(r.explanation || '') });
+    qs.push({ id, part: p, paket, group: String(r.group || ''), content: String(r.content || ''), question, opts, answer: ans, expl: String(r.explanation || ''), fix: String(r.fix || ''), concept: String(r.concept || ''), why: ['a', 'b', 'c', 'd'].map(k => String(r['why_' + k] || '')) });
     order.push(['q', id]);
   });
   qs.forEach(q => { if (q.group && !groups[q.group]) { warnings.push(`${q.id}: grup "${q.group}" tidak ditemukan`); q.group = ''; } });
@@ -137,10 +137,10 @@ function unitsOf(part, paket) {
 function rowsFromBank() {
   const g = BANK.groups, qm = new Map(BANK.qs.map(q => [q.id, q]));
   return BANK.order.map(([k, id]) => {
-    if (k === 'g') { const x = g[id]; return x && { type: 'group', id, paket: x.paket, part: x.part, group: '', title: x.title, content: x.content, question: '', a: '', b: '', c: '', d: '', answer: '', explanation: '' }; }
+    if (k === 'g') { const x = g[id]; return x && { type: 'group', id, paket: x.paket, part: x.part, group: '', title: x.title, content: x.content, question: '', a: '', b: '', c: '', d: '', answer: '', explanation: '', fix: '', concept: '', why_a: '', why_b: '', why_c: '', why_d: '' }; }
     const q = qm.get(id); if (!q) return null;
     const we = q.part === 'W';
-    return { type: 'question', id, paket: q.paket, part: q.part, group: q.group, title: '', content: q.content, question: q.question, a: we ? '' : q.opts[0], b: we ? '' : q.opts[1], c: we ? '' : q.opts[2], d: we ? '' : q.opts[3], answer: q.answer, explanation: q.expl };
+    return { type: 'question', id, paket: q.paket, part: q.part, group: q.group, title: '', content: q.content, question: q.question, a: we ? '' : q.opts[0], b: we ? '' : q.opts[1], c: we ? '' : q.opts[2], d: we ? '' : q.opts[3], answer: q.answer, explanation: q.expl, fix: q.fix, concept: q.concept, why_a: q.why[0], why_b: q.why[1], why_c: q.why[2], why_d: q.why[3] };
   }).filter(Boolean);
 }
 const toCSV = rows => [FIELDS.join(',')].concat(rows.map(r => FIELDS.map(f => { const v = String(r[f] ?? ''); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','))).join('\r\n');
@@ -514,7 +514,7 @@ function qBodyHTML(q, reveal, userAns) {
   const L = isL(q);
   let html = '';
   if (q.part === 'S') html += `<div class="qtext">${esc(q.question).replace(/_{2,}/g, '<span style="display:inline-block;min-width:4em;border-bottom:2px solid currentColor"></span>')}</div>`;
-  else if (q.part === 'W') html += `<div class="qtext we">${esc(q.question).replace(/\{([A-D])\|([^}]*)\}/g, '<u>$2</u><sup>$1</sup>')}</div>`;
+  else if (q.part === 'W') html += `<div class="qtext we">${esc(q.question).replace(/\{([A-D])\|([^}]*)\}/g, '<u>$2</u><sup>$1</sup>')}</div><p class="small muted qhint">Pilih bagian bergaris bawah yang salah.</p>`;
   else if (!L) html += `<div class="qtext">${esc(q.question)}</div>`;
   html += `<ul class="opts" role="list">${q.opts.map((o, i) => {
     const k = 'ABCD'[i]; if (!o && q.part !== 'W') return '';
@@ -525,10 +525,20 @@ function qBodyHTML(q, reveal, userAns) {
   }).join('')}</ul>`;
   return html;
 }
+// Pembahasan: vonis, alasan jawaban benar, perbaikan (Written Expression), mengapa jawabanmu salah, pilihan lain, konsep.
 function explHTML(q, userAns) {
-  const right = userAns === q.answer;
-  return `<div class="expl"><p>${userAns ? (right ? '<span class="verdict-ok">Benar.</span>' : `<span class="verdict-bad">Belum tepat.</span> Jawabanmu ${userAns}.`) : '<span class="verdict-bad">Tidak dijawab.</span>'} Jawaban benar: <b>${q.answer}</b>${q.opts['ABCD'.indexOf(q.answer)] ? ` (${esc(q.opts['ABCD'.indexOf(q.answer)])})` : ''}</p>
-    ${q.expl ? `<p style="margin:0"><b>Pembahasan.</b> ${esc(q.expl)}</p>` : '<p class="muted" style="margin:0">Belum ada pembahasan untuk soal ini.</p>'}</div>`;
+  const ai = 'ABCD'.indexOf(q.answer), right = userAns === q.answer;
+  const optTxt = k => { const o = q.opts['ABCD'.indexOf(k)]; return o ? ` <span class="muted">(${esc(o)})</span>` : ''; };
+  const why = k => (q.why || [])['ABCD'.indexOf(k)] || '';
+  const others = 'ABCD'.split('').filter(k => k !== q.answer && k !== userAns && why(k));
+  return `<div class="expl">
+    <p class="vline">${right ? '<span class="verdict-ok">Benar</span>' : userAns ? '<span class="verdict-bad">Belum tepat</span>' : '<span class="verdict-bad">Tidak dijawab</span>'} — jawabannya <b>${q.answer}</b>${q.part === 'W' ? '' : optTxt(q.answer)}</p>
+    ${q.expl ? `<p>${esc(q.expl)}</p>` : '<p class="muted">Belum ada pembahasan untuk soal ini.</p>'}
+    ${q.fix ? `<p><b>Perbaikan:</b> ${esc(q.fix)}</p>` : ''}
+    ${userAns && !right && why(userAns) ? `<p class="whybad"><b>Mengapa ${userAns} salah:</b> ${esc(why(userAns))}</p>` : ''}
+    ${others.length ? `<details class="others"><summary>${userAns && !right ? 'Mengapa pilihan lain juga salah' : 'Mengapa pilihan lain salah'}</summary>${others.map(k => `<p><b>${k}</b>${q.part === 'W' ? optTxt(k) : ''}: ${esc(why(k))}</p>`).join('')}</details>` : ''}
+    ${q.concept ? `<p class="concept"><b>Konsep:</b> ${esc(q.concept)}</p>` : ''}
+  </div>`;
 }
 function vSession() {
   if (!S) { go('beranda'); return; }
@@ -718,7 +728,7 @@ function renderReview(items, ans) {
       ${q.part === 'LA' ? `<details><summary>Transkrip</summary>${canAudio() ? `<button class="btn ghost" data-play-q="${esc(q.id)}" style="margin:8px 0">Putar audio</button>` : ''}<div class="transcript">${transcriptHTML(q.content)}</div></details>` : ''}
       ${qtext}
       <ol>${q.opts.map((o, j) => { const k = 'ABCD'[j]; return `<li class="${k === q.answer ? 'k' : k === ans[q.id] ? 'x' : ''}">${k}. ${esc(o)}${k === q.answer ? ' (kunci)' : ''}${k === ans[q.id] ? ' ← jawabanmu' : ''}</li>`; }).join('')}</ol>
-      ${q.expl ? `<div class="expl"><b>Pembahasan.</b> ${esc(q.expl)}</div>` : ''}</div>`;
+      ${explHTML(q, ans[q.id])}</div>`;
   });
   $('#rv').innerHTML = html || '<p class="muted">Tidak ada soal di filter ini.</p>';
   $$('[data-play-g]').forEach(b => b.onclick = () => TTS.speak(parseScript(BANK.groups[b.dataset.playG].content)));
@@ -837,7 +847,10 @@ const GUIDE = `
 <tr><td><code>question</code></td><td>Pertanyaan. Structure: tulis rumpang sebagai <code>____</code>. Written Expression: tandai 4 bagian bergaris dengan <code>{A|teks}</code> sampai <code>{D|teks}</code>; kolom a-d boleh kosong.</td></tr>
 <tr><td><code>a</code> <code>b</code> <code>c</code> <code>d</code></td><td>Pilihan jawaban.</td></tr>
 <tr><td><code>answer</code></td><td>Kunci: A, B, C, atau D.</td></tr>
-<tr><td><code>explanation</code></td><td>Pembahasan yang muncul setelah menjawab.</td></tr>
+<tr><td><code>explanation</code></td><td>Pembahasan: mengapa kunci jawaban benar.</td></tr>
+<tr><td><code>fix</code></td><td>Opsional. Perbaikan bagian yang salah (Written Expression), misalnya <code>student</code>.</td></tr>
+<tr><td><code>why_a</code> … <code>why_d</code></td><td>Opsional. Mengapa pilihan itu salah. Yang muncul adalah alasan untuk jawaban yang dipilih pengguna. Kolom untuk kunci jawaban dikosongkan.</td></tr>
+<tr><td><code>concept</code></td><td>Opsional. Konsep atau pola yang diuji, misalnya <code>Determiner + noun tunggal</code>.</td></tr>
 </tbody></table></div>
 <p class="small">Contoh Written Expression: <code>The {A|scientists} who {B|studies} volcanoes {C|are called} {D|volcanologists}.</code> dengan answer <code>B</code>.</p>`;
 

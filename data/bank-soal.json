@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Bank Soal TOEFL ITP - Starter",
-  "version": "1.0",
+  "version": "1.1",
   "note": "Soal latihan orisinal bergaya TOEFL ITP. Bukan soal resmi ETS."
  },
  "items": [
@@ -19,7 +19,13 @@
    "c": "Many students are studying for exams.",
    "d": "The library is always this crowded.",
    "answer": "C",
-   "explanation": "Pria menjelaskan alasan perpustakaan ramai: ujian akhir dimulai minggu depan, jadi banyak mahasiswa sedang belajar. Ini soal implikasi (implied meaning)."
+   "explanation": "Pria menjelaskan alasan perpustakaan ramai: ujian akhir dimulai minggu depan, jadi banyak mahasiswa sedang belajar. Ini soal implikasi (implied meaning).",
+   "fix": "",
+   "concept": "Implied meaning (alasan tersirat)",
+   "why_a": "Tidak ada yang menyebut perpustakaan akan tutup. \"Next week\" adalah waktu ujian dimulai.",
+   "why_b": "Pria tidak bilang dirinya sudah selesai ujian. Ujian justru baru dimulai minggu depan.",
+   "why_c": "",
+   "why_d": "Wanita heran (\"can't believe\"), artinya perpustakaan biasanya tidak seramai ini."
   },
   {
    "type": "question",
@@ -35,7 +41,13 @@
    "c": "She has done very little of the reading.",
    "d": "She started the reading a long time ago.",
    "answer": "C",
-   "explanation": "\"Barely started\" berarti baru sedikit sekali dikerjakan. Hati-hati: \"barely\" bermakna negatif (hampir tidak)."
+   "explanation": "\"Barely started\" berarti baru sedikit sekali dikerjakan. Hati-hati: \"barely\" bermakna negatif (hampir tidak).",
+   "fix": "",
+   "concept": "Kata negatif \"barely\"",
+   "why_a": "Kebalikannya: \"barely started\" berarti baru mulai sedikit, bukan hampir selesai.",
+   "why_b": "Tidak ada yang menyebut buku hilang.",
+   "why_c": "",
+   "why_d": "\"Barely started\" berarti baru saja mulai, bukan sudah lama."
   },
   {
    "type": "question",
@@ -51,7 +63,13 @@
    "c": "Lower the volume of the music.",
    "d": "Turn the music up.",
    "answer": "C",
-   "explanation": "Jawaban \"Not at all\" atas pertanyaan \"Would you mind...?\" artinya \"saya tidak keberatan\", jadi ia akan mengecilkan musik. Ini jebakan klasik TOEFL."
+   "explanation": "Jawaban \"Not at all\" atas pertanyaan \"Would you mind...?\" artinya \"saya tidak keberatan\", jadi ia akan mengecilkan musik. Ini jebakan klasik TOEFL.",
+   "fix": "",
+   "concept": "Would you mind...? Not at all = bersedia",
+   "why_a": "Wanita hanya minta musik dikecilkan, bukan minta dibantu belajar.",
+   "why_b": "Tidak ada permintaan agar pria keluar ruangan.",
+   "why_c": "",
+   "why_d": "Jebakan: \"Not at all\" terdengar negatif, padahal artinya \"tidak keberatan\", jadi ia akan mengecilkan, bukan membesarkan volume."
   },
   {
    "type": "question",
@@ -67,7 +85,13 @@
    "c": "The bus is usually on time.",
    "d": "The subway would have been a better choice.",
    "answer": "D",
-   "explanation": "\"Should have + V3\" menyatakan saran tentang masa lalu: seharusnya ia naik subway (kereta bawah tanah)."
+   "explanation": "\"Should have + V3\" menyatakan saran tentang masa lalu: seharusnya ia naik subway (kereta bawah tanah).",
+   "fix": "",
+   "concept": "Should have + V3 (saran tentang masa lalu)",
+   "why_a": "Wanita menyarankan subway, bukan membeli mobil.",
+   "why_b": "Wanita tidak bercerita tentang kelasnya sendiri.",
+   "why_c": "Tidak ada informasi bus biasanya tepat waktu. Yang dibahas hanya keterlambatan pagi ini.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -83,7 +107,13 @@
    "c": "The post office sells medicine.",
    "d": "He doesn't know where a pharmacy is.",
    "answer": "A",
-   "explanation": "\"Get a prescription filled\" = menebus resep. Pria menunjukkan apotek di seberang kantor pos."
+   "explanation": "\"Get a prescription filled\" = menebus resep. Pria menunjukkan apotek di seberang kantor pos.",
+   "fix": "",
+   "concept": "Get a prescription filled = menebus resep",
+   "why_a": "",
+   "why_b": "Pria tidak menyebut apotek tutup.",
+   "why_c": "Kantor pos hanya patokan lokasi, bukan tempat membeli obat.",
+   "why_d": "Pria justru tahu persis lokasinya (right across from the post office)."
   },
   {
    "type": "question",
@@ -99,7 +129,13 @@
    "c": "Taking another chemistry course.",
    "d": "Asking the chemistry professor for help.",
    "answer": "B",
-   "explanation": "Pola \"Why don't you...?\" adalah saran. Wanita menyarankan bicara dulu dengan dosen pembimbing akademik (advisor)."
+   "explanation": "Pola \"Why don't you...?\" adalah saran. Wanita menyarankan bicara dulu dengan dosen pembimbing akademik (advisor).",
+   "fix": "",
+   "concept": "Why don't you...? = saran",
+   "why_a": "Wanita menyarankan bicara dulu (first), bukan langsung mundur dari mata kuliah.",
+   "why_b": "",
+   "why_c": "Tidak ada saran mengambil mata kuliah kimia lain.",
+   "why_d": "Yang disarankan adalah advisor (pembimbing akademik), bukan dosen kimia."
   },
   {
    "type": "question",
@@ -115,7 +151,13 @@
    "c": "Looking for a cheaper apartment.",
    "d": "Living with someone to split the rent.",
    "answer": "D",
-   "explanation": "\"Out of my price range\" = terlalu mahal. Pria menyarankan mencari teman sekamar agar biaya sewa dibagi."
+   "explanation": "\"Out of my price range\" = terlalu mahal. Pria menyarankan mencari teman sekamar agar biaya sewa dibagi.",
+   "fix": "",
+   "concept": "Share the cost = berbagi biaya",
+   "why_a": "Pria tidak menyebut menawar ke pemilik.",
+   "why_b": "Tidak ada saran tetap di apartemen lama.",
+   "why_c": "Pria tidak menyarankan mencari apartemen lain, tapi tetap di apartemen ini dengan teman sekamar.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -131,7 +173,13 @@
    "c": "She did very well on the exam.",
    "d": "She hasn't taken the exam yet.",
    "answer": "C",
-   "explanation": "\"Couldn't have done any better\" = hasilnya sudah maksimal, artinya sangat baik. Negatif + perbandingan = makna positif kuat."
+   "explanation": "\"Couldn't have done any better\" = hasilnya sudah maksimal, artinya sangat baik. Negatif + perbandingan = makna positif kuat.",
+   "fix": "",
+   "concept": "Negatif + comparative = sangat positif",
+   "why_a": "Jebakan kata negatif \"couldn't\". Maknanya justru hasilnya maksimal.",
+   "why_b": "Wanita hanya bicara tentang hasilnya sendiri, bukan semua orang.",
+   "why_c": "",
+   "why_d": "\"Couldn't have done\" berbicara tentang ujian yang sudah dikerjakan."
   },
   {
    "type": "question",
@@ -147,7 +195,13 @@
    "c": "He doesn't need anything.",
    "d": "He would like the woman to buy some notebooks for him.",
    "answer": "D",
-   "explanation": "\"I could use...\" = saya butuh/mau. Pria meminta wanita membelikan beberapa buku catatan."
+   "explanation": "\"I could use...\" = saya butuh/mau. Pria meminta wanita membelikan beberapa buku catatan.",
+   "fix": "",
+   "concept": "I could use... = saya butuh",
+   "why_a": "Pria tidak berencana pergi sendiri. Ia menitip ke wanita.",
+   "why_b": "Ia justru butuh buku catatan, artinya belum punya.",
+   "why_c": "\"Now that you mention it\" berarti ia baru ingat sedang butuh sesuatu.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -163,7 +217,13 @@
    "c": "She didn't attend the lecture.",
    "d": "She agrees with the man.",
    "answer": "D",
-   "explanation": "Idiom \"You can say that again\" berarti \"setuju sekali\", bukan meminta mengulang."
+   "explanation": "Idiom \"You can say that again\" berarti \"setuju sekali\", bukan meminta mengulang.",
+   "fix": "",
+   "concept": "You can say that again = sangat setuju",
+   "why_a": "Wanita setuju kuliahnya sulit diikuti, bukan mudah.",
+   "why_b": "Jebakan makna harfiah: ungkapan ini tidak berarti \"ulangi\".",
+   "why_c": "Wanita bisa menilai kuliahnya, jadi ia hadir.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -179,7 +239,13 @@
    "c": "He didn't get the job.",
    "d": "He decided not to apply.",
    "answer": "A",
-   "explanation": "\"Make up one's mind\" = memutuskan. Pihak museum belum memutuskan."
+   "explanation": "\"Make up one's mind\" = memutuskan. Pihak museum belum memutuskan.",
+   "fix": "",
+   "concept": "Make up one's mind = memutuskan",
+   "why_a": "",
+   "why_b": "Ia belum tahu diterima atau tidak, jadi belum mulai bekerja.",
+   "why_c": "Belum ada keputusan, jadi belum pasti ditolak.",
+   "why_d": "Ia sudah melamar dan sedang menunggu keputusan."
   },
   {
    "type": "question",
@@ -195,7 +261,13 @@
    "c": "Resting outside for a while.",
    "d": "Going to sleep early.",
    "answer": "C",
-   "explanation": "\"Why not...?\" = saran. Istirahat dan menghirup udara segar artinya keluar sebentar."
+   "explanation": "\"Why not...?\" = saran. Istirahat dan menghirup udara segar artinya keluar sebentar.",
+   "fix": "",
+   "concept": "Why not...? = saran",
+   "why_a": "Wanita menyarankan istirahat, bukan belajar lebih lama.",
+   "why_b": "\"Fresh air\" berarti keluar ruangan, bukan sekadar membuka jendela.",
+   "why_c": "",
+   "why_d": "Wanita menyarankan istirahat sebentar, bukan tidur."
   },
   {
    "type": "question",
@@ -211,7 +283,13 @@
    "c": "Moving to another dorm.",
    "d": "Buying a new heater.",
    "answer": "B",
-   "explanation": "\"You'd better...\" = sebaiknya. Pria menyarankan melapor ke bagian perawatan (maintenance)."
+   "explanation": "\"You'd better...\" = sebaiknya. Pria menyarankan melapor ke bagian perawatan (maintenance).",
+   "fix": "",
+   "concept": "You'd better... = saran kuat",
+   "why_a": "Tidak ada saran memakai baju hangat.",
+   "why_b": "",
+   "why_c": "Tidak ada saran pindah asrama.",
+   "why_d": "Saran pria adalah memanggil maintenance untuk memperbaiki, bukan membeli pemanas."
   },
   {
    "type": "question",
@@ -227,7 +305,13 @@
    "c": "She can't attend the concert.",
    "d": "She will go to the concert.",
    "answer": "C",
-   "explanation": "\"I wish I could\" menyatakan kenyataan sebaliknya: ia tidak bisa datang karena harus lembur."
+   "explanation": "\"I wish I could\" menyatakan kenyataan sebaliknya: ia tidak bisa datang karena harus lembur.",
+   "fix": "",
+   "concept": "I wish I could, but... = penolakan halus",
+   "why_a": "Ia bekerja lembur, tapi tidak disebut bekerja di gedung konser.",
+   "why_b": "\"I wish I could\" menunjukkan ia sebenarnya ingin datang.",
+   "why_c": "",
+   "why_d": "Kata \"but I have to work late\" berarti ia tidak bisa datang."
   },
   {
    "type": "question",
@@ -243,7 +327,13 @@
    "c": "The professor canceled the paper.",
    "d": "The deadline has been postponed.",
    "answer": "D",
-   "explanation": "\"Push back\" = mengundur/menunda. Tenggatnya diundur satu minggu."
+   "explanation": "\"Push back\" = mengundur/menunda. Tenggatnya diundur satu minggu.",
+   "fix": "",
+   "concept": "Push back = menunda",
+   "why_a": "\"Push back\" berarti dimundurkan, bukan dimajukan.",
+   "why_b": "\"Actually\" mengoreksi info wanita: bukan Senin lagi.",
+   "why_c": "Tugasnya masih ada, hanya tenggatnya diundur.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -259,7 +349,13 @@
    "c": "She will lend him the money on Friday.",
    "d": "She doesn't have enough money to lend.",
    "answer": "D",
-   "explanation": "\"Short\" di sini berarti kekurangan uang (short of money), bukan pendek. Jebakan makna ganda."
+   "explanation": "\"Short\" di sini berarti kekurangan uang (short of money), bukan pendek. Jebakan makna ganda.",
+   "fix": "",
+   "concept": "Short (of money) = kekurangan uang",
+   "why_a": "Tidak ada pembicaraan tentang uang yang dipinjam sebelumnya.",
+   "why_b": "Jebakan makna harfiah: \"short\" di sini bukan tinggi badan.",
+   "why_c": "Ia menolak secara halus, tidak berjanji meminjamkan pada hari Jumat.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -275,7 +371,13 @@
    "c": "Seasoning the soup.",
    "d": "Heating the soup.",
    "answer": "C",
-   "explanation": "\"Bland\" = hambar. Menambahkan garam dan merica artinya memberi bumbu (season)."
+   "explanation": "\"Bland\" = hambar. Menambahkan garam dan merica artinya memberi bumbu (season).",
+   "fix": "",
+   "concept": "Bland = hambar; seasoning = bumbu",
+   "why_a": "Air membuat sup makin hambar, dan tidak disebut pria.",
+   "why_b": "Pria tidak menyarankan memesan makanan lain.",
+   "why_c": "",
+   "why_d": "Masalahnya rasa, bukan suhu."
   },
   {
    "type": "question",
@@ -291,7 +393,13 @@
    "c": "She borrowed the calculator.",
    "d": "She saw it in the classroom.",
    "answer": "B",
-   "explanation": "Pertanyaan balik wanita mengandung saran/dugaan: kalkulatornya mungkin ada di tas punggung."
+   "explanation": "Pertanyaan balik wanita mengandung saran/dugaan: kalkulatornya mungkin ada di tas punggung.",
+   "fix": "",
+   "concept": "Saran dalam bentuk pertanyaan",
+   "why_a": "Wanita menyarankan mencari dulu, bukan membeli baru.",
+   "why_b": "",
+   "why_c": "Tidak ada indikasi wanita meminjamnya.",
+   "why_d": "Wanita tidak menyebut kelas. Ia menebak tas punggung."
   },
   {
    "type": "question",
@@ -307,7 +415,13 @@
    "c": "He will see Jim on Saturday.",
    "d": "Jim is a very reliable person.",
    "answer": "A",
-   "explanation": "Idiom \"I'll believe it when I see it\" menunjukkan keraguan: pria tidak yakin Jim akan benar-benar membantu."
+   "explanation": "Idiom \"I'll believe it when I see it\" menunjukkan keraguan: pria tidak yakin Jim akan benar-benar membantu.",
+   "fix": "",
+   "concept": "I'll believe it when I see it = ragu",
+   "why_a": "",
+   "why_b": "Pindahan baru Sabtu nanti, jadi Jim belum membantu.",
+   "why_c": "Jebakan makna harfiah \"see\". Pria meragukan, bukan berencana bertemu.",
+   "why_d": "Ungkapan ini justru menunjukkan Jim kurang bisa diandalkan."
   },
   {
    "type": "question",
@@ -323,7 +437,13 @@
    "c": "The woman is going to lunch.",
    "d": "It is already past two o'clock.",
    "answer": "D",
-   "explanation": "Wanita memakai bentuk lampau \"stopped\", jadi sekarang sudah lewat pukul dua dan makan siang sudah selesai."
+   "explanation": "Wanita memakai bentuk lampau \"stopped\", jadi sekarang sudah lewat pukul dua dan makan siang sudah selesai.",
+   "fix": "",
+   "concept": "Inferensi waktu",
+   "why_a": "Jam dua adalah jam berhenti, bukan jam buka.",
+   "why_b": "Makan siang sudah selesai, bukan akan dimulai.",
+   "why_c": "Yang bertanya soal makan siang adalah pria, bukan wanita.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -339,7 +459,13 @@
    "c": "The woman should have saved a copy.",
    "d": "The essay wasn't important.",
    "answer": "C",
-   "explanation": "Pertanyaan negatif \"Didn't you...?\" menyiratkan bahwa seharusnya wanita menyimpan salinan cadangan."
+   "explanation": "Pertanyaan negatif \"Didn't you...?\" menyiratkan bahwa seharusnya wanita menyimpan salinan cadangan.",
+   "fix": "",
+   "concept": "Didn't you...? = kritik halus",
+   "why_a": "Pria tidak menawarkan memperbaiki komputer.",
+   "why_b": "Tidak ada info esai pria juga hilang.",
+   "why_c": "",
+   "why_d": "Pria tidak menilai esainya. Ia menyiratkan wanita seharusnya membuat cadangan."
   },
   {
    "type": "question",
@@ -355,7 +481,13 @@
    "c": "She will order the book.",
    "d": "The assignment is a lot of work.",
    "answer": "D",
-   "explanation": "Idiom \"a tall order\" = tugas yang berat/sulit dipenuhi. Jangan terkecoh kata \"order\"."
+   "explanation": "Idiom \"a tall order\" = tugas yang berat/sulit dipenuhi. Jangan terkecoh kata \"order\".",
+   "fix": "",
+   "concept": "A tall order = tugas berat",
+   "why_a": "Ungkapan ini justru berarti tugasnya berat.",
+   "why_b": "Tidak ada info ia sudah membaca.",
+   "why_c": "Jebakan kata \"order\": bukan memesan buku.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -371,7 +503,13 @@
    "c": "He has other plans.",
    "d": "He doesn't like the beach.",
    "answer": "B",
-   "explanation": "\"If the weather holds up\" = kalau cuacanya tetap bagus. Ia mau pergi dengan syarat itu."
+   "explanation": "\"If the weather holds up\" = kalau cuacanya tetap bagus. Ia mau pergi dengan syarat itu.",
+   "fix": "",
+   "concept": "Syarat: if the weather holds up",
+   "why_a": "\"Holds up\" berarti cuaca tetap baik. Ia tidak meramal cuaca buruk.",
+   "why_b": "",
+   "why_c": "Ia bilang \"I'd love to\", jadi tidak ada rencana lain.",
+   "why_d": "\"I'd love to\" menunjukkan ia suka ke pantai."
   },
   {
    "type": "question",
@@ -387,7 +525,13 @@
    "c": "Trying both subjects before choosing.",
    "d": "Asking a professor to decide.",
    "answer": "C",
-   "explanation": "Wanita menyarankan mengambil mata kuliah pengantar di kedua bidang sebelum memutuskan."
+   "explanation": "Wanita menyarankan mengambil mata kuliah pengantar di kedua bidang sebelum memutuskan.",
+   "fix": "",
+   "concept": "Why not...? = saran",
+   "why_a": "Wanita tidak memilihkan biologi.",
+   "why_b": "Ia menyarankan mencoba kursus dasar dulu, bukan mengambil dua jurusan.",
+   "why_c": "",
+   "why_d": "Wanita menyarankan pria mencoba sendiri, bukan minta profesor memutuskan."
   },
   {
    "type": "question",
@@ -403,7 +547,13 @@
    "c": "The registration office is closed.",
    "d": "He waited in line too.",
    "answer": "A",
-   "explanation": "\"Could have + V3\" = sebenarnya bisa (tapi tidak dilakukan). Pendaftaran daring adalah pilihan lain."
+   "explanation": "\"Could have + V3\" = sebenarnya bisa (tapi tidak dilakukan). Pendaftaran daring adalah pilihan lain.",
+   "fix": "",
+   "concept": "Could have + V3 = pilihan yang tidak diambil",
+   "why_a": "",
+   "why_b": "Tidak ada info pendaftaran sudah berakhir.",
+   "why_c": "Antrean panjang menunjukkan kantornya buka.",
+   "why_d": "Pria tidak bercerita ikut antre."
   },
   {
    "type": "question",
@@ -419,7 +569,13 @@
    "c": "She didn't go to the play.",
    "d": "She expected the play to be excellent.",
    "answer": "B",
-   "explanation": "\"Better than I expected\" = di luar dugaan, lebih bagus. Artinya ia terkejut secara positif."
+   "explanation": "\"Better than I expected\" = di luar dugaan, lebih bagus. Artinya ia terkejut secara positif.",
+   "fix": "",
+   "concept": "Better than I expected = kejutan positif",
+   "why_a": "\"Better than expected\" berarti ternyata bagus, bukan membosankan.",
+   "why_b": "",
+   "why_c": "Ia bisa menilai drama itu, jadi ia menonton.",
+   "why_d": "Harapannya justru rendah, lalu ternyata lebih baik."
   },
   {
    "type": "question",
@@ -435,7 +591,13 @@
    "c": "He wants her to mail some letters.",
    "d": "He didn't receive any letters.",
    "answer": "B",
-   "explanation": "Pria menolak tawaran karena suratnya sudah dikirim tadi pagi."
+   "explanation": "Pria menolak tawaran karena suratnya sudah dikirim tadi pagi.",
+   "fix": "",
+   "concept": "Penolakan tawaran",
+   "why_a": "Pria tidak berencana ke kantor pos.",
+   "why_b": "",
+   "why_c": "\"Thanks, but...\" adalah penolakan karena suratnya sudah dikirim.",
+   "why_d": "Ia mengirim surat, bukan menerima."
   },
   {
    "type": "question",
@@ -451,7 +613,13 @@
    "c": "The professor has gone home.",
    "d": "She will give the report to the professor.",
    "answer": "A",
-   "explanation": "Profesor hanya keluar sebentar dan akan kembali beberapa menit lagi, jadi pria sebaiknya menunggu."
+   "explanation": "Profesor hanya keluar sebentar dan akan kembali beberapa menit lagi, jadi pria sebaiknya menunggu.",
+   "fix": "",
+   "concept": "Inferensi: be back in a few minutes",
+   "why_a": "",
+   "why_b": "Tidak ada info laporannya terlambat.",
+   "why_c": "Profesor hanya keluar sebentar, bukan pulang.",
+   "why_d": "Wanita tidak menawarkan menyerahkan laporannya."
   },
   {
    "type": "question",
@@ -467,7 +635,13 @@
    "c": "Driving a car.",
    "d": "Taking the train.",
    "answer": "A",
-   "explanation": "\"Flying would save you time\" adalah saran untuk naik pesawat."
+   "explanation": "\"Flying would save you time\" adalah saran untuk naik pesawat.",
+   "fix": "",
+   "concept": "Saran tersirat (flying = naik pesawat)",
+   "why_a": "",
+   "why_b": "Pria tidak menyarankan membatalkan perjalanan.",
+   "why_c": "Mobil tidak disebut.",
+   "why_d": "Kereta adalah rencana wanita. Pria menyarankan alternatif yang lebih cepat."
   },
   {
    "type": "question",
@@ -483,7 +657,13 @@
    "c": "The man should rest this weekend.",
    "d": "She understands why the man is tired.",
    "answer": "D",
-   "explanation": "\"No wonder\" = pantas saja/tidak heran. Wanita memahami alasan pria terlihat lelah."
+   "explanation": "\"No wonder\" = pantas saja/tidak heran. Wanita memahami alasan pria terlihat lelah.",
+   "fix": "",
+   "concept": "No wonder = pantas saja",
+   "why_a": "Wanita tidak menyebut laporan miliknya.",
+   "why_b": "\"No wonder\" berarti tidak heran, kebalikan dari terkejut.",
+   "why_c": "Wanita tidak memberi saran tentang akhir pekan.",
+   "why_d": ""
   },
   {
    "type": "group",
@@ -499,7 +679,13 @@
    "c": "",
    "d": "",
    "answer": "",
-   "explanation": ""
+   "explanation": "",
+   "fix": "",
+   "concept": "",
+   "why_a": "",
+   "why_b": "",
+   "why_c": "",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -515,7 +701,13 @@
    "c": "Finding housing near campus.",
    "d": "The woman's summer internship.",
    "answer": "D",
-   "explanation": "Seluruh percakapan membahas magang musim panas yang baru didapat wanita. Pameran dan tempat tinggal hanya detail."
+   "explanation": "Seluruh percakapan membahas magang musim panas yang baru didapat wanita. Pameran dan tempat tinggal hanya detail.",
+   "fix": "",
+   "concept": "Main idea percakapan",
+   "why_a": "Pameran hanya disebut di akhir sebagai detail kecil.",
+   "why_b": "Jurusan geologi hanya disebut sekilas oleh pria.",
+   "why_c": "Perumahan gratis hanya salah satu fasilitas magang, bukan topik utama.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -531,7 +723,13 @@
    "c": "Lead tours for visitors.",
    "d": "Design the museum's website.",
    "answer": "B",
-   "explanation": "Ia berkata: \"I'll be helping the curators catalog fossils.\""
+   "explanation": "Ia berkata: \"I'll be helping the curators catalog fossils.\"",
+   "fix": "",
+   "concept": "Detail: tugas di museum",
+   "why_a": "Fosilnya sudah ada (didonasikan tahun lalu). Ia mengkatalog, bukan mengumpulkan.",
+   "why_b": "",
+   "why_c": "Memandu tur tidak disebut.",
+   "why_d": "Situs web museum tidak disebut."
   },
   {
    "type": "question",
@@ -547,7 +745,13 @@
    "c": "Travel expenses.",
    "d": "Academic credit.",
    "answer": "A",
-   "explanation": "\"The museum also offers free housing in a building near the campus.\""
+   "explanation": "\"The museum also offers free housing in a building near the campus.\"",
+   "fix": "",
+   "concept": "Detail: fasilitas selain stipend",
+   "why_a": "",
+   "why_b": "Makan gratis tidak disebut.",
+   "why_c": "Biaya perjalanan tidak disebut.",
+   "why_d": "SKS akademik tidak disebut."
   },
   {
    "type": "question",
@@ -563,7 +767,13 @@
    "c": "Six weeks.",
    "d": "Eight weeks.",
    "answer": "A",
-   "explanation": "\"The internship lasts ten weeks.\" Soal detail angka: catat saat mendengar."
+   "explanation": "\"The internship lasts ten weeks.\" Soal detail angka: catat saat mendengar.",
+   "fix": "",
+   "concept": "Detail angka (durasi)",
+   "why_a": "",
+   "why_b": "Wanita jelas menyebut \"ten weeks\".",
+   "why_c": "Enam minggu tidak disebut.",
+   "why_d": "Delapan minggu tidak disebut."
   },
   {
    "type": "group",
@@ -579,7 +789,13 @@
    "c": "",
    "d": "",
    "answer": "",
-   "explanation": ""
+   "explanation": "",
+   "fix": "",
+   "concept": "",
+   "why_a": "",
+   "why_b": "",
+   "why_c": "",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -595,7 +811,13 @@
    "c": "She doesn't know how to use a computer.",
    "d": "She is having trouble finding sources for her paper.",
    "answer": "D",
-   "explanation": "Ia tidak menemukan cukup bahan di rak dan kebingungan dengan ribuan hasil di database."
+   "explanation": "Ia tidak menemukan cukup bahan di rak dan kebingungan dengan ribuan hasil di database.",
+   "fix": "",
+   "concept": "Masalah utama pembicara",
+   "why_a": "Kartu perpustakaan tidak disebut.",
+   "why_b": "Tidak ada info tugasnya terlambat.",
+   "why_c": "Ia sudah memakai database online. Masalahnya hasilnya terlalu banyak, bukan tidak bisa memakai komputer.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -611,7 +833,13 @@
    "c": "Avoid using it.",
    "d": "Ask her professor for a password.",
    "answer": "B",
-   "explanation": "\"You need to narrow your search. Try combining keywords...\" artinya mempersempit pencarian dengan kata kunci yang lebih spesifik."
+   "explanation": "\"You need to narrow your search. Try combining keywords...\" artinya mempersempit pencarian dengan kata kunci yang lebih spesifik.",
+   "fix": "",
+   "concept": "Detail saran: narrow your search",
+   "why_a": "Pria tidak menyarankan mencetak hasil.",
+   "why_b": "",
+   "why_c": "Pria justru menyarankan memakai database dengan lebih efektif.",
+   "why_d": "Kata sandi dan profesor tidak disebut."
   },
   {
    "type": "question",
@@ -627,7 +855,13 @@
    "c": "The railroad's effect on small western towns.",
    "d": "Chinese railroad workers.",
    "answer": "C",
-   "explanation": "\"My paper is about how the railroad affected small towns in the West.\" Chinese workers hanya contoh dari pria."
+   "explanation": "\"My paper is about how the railroad affected small towns in the West.\" Chinese workers hanya contoh dari pria.",
+   "fix": "",
+   "concept": "Detail topik (perhatikan koreksi \"Actually\")",
+   "why_a": "Koran lama adalah sumber yang disarankan, bukan topik makalah.",
+   "why_b": "Teknik pembangunan rel tidak disebut.",
+   "why_c": "",
+   "why_d": "Pekerja Tiongkok hanya contoh kata kunci dari pria, lalu dikoreksi wanita dengan \"Actually\"."
   },
   {
    "type": "question",
@@ -643,7 +877,13 @@
    "c": "Return to the online database.",
    "d": "Go to the second floor to use the microfilm.",
    "answer": "D",
-   "explanation": "Mesin microfilm ada di lantai dua, dan ia berkata \"I'll go up there after lunch.\""
+   "explanation": "Mesin microfilm ada di lantai dua, dan ia berkata \"I'll go up there after lunch.\"",
+   "fix": "",
+   "concept": "Inferensi rencana (I'll go up there after lunch)",
+   "why_a": "Profesor tidak disebut.",
+   "why_b": "Koran lama tersedia di microfilm perpustakaan, bukan dibeli.",
+   "why_c": "Ia akan ke lantai dua untuk microfilm, bukan kembali ke database.",
+   "why_d": ""
   },
   {
    "type": "group",
@@ -659,7 +899,13 @@
    "c": "",
    "d": "",
    "answer": "",
-   "explanation": ""
+   "explanation": "",
+   "fix": "",
+   "concept": "",
+   "why_a": "",
+   "why_b": "",
+   "why_c": "",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -675,7 +921,13 @@
    "c": "The life of Karl von Frisch.",
    "d": "Why bees depend on the sun.",
    "answer": "A",
-   "explanation": "Kalimat pembuka menyebut topik: tarian lebah madu sebagai cara memberi tahu lokasi makanan."
+   "explanation": "Kalimat pembuka menyebut topik: tarian lebah madu sebagai cara memberi tahu lokasi makanan.",
+   "fix": "",
+   "concept": "Main idea kuliah",
+   "why_a": "",
+   "why_b": "Sarang lebah hanya disebut sebagai tempat menari.",
+   "why_c": "Von Frisch hanya disebut di akhir sebagai penemu penjelasan ini.",
+   "why_d": "Matahari hanya acuan arah dalam waggle dance, bukan topik utama."
   },
   {
    "type": "question",
@@ -691,7 +943,13 @@
    "c": "The exact direction of the food.",
    "d": "That the hive is full.",
    "answer": "B",
-   "explanation": "Round dance memberi tahu makanan ada di dekat sarang, tetapi \"doesn't give them a direction\"."
+   "explanation": "Round dance memberi tahu makanan ada di dekat sarang, tetapi \"doesn't give them a direction\".",
+   "fix": "",
+   "concept": "Detail: round dance",
+   "why_a": "Bahaya tidak disebut.",
+   "why_b": "",
+   "why_c": "Round dance justru tidak memberi arah (doesn't give them a direction).",
+   "why_d": "Sarang penuh tidak disebut."
   },
   {
    "type": "question",
@@ -707,7 +965,13 @@
    "c": "The type of flower.",
    "d": "The distance to the food.",
    "answer": "D",
-   "explanation": "\"The length of the waggle run indicates the distance.\""
+   "explanation": "\"The length of the waggle run indicates the distance.\"",
+   "fix": "",
+   "concept": "Detail: panjang waggle run",
+   "why_a": "Waktu tidak disebut. Matahari dipakai untuk arah.",
+   "why_b": "Jumlah makanan tidak disebut.",
+   "why_c": "Jenis bunga tidak disebut.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -723,7 +987,13 @@
    "c": "A university position.",
    "d": "A Nobel Prize.",
    "answer": "D",
-   "explanation": "\"...who received a Nobel Prize for his work in 1973.\""
+   "explanation": "\"...who received a Nobel Prize for his work in 1973.\"",
+   "fix": "",
+   "concept": "Detail fakta",
+   "why_a": "Dana riset tidak disebut.",
+   "why_b": "Penghargaan peternakan lebah tidak disebut.",
+   "why_c": "Jabatan universitas tidak disebut.",
+   "why_d": ""
   },
   {
    "type": "group",
@@ -739,7 +1009,13 @@
    "c": "",
    "d": "",
    "answer": "",
-   "explanation": ""
+   "explanation": "",
+   "fix": "",
+   "concept": "",
+   "why_a": "",
+   "why_b": "",
+   "why_c": "",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -755,7 +1031,13 @@
    "c": "Farming in the Midwest.",
    "d": "The importance of the Erie Canal.",
    "answer": "D",
-   "explanation": "Pembicara membahas pembangunan Erie Canal dan dampaknya terhadap transportasi dan ekonomi."
+   "explanation": "Pembicara membahas pembangunan Erie Canal dan dampaknya terhadap transportasi dan ekonomi.",
+   "fix": "",
+   "concept": "Main idea kuliah",
+   "why_a": "Clinton hanya tokoh pendukung kanal, bukan topik utama.",
+   "why_b": "Rel kereta hanya disebut untuk bacaan minggu depan.",
+   "why_c": "Petani Midwest hanya contoh dampak kanal.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -771,7 +1053,13 @@
    "c": "The canal was very narrow.",
    "d": "They doubted that the project would succeed.",
    "answer": "D",
-   "explanation": "Julukan itu muncul karena banyak orang meragukan proyeknya (\"Many people doubted the project; some even mocked it...\")."
+   "explanation": "Julukan itu muncul karena banyak orang meragukan proyeknya (\"Many people doubted the project; some even mocked it...\").",
+   "fix": "",
+   "concept": "Alasan: mocked = mengejek karena ragu",
+   "why_a": "Clinton mendukung proyeknya, bukan menggali sendiri.",
+   "why_b": "Julukan itu ejekan semasa pembangunan, bukan penghormatan setelah wafat.",
+   "why_c": "Lebar kanal tidak disebut.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -787,7 +1075,13 @@
    "c": "They rose slightly.",
    "d": "They doubled.",
    "answer": "A",
-   "explanation": "\"Shipping costs fell by roughly ninety percent\" = turun drastis."
+   "explanation": "\"Shipping costs fell by roughly ninety percent\" = turun drastis.",
+   "fix": "",
+   "concept": "Detail: fell by roughly ninety percent",
+   "why_a": "",
+   "why_b": "Biaya turun drastis, tidak tetap.",
+   "why_c": "Biaya turun, bukan naik.",
+   "why_d": "Biaya turun, bukan berlipat ganda."
   },
   {
    "type": "question",
@@ -803,7 +1097,13 @@
    "c": "A chapter about farming.",
    "d": "A biography of DeWitt Clinton.",
    "answer": "B",
-   "explanation": "Tugas bab tujuh membahas bagaimana kereta api menggantikan kanal. Informasi tugas sering muncul di akhir talk."
+   "explanation": "Tugas bab tujuh membahas bagaimana kereta api menggantikan kanal. Informasi tugas sering muncul di akhir talk.",
+   "fix": "",
+   "concept": "Detail tugas di akhir kuliah",
+   "why_a": "Pelabuhan New York dibahas di kuliah, bukan bacaan minggu depan.",
+   "why_b": "",
+   "why_c": "Bab tujuh tentang rel kereta, bukan pertanian.",
+   "why_d": "Biografi Clinton tidak disebut."
   },
   {
    "type": "group",
@@ -819,7 +1119,13 @@
    "c": "",
    "d": "",
    "answer": "",
-   "explanation": ""
+   "explanation": "",
+   "fix": "",
+   "concept": "",
+   "why_a": "",
+   "why_b": "",
+   "why_c": "",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -835,7 +1141,13 @@
    "c": "To discuss theories of dreams.",
    "d": "To describe how to take exams.",
    "answer": "A",
-   "explanation": "\"We'll look at the connection between sleep and memory.\" Mimpi baru dibahas hari Kamis."
+   "explanation": "\"We'll look at the connection between sleep and memory.\" Mimpi baru dibahas hari Kamis.",
+   "fix": "",
+   "concept": "Tujuan kuliah",
+   "why_a": "",
+   "why_b": "Hanya satu jenis eksperimen yang dibahas, sebagai bukti.",
+   "why_c": "Mimpi adalah topik kuliah hari Kamis.",
+   "why_d": "Saran ujian hanya kesimpulan praktis, bukan tujuan utama."
   },
   {
    "type": "question",
@@ -851,7 +1163,13 @@
    "c": "Short-term memories are erased.",
    "d": "People have their most vivid dreams.",
    "answer": "B",
-   "explanation": "\"The brain replays and organizes information that was learned during the day.\""
+   "explanation": "\"The brain replays and organizes information that was learned during the day.\"",
+   "fix": "",
+   "concept": "Detail: memory consolidation",
+   "why_a": "Otak justru aktif memutar ulang dan menata informasi.",
+   "why_b": "",
+   "why_c": "Informasi dipindahkan ke memori jangka panjang, bukan dihapus.",
+   "why_d": "Mimpi tidak dibahas di bagian ini."
   },
   {
    "type": "question",
@@ -867,7 +1185,13 @@
    "c": "Both groups remembered the same number.",
    "d": "The group that studied longer.",
    "answer": "B",
-   "explanation": "\"The group that slept usually remembers significantly more words.\""
+   "explanation": "\"The group that slept usually remembers significantly more words.\"",
+   "fix": "",
+   "concept": "Detail hasil eksperimen",
+   "why_a": "Kelompok yang terjaga justru mengingat lebih sedikit.",
+   "why_b": "",
+   "why_c": "Kelompok yang tidur mengingat \"significantly more\".",
+   "why_d": "Durasi belajar tidak dibandingkan. Yang dibandingkan tidur vs terjaga."
   },
   {
    "type": "question",
@@ -883,7 +1207,13 @@
    "c": "Memory tests.",
    "d": "Study techniques.",
    "answer": "A",
-   "explanation": "\"On Thursday, we'll discuss dreams...\""
+   "explanation": "\"On Thursday, we'll discuss dreams...\"",
+   "fix": "",
+   "concept": "Detail: topik pertemuan berikutnya",
+   "why_a": "",
+   "why_b": "Jadwal ujian tidak disebut.",
+   "why_c": "Tes memori adalah topik hari ini.",
+   "why_d": "Teknik belajar tidak disebut."
   },
   {
    "type": "question",
@@ -899,7 +1229,13 @@
    "c": "The",
    "d": "It is the",
    "answer": "C",
-   "explanation": "Frasa di depan koma adalah aposisi (keterangan tambahan bagi Jupiter) sehingga cukup berupa frasa benda: \"The largest planet...\". \"It is the\" membentuk klausa tanpa penghubung."
+   "explanation": "Frasa di depan koma adalah aposisi (keterangan tambahan bagi Jupiter) sehingga cukup berupa frasa benda: \"The largest planet...\". \"It is the\" membentuk klausa tanpa penghubung.",
+   "fix": "",
+   "concept": "Aposisi (frasa benda di depan koma)",
+   "why_a": "\"That the\" membuka noun clause yang butuh kata kerja sendiri, padahal setelahnya hanya ada frasa benda.",
+   "why_b": "\"Which is the\" adalah klausa relatif. Klausa relatif harus berada setelah kata benda yang diterangkan, tidak bisa di awal kalimat.",
+   "why_c": "",
+   "why_d": "\"It is the\" membentuk klausa lengkap. Dua klausa (It is... , Jupiter is...) tidak boleh hanya dipisah koma tanpa konjungsi."
   },
   {
    "type": "question",
@@ -915,7 +1251,13 @@
    "c": "extend",
    "d": "extending",
    "answer": "C",
-   "explanation": "Kalimat belum punya kata kerja utama. Subjek jamak (The Rocky Mountains) butuh verb bentuk present: \"extend\"."
+   "explanation": "Kalimat belum punya kata kerja utama. Subjek jamak (The Rocky Mountains) butuh verb bentuk present: \"extend\".",
+   "fix": "",
+   "concept": "Kata kerja utama kalimat",
+   "why_a": "\"To extend\" adalah infinitive, tidak bisa menjadi kata kerja utama kalimat.",
+   "why_b": "\"Which extend\" mengubah sisa kalimat menjadi klausa relatif, sehingga kalimat tetap tidak punya kata kerja utama.",
+   "why_c": "",
+   "why_d": "\"Extending\" adalah bentuk -ing tanpa auxiliary (is/are), jadi tidak bisa menjadi kata kerja utama."
   },
   {
    "type": "question",
@@ -931,7 +1273,13 @@
    "c": "radios did become",
    "d": "radios became",
    "answer": "A",
-   "explanation": "Kalimat yang diawali \"Not until...\" memakai inversi seperti pertanyaan: auxiliary + subjek + verb (did radios become)."
+   "explanation": "Kalimat yang diawali \"Not until...\" memakai inversi seperti pertanyaan: auxiliary + subjek + verb (did radios become).",
+   "fix": "",
+   "concept": "Inversi setelah Not until",
+   "why_a": "",
+   "why_b": "\"Became radios\" membalik verb utama, bukan auxiliary. Inversi pada simple past memakai did + subjek + V1.",
+   "why_c": "\"Radios did become\" berurutan seperti kalimat biasa (subjek di depan), padahal setelah \"Not until...\" harus inversi.",
+   "why_d": "\"Radios became\" juga urutan biasa tanpa inversi."
   },
   {
    "type": "question",
@@ -947,7 +1295,13 @@
    "c": "Little",
    "d": "A few",
    "answer": "C",
-   "explanation": "Kata kerja \"is\" (tunggal) menunjukkan subjek tak terhitung, jadi pakai \"little\". \"Few/many/a few\" untuk benda terhitung jamak."
+   "explanation": "Kata kerja \"is\" (tunggal) menunjukkan subjek tak terhitung, jadi pakai \"little\". \"Few/many/a few\" untuk benda terhitung jamak.",
+   "fix": "",
+   "concept": "Little vs few (uncountable vs countable)",
+   "why_a": "\"Few\" untuk benda terhitung jamak dan diikuti verb jamak (are), sedangkan kalimat ini memakai \"is\".",
+   "why_b": "\"Many\" juga untuk benda terhitung jamak, tidak cocok dengan \"is\".",
+   "why_c": "",
+   "why_d": "\"A few\" untuk benda terhitung jamak dan bermakna \"beberapa\", tidak cocok dengan \"is\"."
   },
   {
    "type": "question",
@@ -963,7 +1317,13 @@
    "c": "he or she is healthier",
    "d": "the healthier he or she tends to be",
    "answer": "D",
-   "explanation": "Pola double comparative: \"The more ..., the + comparative ...\". Kedua bagian harus diawali \"the\"."
+   "explanation": "Pola double comparative: \"The more ..., the + comparative ...\". Kedua bagian harus diawali \"the\".",
+   "fix": "",
+   "concept": "Double comparative (The more..., the + comparative...)",
+   "why_a": "\"And healthier...\" tidak memakai \"the\" dan konjungsi \"and\" tidak dipakai dalam pola ini.",
+   "why_b": "\"Healthier he or she is\" kehilangan \"the\" di depan comparative.",
+   "why_c": "\"He or she is healthier\" berurutan biasa, padahal bagian kedua harus diawali \"the + comparative\".",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -979,7 +1339,13 @@
    "c": "discovered",
    "d": "it was discovered",
    "answer": "C",
-   "explanation": "Ini reduced relative clause pasif (which was discovered → discovered). Kata kerja utamanya sudah ada: \"revolutionized\"."
+   "explanation": "Ini reduced relative clause pasif (which was discovered → discovered). Kata kerja utamanya sudah ada: \"revolutionized\".",
+   "fix": "",
+   "concept": "Reduced relative clause pasif",
+   "why_a": "\"Discovering\" bermakna aktif (penisilin yang menemukan), padahal penisilin ditemukan oleh Fleming.",
+   "why_b": "\"Was discovered\" adalah verb lengkap, sehingga kalimat punya dua verb utama (was discovered dan revolutionized) tanpa penghubung.",
+   "why_c": "",
+   "why_d": "\"It was discovered\" membentuk klausa baru di tengah kalimat tanpa konjungsi."
   },
   {
    "type": "question",
@@ -995,7 +1361,13 @@
    "c": "that it",
    "d": "which",
    "answer": "D",
-   "explanation": "Setelah koma, klausa relatif non-defining memakai \"which\" (bukan \"that\"). \"It\" membuat dua klausa tanpa konjungsi."
+   "explanation": "Setelah koma, klausa relatif non-defining memakai \"which\" (bukan \"that\"). \"It\" membuat dua klausa tanpa konjungsi.",
+   "fix": "",
+   "concept": "Klausa relatif non-defining (which)",
+   "why_a": "\"It\" membuat dua klausa lengkap yang hanya dipisah koma (comma splice).",
+   "why_b": "\"What\" berarti \"hal yang\" dan tidak merujuk ke kata benda sebelumnya (caffeine).",
+   "why_c": "\"That it\" salah dua kali: \"that\" tidak dipakai setelah koma, dan \"it\" mengulang subjek yang sudah diwakili kata penghubung.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -1011,7 +1383,13 @@
    "c": "the nearly",
    "d": "nearest",
    "answer": "A",
-   "explanation": "Butuh adverb untuk menerangkan jumlah: \"nearly one meter\" (hampir satu meter)."
+   "explanation": "Butuh adverb untuk menerangkan jumlah: \"nearly one meter\" (hampir satu meter).",
+   "fix": "",
+   "concept": "Adverb penerang jumlah (nearly)",
+   "why_a": "",
+   "why_b": "\"Near\" berarti \"dekat\" (tempat), bukan \"hampir\" untuk jumlah.",
+   "why_c": "\"The nearly\" tidak gramatikal: artikel \"the\" tidak dipakai di depan adverb.",
+   "why_d": "\"Nearest\" adalah superlatif \"paling dekat\", tidak bermakna \"hampir\"."
   },
   {
    "type": "question",
@@ -1027,7 +1405,13 @@
    "c": "will be implemented",
    "d": "be implemented",
    "answer": "D",
-   "explanation": "Setelah kata kerja seperti recommend/suggest/insist + that, gunakan subjunctive: bentuk dasar (be + V3 untuk pasif)."
+   "explanation": "Setelah kata kerja seperti recommend/suggest/insist + that, gunakan subjunctive: bentuk dasar (be + V3 untuk pasif).",
+   "fix": "",
+   "concept": "Subjunctive setelah recommend/suggest that",
+   "why_a": "\"Implementing\" bukan kata kerja lengkap untuk klausa that.",
+   "why_b": "\"Is implemented\" memakai bentuk biasa (indicative). Setelah recommend that harus bentuk dasar: be implemented.",
+   "why_c": "\"Will be implemented\" juga indicative, bukan subjunctive.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -1043,7 +1427,13 @@
    "c": "It was founded",
    "d": "Founded",
    "answer": "D",
-   "explanation": "Frasa partisip pasif \"Founded in 1636\" menerangkan Harvard. \"Founding\" bermakna aktif, padahal Harvard didirikan (pasif)."
+   "explanation": "Frasa partisip pasif \"Founded in 1636\" menerangkan Harvard. \"Founding\" bermakna aktif, padahal Harvard didirikan (pasif).",
+   "fix": "",
+   "concept": "Frasa partisip pasif di awal kalimat",
+   "why_a": "\"Founding\" bermakna aktif (Harvard yang mendirikan), padahal Harvard didirikan.",
+   "why_b": "\"When founded it\" menambah \"it\" sehingga muncul dua subjek (it dan Harvard).",
+   "why_c": "\"It was founded\" membentuk klausa lengkap yang hanya dipisah koma dari klausa utama.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -1059,7 +1449,13 @@
    "c": "were",
    "d": "have been",
    "answer": "A",
-   "explanation": "Pada \"neither...nor\", kata kerja mengikuti subjek terdekat: \"the teacher\" (tunggal) sehingga \"was\"."
+   "explanation": "Pada \"neither...nor\", kata kerja mengikuti subjek terdekat: \"the teacher\" (tunggal) sehingga \"was\".",
+   "fix": "",
+   "concept": "Neither...nor (verb mengikuti subjek terdekat)",
+   "why_a": "",
+   "why_b": "\"Being\" bukan kata kerja lengkap, kalimat jadi tanpa verb utama.",
+   "why_c": "\"Were\" jamak, padahal subjek terdekat \"the teacher\" tunggal.",
+   "why_d": "\"Have been\" jamak (has untuk tunggal), dan juga tidak cocok dengan subjek terdekat."
   },
   {
    "type": "question",
@@ -1075,7 +1471,13 @@
    "c": "since",
    "d": "by",
    "answer": "A",
-   "explanation": "Butuh konjungsi waktu yang diikuti klausa dan bermakna \"sampai\": until. \"During\" dan \"by\" adalah preposisi."
+   "explanation": "Butuh konjungsi waktu yang diikuti klausa dan bermakna \"sampai\": until. \"During\" dan \"by\" adalah preposisi.",
+   "fix": "",
+   "concept": "Konjungsi waktu vs preposisi (until)",
+   "why_a": "",
+   "why_b": "\"During\" adalah preposisi, harus diikuti kata benda, bukan klausa (it melts).",
+   "why_c": "\"Since\" bermakna \"sejak\" atau \"karena\", tidak cocok dengan makna \"sampai meleleh\".",
+   "why_d": "\"By\" adalah preposisi, tidak bisa diikuti klausa."
   },
   {
    "type": "question",
@@ -1091,7 +1493,13 @@
    "c": "where",
    "d": "that",
    "answer": "D",
-   "explanation": "Pola kalimat cleft: \"It was + keterangan + that + klausa\"."
+   "explanation": "Pola kalimat cleft: \"It was + keterangan + that + klausa\".",
+   "fix": "",
+   "concept": "Cleft sentence (It was ... that ...)",
+   "why_a": "\"When that\" memakai dua penghubung sekaligus.",
+   "why_b": "\"Which\" merujuk ke benda, bukan pola baku cleft sentence.",
+   "why_c": "\"Where\" untuk tempat, sedangkan yang ditekankan adalah waktu (1903) dalam pola It was... that.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -1107,7 +1515,13 @@
    "c": "we saw",
    "d": "we have seen",
    "answer": "B",
-   "explanation": "Adverb negatif (seldom, rarely, never) di awal kalimat menyebabkan inversi: have we seen."
+   "explanation": "Adverb negatif (seldom, rarely, never) di awal kalimat menyebabkan inversi: have we seen.",
+   "fix": "",
+   "concept": "Inversi setelah adverb negatif (seldom)",
+   "why_a": "\"Did we have seen\" menggabungkan did dan have + V3, tidak gramatikal.",
+   "why_b": "",
+   "why_c": "\"We saw\" berurutan biasa tanpa inversi.",
+   "why_d": "\"We have seen\" juga tanpa inversi."
   },
   {
    "type": "question",
@@ -1123,7 +1537,13 @@
    "c": "so",
    "d": "because of",
    "answer": "C",
-   "explanation": "Hubungan sebab-akibat: karena mamalia, maka harus ke permukaan untuk bernapas. Konjungsi akibat = so. \"Because of\" diikuti frasa benda, bukan klausa."
+   "explanation": "Hubungan sebab-akibat: karena mamalia, maka harus ke permukaan untuk bernapas. Konjungsi akibat = so. \"Because of\" diikuti frasa benda, bukan klausa.",
+   "fix": "",
+   "concept": "Konjungsi sebab-akibat (so)",
+   "why_a": "\"But\" menyatakan pertentangan, padahal hubungannya sebab-akibat.",
+   "why_b": "\"Although\" juga pertentangan (meskipun), maknanya tidak cocok.",
+   "why_c": "",
+   "why_d": "\"Because of\" adalah preposisi yang harus diikuti frasa benda, bukan klausa."
   },
   {
    "type": "question",
@@ -1139,7 +1559,13 @@
    "c": "are called",
    "d": "volcanologists",
    "answer": "B",
-   "explanation": "\"Who\" merujuk ke \"scientists\" (jamak), jadi kata kerjanya \"study\", bukan \"studies\"."
+   "explanation": "\"Who\" merujuk ke \"scientists\" (jamak), jadi kata kerjanya \"study\", bukan \"studies\".",
+   "fix": "study",
+   "concept": "Subject-verb agreement dalam klausa relatif",
+   "why_a": "\"Scientists\" jamak dan benar sebagai subjek.",
+   "why_b": "",
+   "why_c": "\"Are called\" jamak, sesuai dengan subjek utama \"The scientists\".",
+   "why_d": "\"Volcanologists\" jamak, sesuai dengan \"scientists\"."
   },
   {
    "type": "question",
@@ -1155,7 +1581,13 @@
    "c": "continued",
    "d": "as planning",
    "answer": "D",
-   "explanation": "Seharusnya \"as planned\" (sesuai rencana) karena pertandingan direncanakan (makna pasif)."
+   "explanation": "Seharusnya \"as planned\" (sesuai rencana) karena pertandingan direncanakan (makna pasif).",
+   "fix": "as planned",
+   "concept": "Partisip pasif (as planned)",
+   "why_a": "\"Despite\" preposisi yang diikuti frasa benda \"the rain\", sudah tepat.",
+   "why_b": "\"The\" artikel yang tepat untuk pertandingan tertentu.",
+   "why_c": "\"Continued\" simple past, sesuai dengan cerita lampau.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -1171,7 +1603,13 @@
    "c": "rising",
    "d": "above",
    "answer": "A",
-   "explanation": "Adjektiva satu suku kata memakai -est: \"the highest\", bukan \"most high\"."
+   "explanation": "Adjektiva satu suku kata memakai -est: \"the highest\", bukan \"most high\".",
+   "fix": "highest",
+   "concept": "Superlatif kata sifat satu suku kata",
+   "why_a": "",
+   "why_b": "\"In the world\" adalah preposisi baku setelah superlatif.",
+   "why_c": "\"Rising\" frasa partisip yang menerangkan Mount Everest, sudah benar.",
+   "why_d": "\"Above sea level\" ungkapan baku (di atas permukaan laut)."
   },
   {
    "type": "question",
@@ -1187,7 +1625,13 @@
    "c": "been carefully",
    "d": "restored",
    "answer": "B",
-   "explanation": "Subjek \"Each of...\" selalu tunggal, jadi \"has\", bukan \"have\"."
+   "explanation": "Subjek \"Each of...\" selalu tunggal, jadi \"has\", bukan \"have\".",
+   "fix": "has",
+   "concept": "Each of + noun jamak = subjek tunggal",
+   "why_a": "\"Each\" benar sebagai subjek. Masalahnya ada pada verb yang mengikutinya.",
+   "why_b": "",
+   "why_c": "\"Been carefully\" benar: adverb carefully menerangkan restored.",
+   "why_d": "\"Restored\" V3 yang tepat untuk pasif present perfect."
   },
   {
    "type": "question",
@@ -1203,7 +1647,13 @@
    "c": "is home",
    "d": "specie",
    "answer": "D",
-   "explanation": "Bentuk jamak dan tunggal kata ini sama: \"species\". \"Specie\" berarti uang logam, bukan spesies."
+   "explanation": "Bentuk jamak dan tunggal kata ini sama: \"species\". \"Specie\" berarti uang logam, bukan spesies.",
+   "fix": "species",
+   "concept": "Kata benda dengan bentuk jamak = tunggal",
+   "why_a": "\"Produces\" tunggal, sesuai dengan subjek \"The Amazon rainforest\".",
+   "why_b": "\"Large\" adjektiva yang tepat untuk \"amount\".",
+   "why_c": "\"Is home\" tunggal dan paralel dengan produces.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -1219,7 +1669,13 @@
    "c": "diplomat",
    "d": "of great skill",
    "answer": "B",
-   "explanation": "Paralelisme: daftar berisi frasa benda (a printer, a writer, an inventor), jadi yang terakhir cukup \"a diplomat\" tanpa \"he was\"."
+   "explanation": "Paralelisme: daftar berisi frasa benda (a printer, a writer, an inventor), jadi yang terakhir cukup \"a diplomat\" tanpa \"he was\".",
+   "fix": "a diplomat",
+   "concept": "Paralelisme dalam daftar",
+   "why_a": "\"An inventor\" memakai \"an\" karena inventor diawali bunyi vokal, dan sejajar dengan a printer, a writer.",
+   "why_b": "",
+   "why_c": "\"Diplomat\" kata benda yang tepat. Yang salah adalah tambahan \"he was a\" di depannya.",
+   "why_d": "\"Of great skill\" frasa preposisi yang menerangkan diplomat, tidak salah."
   },
   {
    "type": "question",
@@ -1235,7 +1691,13 @@
    "c": "are",
    "d": "extreme",
    "answer": "D",
-   "explanation": "Yang diterangkan adalah adjektiva \"active\", jadi butuh adverb: \"extremely\"."
+   "explanation": "Yang diterangkan adalah adjektiva \"active\", jadi butuh adverb: \"extremely\".",
+   "fix": "extremely",
+   "concept": "Adverb menerangkan adjektiva",
+   "why_a": "\"Although\" konjungsi pertentangan yang tepat (tidur seharian, tapi aktif di malam hari).",
+   "why_b": "\"For most of the day\" menyatakan durasi, sudah tepat.",
+   "why_c": "\"Are\" jamak, sesuai dengan subjek \"they\".",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -1251,7 +1713,13 @@
    "c": "to walk",
    "d": "the",
    "answer": "B",
-   "explanation": "Peristiwa lampau (1969) butuh simple past: \"became\"."
+   "explanation": "Peristiwa lampau (1969) butuh simple past: \"became\".",
+   "fix": "became",
+   "concept": "Simple past untuk waktu lampau",
+   "why_a": "\"In 1969\" preposisi yang tepat untuk tahun.",
+   "why_b": "",
+   "why_c": "\"To walk\" pola baku \"the first person to + V1\".",
+   "why_d": "\"The Moon\" memakai the karena hanya ada satu."
   },
   {
    "type": "question",
@@ -1267,7 +1735,13 @@
    "c": "quietly",
    "d": "the",
    "answer": "C",
-   "explanation": "Setelah linking verb \"be\" dipakai adjektiva: \"quiet\", bukan adverb \"quietly\"."
+   "explanation": "Setelah linking verb \"be\" dipakai adjektiva: \"quiet\", bukan adverb \"quietly\".",
+   "fix": "quiet",
+   "concept": "Adjektiva setelah linking verb (be)",
+   "why_a": "\"Asked\" simple past, sesuai dengan cerita.",
+   "why_b": "\"To be\" pola baku \"ask someone to + V1\".",
+   "why_c": "",
+   "why_d": "\"The exam\" merujuk ujian tertentu, sudah tepat."
   },
   {
    "type": "question",
@@ -1283,7 +1757,13 @@
    "c": "comes",
    "d": "their",
    "answer": "A",
-   "explanation": "\"Information\" adalah kata benda tak terhitung, jadi \"much\", bukan \"many\"."
+   "explanation": "\"Information\" adalah kata benda tak terhitung, jadi \"much\", bukan \"many\".",
+   "fix": "Much",
+   "concept": "Much vs many (uncountable noun)",
+   "why_a": "",
+   "why_b": "\"Ancient\" adjektiva yang tepat untuk peradaban Maya.",
+   "why_c": "\"Comes\" tunggal, sesuai dengan \"information\" yang tak terhitung.",
+   "why_d": "\"Their\" merujuk ke \"the ancient Maya\" (jamak), sudah tepat."
   },
   {
    "type": "question",
@@ -1299,7 +1779,13 @@
    "c": "excellent",
    "d": "memory",
    "answer": "B",
-   "explanation": "Sebelum kata benda dibutuhkan possessive adjective: \"their excellent memory\"."
+   "explanation": "Sebelum kata benda dibutuhkan possessive adjective: \"their excellent memory\".",
+   "fix": "their",
+   "concept": "Possessive adjective sebelum kata benda",
+   "why_a": "\"Are\" jamak, sesuai dengan \"Elephants\".",
+   "why_b": "",
+   "why_c": "\"Excellent\" adjektiva yang menerangkan memory.",
+   "why_d": "\"Memory\" kata benda yang tepat setelah possessive."
   },
   {
    "type": "question",
@@ -1315,7 +1801,13 @@
    "c": "heavy",
    "d": "on",
    "answer": "C",
-   "explanation": "Yang diterangkan adalah kata kerja \"depends\", jadi adverb: \"heavily\"."
+   "explanation": "Yang diterangkan adalah kata kerja \"depends\", jadi adverb: \"heavily\".",
+   "fix": "heavily",
+   "concept": "Adverb menerangkan kata kerja",
+   "why_a": "\"Economy\" kata benda yang tepat sebagai subjek.",
+   "why_b": "\"Depends\" tunggal, sesuai dengan \"The economy\".",
+   "why_c": "",
+   "why_d": "\"On\" preposisi baku: depend on."
   },
   {
    "type": "question",
@@ -1331,7 +1823,13 @@
    "c": "freezing",
    "d": "0",
    "answer": "C",
-   "explanation": "Paralelisme dengan \"boils\": seharusnya \"freezes\"."
+   "explanation": "Paralelisme dengan \"boils\": seharusnya \"freezes\".",
+   "fix": "freezes",
+   "concept": "Paralelisme kata kerja",
+   "why_a": "\"Boils\" simple present tunggal, sesuai dengan subjek \"Water\" dan fakta umum.",
+   "why_b": "\"And\" menghubungkan dua kata kerja yang sejajar.",
+   "why_c": "",
+   "why_d": "\"0\" angka suhu yang tepat."
   },
   {
    "type": "question",
@@ -1347,7 +1845,13 @@
    "c": "one thousand",
    "d": "patents",
    "answer": "A",
-   "explanation": "Pronoun relatif menjadi subjek klausa (… invented), jadi \"who\". \"Whom\" untuk objek."
+   "explanation": "Pronoun relatif menjadi subjek klausa (… invented), jadi \"who\". \"Whom\" untuk objek.",
+   "fix": "who",
+   "concept": "Who (subjek) vs whom (objek)",
+   "why_a": "",
+   "why_b": "\"Held\" simple past sebagai verb utama, sesuai dengan cerita lampau.",
+   "why_c": "\"One thousand\" bentuk angka yang tepat (tanpa -s).",
+   "why_d": "\"Patents\" jamak, sesuai dengan \"more than one thousand\"."
   },
   {
    "type": "question",
@@ -1363,7 +1867,13 @@
    "c": "the",
    "d": "covers",
    "answer": "D",
-   "explanation": "Setelah koma butuh frasa partisip yang menerangkan Sahara: \"covering\" (atau \"which covers\")."
+   "explanation": "Setelah koma butuh frasa partisip yang menerangkan Sahara: \"covering\" (atau \"which covers\").",
+   "fix": "covering",
+   "concept": "Frasa partisip setelah koma",
+   "why_a": "\"The Sahara\" memakai the karena nama gurun.",
+   "why_b": "\"The largest\" superlatif selalu memakai the.",
+   "why_c": "\"The world\" ungkapan baku.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -1379,7 +1889,13 @@
    "c": "will receive",
    "d": "a",
    "answer": "A",
-   "explanation": "Untuk orang dipakai \"who\" (atau that), bukan \"which\"."
+   "explanation": "Untuk orang dipakai \"who\" (atau that), bukan \"which\".",
+   "fix": "who",
+   "concept": "Who untuk orang, which untuk benda",
+   "why_a": "",
+   "why_b": "\"Complete\" jamak, sesuai dengan \"Students\".",
+   "why_c": "\"Will receive\" future yang tepat.",
+   "why_d": "\"A certificate\" artikel tunggal yang tepat."
   },
   {
    "type": "question",
@@ -1395,7 +1911,13 @@
    "c": "until",
    "d": "went down",
    "answer": "A",
-   "explanation": "\"Children\" sudah jamak. \"Childrens\" tidak ada."
+   "explanation": "\"Children\" sudah jamak. \"Childrens\" tidak ada.",
+   "fix": "children",
+   "concept": "Bentuk jamak tidak beraturan",
+   "why_a": "",
+   "why_b": "\"Happily\" adverb yang menerangkan kata kerja played.",
+   "why_c": "\"Until\" konjungsi waktu yang tepat.",
+   "why_d": "\"Went down\" simple past, sesuai dengan played."
   },
   {
    "type": "question",
@@ -1411,7 +1933,13 @@
    "c": "is",
    "d": "true",
    "answer": "C",
-   "explanation": "\"That\" merujuk ke \"mammals\" (jamak), jadi \"are capable\"."
+   "explanation": "\"That\" merujuk ke \"mammals\" (jamak), jadi \"are capable\".",
+   "fix": "are",
+   "concept": "Subject-verb agreement dalam klausa relatif",
+   "why_a": "\"Are\" jamak, sesuai dengan \"Bats\".",
+   "why_b": "\"That\" kata ganti relatif yang tepat untuk mammals.",
+   "why_c": "",
+   "why_d": "\"True flight\" berarti terbang sungguhan, adjektiva yang tepat."
   },
   {
    "type": "question",
@@ -1427,7 +1955,13 @@
    "c": "five",
    "d": "years",
    "answer": "B",
-   "explanation": "Untuk durasi waktu dipakai \"for\" (for five years). \"Since\" untuk titik waktu (since 2019)."
+   "explanation": "Untuk durasi waktu dipakai \"for\" (for five years). \"Since\" untuk titik waktu (since 2019).",
+   "fix": "for",
+   "concept": "For (durasi) vs since (titik waktu)",
+   "why_a": "\"This city\" demonstratif tunggal yang tepat.",
+   "why_b": "",
+   "why_c": "\"Five\" angka yang tepat.",
+   "why_d": "\"Years\" jamak, sesuai dengan five."
   },
   {
    "type": "question",
@@ -1443,7 +1977,13 @@
    "c": "open",
    "d": "opportunities",
    "answer": "A",
-   "explanation": "\"University\" diucapkan dengan bunyi konsonan /ju/, jadi artikelnya \"a\", bukan \"an\"."
+   "explanation": "\"University\" diucapkan dengan bunyi konsonan /ju/, jadi artikelnya \"a\", bukan \"an\".",
+   "fix": "A",
+   "concept": "A vs an (berdasarkan bunyi)",
+   "why_a": "",
+   "why_b": "\"Education\" kata benda yang tepat.",
+   "why_c": "\"Open\" V1 setelah modal can.",
+   "why_d": "\"Opportunities\" jamak, sesuai dengan \"many\"."
   },
   {
    "type": "question",
@@ -1459,7 +1999,13 @@
    "c": "led to",
    "d": "massive",
    "answer": "A",
-   "explanation": "Setelah \"The\" dan sebelum \"of\" butuh kata benda: \"discovery\"."
+   "explanation": "Setelah \"The\" dan sebelum \"of\" butuh kata benda: \"discovery\".",
+   "fix": "discovery",
+   "concept": "Kata benda setelah artikel (word form)",
+   "why_a": "",
+   "why_b": "\"In 1848\" preposisi yang tepat untuk tahun.",
+   "why_c": "\"Led to\" simple past dari lead to (menyebabkan).",
+   "why_d": "\"Massive\" adjektiva yang menerangkan migration."
   },
   {
    "type": "question",
@@ -1475,7 +2021,13 @@
    "c": "from",
    "d": "sunlight",
    "answer": "B",
-   "explanation": "Pola \"enable + objek + to + V1\": enables plants \"to absorb\"."
+   "explanation": "Pola \"enable + objek + to + V1\": enables plants \"to absorb\".",
+   "fix": "to absorb",
+   "concept": "Enable + objek + to + V1",
+   "why_a": "\"Enables\" tunggal, sesuai dengan \"Chlorophyll\".",
+   "why_b": "",
+   "why_c": "\"From\" preposisi yang tepat (energi dari sinar matahari).",
+   "why_d": "\"Sunlight\" kata benda yang tepat."
   },
   {
    "type": "question",
@@ -1491,7 +2043,13 @@
    "c": "wrote",
    "d": "its",
    "answer": "C",
-   "explanation": "Present perfect = has + V3: \"has written\", bukan \"wrote\"."
+   "explanation": "Present perfect = has + V3: \"has written\", bukan \"wrote\".",
+   "fix": "written",
+   "concept": "Present perfect (has + V3)",
+   "why_a": "\"Has\" tunggal, sesuai dengan \"The research team\".",
+   "why_b": "\"Already\" posisi adverb yang tepat di antara has dan V3.",
+   "why_c": "",
+   "why_d": "\"Its\" merujuk ke team (tunggal)."
   },
   {
    "type": "question",
@@ -1507,7 +2065,13 @@
    "c": "passed",
    "d": "it",
    "answer": "B",
-   "explanation": "\"Although\" dan \"but\" tidak dipakai bersamaan dalam satu kalimat. Hapus \"but\"."
+   "explanation": "\"Although\" dan \"but\" tidak dipakai bersamaan dalam satu kalimat. Hapus \"but\".",
+   "fix": "(hapus but)",
+   "concept": "Although tidak dipakai bersama but",
+   "why_a": "\"Although\" boleh dipakai. Yang harus dihapus adalah but.",
+   "why_b": "",
+   "why_c": "\"Passed\" simple past, sesuai dengan was.",
+   "why_d": "\"It\" merujuk ke the test."
   },
   {
    "type": "question",
@@ -1523,7 +2087,13 @@
    "c": "prevents",
    "d": "grow",
    "answer": "D",
-   "explanation": "Setelah preposisi \"from\" dipakai gerund: \"from growing\"."
+   "explanation": "Setelah preposisi \"from\" dipakai gerund: \"from growing\".",
+   "fix": "growing",
+   "concept": "Gerund setelah preposisi",
+   "why_a": "\"Never\" adverb frekuensi yang tepat.",
+   "why_b": "\"Because\" konjungsi sebab, diikuti klausa lengkap.",
+   "why_c": "\"Prevents\" tunggal, sesuai dengan \"its low moisture content\".",
+   "why_d": ""
   },
   {
    "type": "group",
@@ -1539,7 +2109,13 @@
    "c": "",
    "d": "",
    "answer": "",
-   "explanation": ""
+   "explanation": "",
+   "fix": "",
+   "concept": "",
+   "why_a": "",
+   "why_b": "",
+   "why_c": "",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -1555,7 +2131,13 @@
    "c": "The formation, biology, and threats of coral reefs",
    "d": "How algae produce food",
    "answer": "C",
-   "explanation": "Bacaan membahas cara terumbu terbentuk (par. 2), hubungan dengan alga (par. 3), dan ancamannya (par. 4). Pilihan lain hanya detail."
+   "explanation": "Bacaan membahas cara terumbu terbentuk (par. 2), hubungan dengan alga (par. 3), dan ancamannya (par. 4). Pilihan lain hanya detail.",
+   "fix": "",
+   "concept": "Main idea bacaan",
+   "why_a": "Great Barrier Reef hanya contoh di paragraf 2.",
+   "why_b": "Perlindungan ikan tidak dibahas.",
+   "why_c": "",
+   "why_d": "Alga dan fotosintesis hanya bagian dari paragraf 3."
   },
   {
    "type": "question",
@@ -1571,7 +2153,13 @@
    "c": "approximately",
    "d": "rarely",
    "answer": "C",
-   "explanation": "\"Roughly a quarter\" = kira-kira seperempat. Sinonim: approximately."
+   "explanation": "\"Roughly a quarter\" = kira-kira seperempat. Sinonim: approximately.",
+   "fix": "",
+   "concept": "Vocabulary in context",
+   "why_a": "\"Exactly\" berarti tepat. \"Roughly\" justru berarti kira-kira.",
+   "why_b": "\"More than\" berarti lebih dari, bukan perkiraan.",
+   "why_c": "",
+   "why_d": "\"Rarely\" berarti jarang, tidak cocok dengan angka."
   },
   {
    "type": "question",
@@ -1587,7 +2175,13 @@
    "c": "algae that harden in sunlight",
    "d": "layers of sand carried by ocean currents",
    "answer": "B",
-   "explanation": "Paragraf 2: kerangka polip yang mati tetap ada dan polip baru tumbuh di atasnya, lapisan ini menumpuk menjadi terumbu."
+   "explanation": "Paragraf 2: kerangka polip yang mati tetap ada dan polip baru tumbuh di atasnya, lapisan ini menumpuk menjadi terumbu.",
+   "fix": "",
+   "concept": "Detail (stated)",
+   "why_a": "Batuan vulkanik tidak disebut.",
+   "why_b": "",
+   "why_c": "Alga hidup di dalam polip dan menghasilkan makanan, bukan mengeras jadi terumbu.",
+   "why_d": "Pasir dan arus laut tidak disebut."
   },
   {
    "type": "question",
@@ -1603,7 +2197,13 @@
    "c": "break down",
    "d": "dissolve",
    "answer": "B",
-   "explanation": "\"Accumulate\" = menumpuk/bertambah sedikit demi sedikit = build up."
+   "explanation": "\"Accumulate\" = menumpuk/bertambah sedikit demi sedikit = build up.",
+   "fix": "",
+   "concept": "Vocabulary in context",
+   "why_a": "\"Move away\" berarti menjauh. Lapisannya justru bertambah di tempat.",
+   "why_b": "",
+   "why_c": "\"Break down\" berarti hancur, kebalikan dari menumpuk.",
+   "why_d": "\"Dissolve\" berarti larut, tidak cocok dengan struktur raksasa."
   },
   {
    "type": "question",
@@ -1619,7 +2219,13 @@
    "c": "To show that reefs are dying",
    "d": "To compare reefs with rainforests",
    "answer": "B",
-   "explanation": "Disebutkan setelah kalimat tentang struktur yang sangat besar, sebagai contoh ukuran terumbu (bisa terlihat dari luar angkasa)."
+   "explanation": "Disebutkan setelah kalimat tentang struktur yang sangat besar, sebagai contoh ukuran terumbu (bisa terlihat dari luar angkasa).",
+   "fix": "",
+   "concept": "Tujuan penulis menyebut contoh",
+   "why_a": "Penulis tidak membahas asal-usul polip.",
+   "why_b": "",
+   "why_c": "Kerusakan terumbu dibahas di paragraf 4, bukan saat menyebut Great Barrier Reef.",
+   "why_d": "Perbandingan dengan hutan hujan ada di paragraf 1."
   },
   {
    "type": "question",
@@ -1635,7 +2241,13 @@
    "c": "algae",
    "d": "sunlight",
    "answer": "B",
-   "explanation": "\"The algae use sunlight to produce food ... and share much of it with the coral.\" Yang dibagi adalah makanan (food)."
+   "explanation": "\"The algae use sunlight to produce food ... and share much of it with the coral.\" Yang dibagi adalah makanan (food).",
+   "fix": "",
+   "concept": "Reference (kata ganti)",
+   "why_a": "Coral adalah yang menerima \"it\", bukan yang dirujuk. Alga berbagi makanan dengan coral.",
+   "why_b": "",
+   "why_c": "Algae jamak, sedangkan \"it\" tunggal. Alga juga yang membagikan makanannya.",
+   "why_d": "Sinar matahari dipakai untuk membuat makanan, bukan yang dibagikan."
   },
   {
    "type": "question",
@@ -1651,7 +2263,13 @@
    "c": "Shelter and nutrients",
    "d": "Calcium carbonate",
    "answer": "C",
-   "explanation": "\"The coral provides the algae with shelter and the nutrients they need.\""
+   "explanation": "\"The coral provides the algae with shelter and the nutrients they need.\"",
+   "fix": "",
+   "concept": "Detail (stated)",
+   "why_a": "Makanan justru diberikan alga kepada coral, kebalikannya.",
+   "why_b": "Sinar matahari datang dari alam, bukan dari coral.",
+   "why_c": "",
+   "why_d": "Kalsium karbonat adalah kerangka polip, bukan untuk alga."
   },
   {
    "type": "question",
@@ -1667,7 +2285,13 @@
    "c": "polyps cannot produce skeletons in deep water",
    "d": "too little sunlight reaches the algae there",
    "answer": "D",
-   "explanation": "Alga butuh sinar matahari untuk fotosintesis, dan terumbu ada di air dangkal karena sinar mudah mencapainya. Jadi di laut dalam sinar kurang."
+   "explanation": "Alga butuh sinar matahari untuk fotosintesis, dan terumbu ada di air dangkal karena sinar mudah mencapainya. Jadi di laut dalam sinar kurang.",
+   "fix": "",
+   "concept": "Inferensi",
+   "why_a": "Air hangat dibahas di paragraf 4 sebagai penyebab bleaching, bukan alasan kedalaman.",
+   "why_b": "Predator tidak disebut.",
+   "why_c": "Bacaan tidak menyebut kerangka bergantung pada kedalaman.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -1683,7 +2307,13 @@
    "c": "polyps grow too quickly",
    "d": "pollution changes the color of the water",
    "answer": "B",
-   "explanation": "Air terlalu hangat → karang mengeluarkan alga → kehilangan warna dan memutih (bleaching)."
+   "explanation": "Air terlalu hangat → karang mengeluarkan alga → kehilangan warna dan memutih (bleaching).",
+   "fix": "",
+   "concept": "Detail (stated)",
+   "why_a": "Kerusakan oleh kapal adalah ancaman lain, bukan penyebab bleaching.",
+   "why_b": "",
+   "why_c": "Pertumbuhan polip tidak dikaitkan dengan bleaching.",
+   "why_d": "Warna putih berasal dari hilangnya alga, bukan warna air."
   },
   {
    "type": "question",
@@ -1699,7 +2329,13 @@
    "c": "Overfishing",
    "d": "Damage from anchors",
    "answer": "A",
-   "explanation": "Paragraf 4 menyebut air yang terlalu hangat, polusi, penangkapan ikan berlebih, serta kerusakan akibat kapal dan jangkar. Spesies invasif tidak disebut."
+   "explanation": "Paragraf 4 menyebut air yang terlalu hangat, polusi, penangkapan ikan berlebih, serta kerusakan akibat kapal dan jangkar. Spesies invasif tidak disebut.",
+   "fix": "",
+   "concept": "Soal NOT/EXCEPT",
+   "why_a": "",
+   "why_b": "Pollution disebut di paragraf 4.",
+   "why_c": "Overfishing disebut di paragraf 4.",
+   "why_d": "Damage from anchors disebut di paragraf 4."
   },
   {
    "type": "group",
@@ -1715,7 +2351,13 @@
    "c": "",
    "d": "",
    "answer": "",
-   "explanation": ""
+   "explanation": "",
+   "fix": "",
+   "concept": "",
+   "why_a": "",
+   "why_b": "",
+   "why_c": "",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -1731,7 +2373,13 @@
    "c": "How Gutenberg's printing press developed and changed Europe",
    "d": "The causes of the Protestant Reformation",
    "answer": "C",
-   "explanation": "Bacaan mengikuti alur: kondisi sebelum mesin cetak, penemuan Gutenberg, lalu dampaknya bagi Eropa."
+   "explanation": "Bacaan mengikuti alur: kondisi sebelum mesin cetak, penemuan Gutenberg, lalu dampaknya bagi Eropa.",
+   "fix": "",
+   "concept": "Main idea bacaan",
+   "why_a": "Cetak di Tiongkok hanya latar belakang di paragraf 2.",
+   "why_b": "Biarawan hanya disebut di paragraf 1.",
+   "why_c": "",
+   "why_d": "Reformasi Protestan hanya contoh dampak di paragraf terakhir."
   },
   {
    "type": "question",
@@ -1747,7 +2395,13 @@
    "c": "Few people knew how to read.",
    "d": "Monks charged high fees for reading them.",
    "answer": "B",
-   "explanation": "Buku disalin dengan tangan dan butuh berbulan-bulan hingga bertahun-tahun, \"as a result\" langka dan mahal."
+   "explanation": "Buku disalin dengan tangan dan butuh berbulan-bulan hingga bertahun-tahun, \"as a result\" langka dan mahal.",
+   "fix": "",
+   "concept": "Detail sebab-akibat",
+   "why_a": "Kertas dari Tiongkok tidak disebut.",
+   "why_b": "",
+   "why_c": "Kemampuan membaca dibahas sebagai dampak di paragraf 4, bukan sebab mahalnya buku.",
+   "why_d": "Biaya membaca tidak disebut."
   },
   {
    "type": "question",
@@ -1763,7 +2417,13 @@
    "c": "greatly",
    "d": "secretly",
    "answer": "C",
-   "explanation": "\"Change dramatically\" = berubah secara besar-besaran = greatly."
+   "explanation": "\"Change dramatically\" = berubah secara besar-besaran = greatly.",
+   "fix": "",
+   "concept": "Vocabulary in context",
+   "why_a": "\"Slightly\" berarti sedikit, kebalikan dari perubahan besar.",
+   "why_b": "\"Slowly\" bertentangan dengan dampak yang menyebar cepat.",
+   "why_c": "",
+   "why_d": "\"Secretly\" berarti diam-diam, tidak cocok."
   },
   {
    "type": "question",
@@ -1779,7 +2439,13 @@
    "c": "combining existing technologies into a practical system",
    "d": "inventing the very first form of printing",
    "answer": "C",
-   "explanation": "\"Printing itself was not new... Gutenberg's achievement was to combine several technologies into a practical system.\""
+   "explanation": "\"Printing itself was not new... Gutenberg's achievement was to combine several technologies into a practical system.\"",
+   "fix": "",
+   "concept": "Detail (perhatikan \"was not new\")",
+   "why_a": "Cetak balok kayu sudah dilakukan Tiongkok berabad-abad sebelumnya.",
+   "why_b": "Huruf lepas dari tanah liat ditemukan di Tiongkok abad ke-11.",
+   "why_c": "",
+   "why_d": "Bacaan menegaskan percetakan bukan hal baru."
   },
   {
    "type": "question",
@@ -1795,7 +2461,13 @@
    "c": "A screw press",
    "d": "An oil-based ink",
    "answer": "B",
-   "explanation": "Huruf logam, tinta berbasis minyak, dan mesin press ulir disebut di paragraf 2. Pabrik kertas tidak disebut."
+   "explanation": "Huruf logam, tinta berbasis minyak, dan mesin press ulir disebut di paragraf 2. Pabrik kertas tidak disebut.",
+   "fix": "",
+   "concept": "Soal NOT/EXCEPT",
+   "why_a": "Huruf logam yang dibuat dengan cetakan (mold) disebut.",
+   "why_b": "",
+   "why_c": "Screw press disebut.",
+   "why_d": "Oil-based ink disebut."
   },
   {
    "type": "question",
@@ -1811,7 +2483,13 @@
    "c": "pages",
    "d": "inks",
    "answer": "A",
-   "explanation": "\"A screw press, similar to those used for making wine\" yaitu mesin press yang dipakai membuat anggur."
+   "explanation": "\"A screw press, similar to those used for making wine\" yaitu mesin press yang dipakai membuat anggur.",
+   "fix": "",
+   "concept": "Reference (kata ganti)",
+   "why_a": "",
+   "why_b": "Huruf tidak dipakai membuat anggur. Kalimatnya membandingkan mesin press.",
+   "why_c": "Halaman tidak dipakai membuat anggur.",
+   "why_d": "Tinta tidak dipakai membuat anggur."
   },
   {
    "type": "question",
@@ -1827,7 +2505,13 @@
    "c": "were destroyed",
    "d": "were sold",
    "answer": "A",
-   "explanation": "\"Fewer than fifty copies survive today\" = kurang dari lima puluh eksemplar yang masih ada."
+   "explanation": "\"Fewer than fifty copies survive today\" = kurang dari lima puluh eksemplar yang masih ada.",
+   "fix": "",
+   "concept": "Vocabulary in context",
+   "why_a": "",
+   "why_b": "\"Were copied\" tidak cocok dengan konteks salinan yang tersisa.",
+   "why_c": "\"Were destroyed\" justru kebalikannya.",
+   "why_d": "\"Were sold\" tidak berkaitan dengan jumlah yang tersisa."
   },
   {
    "type": "question",
@@ -1843,7 +2527,13 @@
    "c": "It was first printed in China.",
    "d": "It was sold at a very low price.",
    "answer": "A",
-   "explanation": "Hanya kurang dari 50 eksemplar yang masih ada, jadi sangat langka. Dicetak tahun 1450-an, bukan 1500."
+   "explanation": "Hanya kurang dari 50 eksemplar yang masih ada, jadi sangat langka. Dicetak tahun 1450-an, bukan 1500.",
+   "fix": "",
+   "concept": "Inferensi",
+   "why_a": "",
+   "why_b": "Alkitab itu dicetak tahun 1450-an, bukan 1500.",
+   "why_c": "Alkitab itu produk mesin Gutenberg di Eropa.",
+   "why_d": "Harga Alkitab ini tidak disebut."
   },
   {
    "type": "question",
@@ -1859,7 +2549,13 @@
    "c": "printing had been banned in many cities",
    "d": "most books were still copied by hand",
    "answer": "A",
-   "explanation": "\"By 1500, printing presses were operating in more than two hundred cities across Europe.\""
+   "explanation": "\"By 1500, printing presses were operating in more than two hundred cities across Europe.\"",
+   "fix": "",
+   "concept": "Detail (stated)",
+   "why_a": "",
+   "why_b": "Literasi justru meningkat.",
+   "why_c": "Larangan mencetak tidak disebut.",
+   "why_d": "Jutaan buku sudah dicetak, jadi tidak lagi kebanyakan disalin tangan."
   },
   {
    "type": "question",
@@ -1875,7 +2571,13 @@
    "c": "To give examples of developments the printing press helped make possible",
    "d": "To explain Gutenberg's religious beliefs",
    "answer": "C",
-   "explanation": "Keduanya disebut sebagai perkembangan yang dipengaruhi mesin cetak karena ide baru bisa tersebar luas dan cepat."
+   "explanation": "Keduanya disebut sebagai perkembangan yang dipengaruhi mesin cetak karena ide baru bisa tersebar luas dan cepat.",
+   "fix": "",
+   "concept": "Tujuan penulis menyebut contoh",
+   "why_a": "Buku pertama Gutenberg adalah Alkitab, bukan peristiwa ini.",
+   "why_b": "Perang tidak disebut.",
+   "why_c": "",
+   "why_d": "Keyakinan Gutenberg tidak dibahas."
   },
   {
    "type": "group",
@@ -1891,7 +2593,13 @@
    "c": "",
    "d": "",
    "answer": "",
-   "explanation": ""
+   "explanation": "",
+   "fix": "",
+   "concept": "",
+   "why_a": "",
+   "why_b": "",
+   "why_c": "",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -1907,7 +2615,13 @@
    "c": "The migration and survival of monarch butterflies",
    "d": "The mountain forests of central Mexico",
    "answer": "C",
-   "explanation": "Bacaan membahas migrasi, navigasi, dan ketergantungan monarch pada milkweed, yaitu kelangsungan hidupnya."
+   "explanation": "Bacaan membahas migrasi, navigasi, dan ketergantungan monarch pada milkweed, yaitu kelangsungan hidupnya.",
+   "fix": "",
+   "concept": "Main idea bacaan",
+   "why_a": "Burung hanya disebut di paragraf 4.",
+   "why_b": "Antena hanya disebut sebagai lokasi jam internal.",
+   "why_c": "",
+   "why_d": "Hutan Meksiko hanya tujuan migrasi."
   },
   {
    "type": "question",
@@ -1923,7 +2637,13 @@
    "c": "feeding quietly",
    "d": "hidden carefully",
    "answer": "A",
-   "explanation": "\"Clustered together\" = berkumpul berdekatan."
+   "explanation": "\"Clustered together\" = berkumpul berdekatan.",
+   "fix": "",
+   "concept": "Vocabulary in context",
+   "why_a": "",
+   "why_b": "\"Scattered\" berarti tersebar, kebalikan dari berkumpul.",
+   "why_c": "\"Feeding\" berarti makan, tidak cocok.",
+   "why_d": "\"Hidden\" berarti bersembunyi, bukan makna clustered."
   },
   {
    "type": "question",
@@ -1939,7 +2659,13 @@
    "c": "ordinary",
    "d": "dangerous",
    "answer": "B",
-   "explanation": "\"Puzzling\" = membingungkan, sulit dijelaskan."
+   "explanation": "\"Puzzling\" = membingungkan, sulit dijelaskan.",
+   "fix": "",
+   "concept": "Vocabulary in context",
+   "why_a": "\"Exciting\" berarti menarik, bukan membingungkan.",
+   "why_b": "",
+   "why_c": "\"Ordinary\" berarti biasa, kebalikan dari mengherankan.",
+   "why_d": "\"Dangerous\" berarti berbahaya, tidak cocok."
   },
   {
    "type": "question",
@@ -1955,7 +2681,13 @@
    "c": "delays reproduction and lives much longer",
    "d": "has larger wings",
    "answer": "C",
-   "explanation": "Generasi akhir musim panas tidak langsung bereproduksi, menyimpan energi, dan bisa hidup hingga delapan bulan."
+   "explanation": "Generasi akhir musim panas tidak langsung bereproduksi, menyimpan energi, dan bisa hidup hingga delapan bulan.",
+   "fix": "",
+   "concept": "Detail (stated)",
+   "why_a": "Generasi inilah yang justru bermigrasi ke selatan.",
+   "why_b": "Generasi ini lahir di utara pada akhir musim panas.",
+   "why_c": "",
+   "why_d": "Ukuran sayap tidak disebut."
   },
   {
    "type": "question",
@@ -1971,7 +2703,13 @@
    "c": "They follow birds to find their way.",
    "d": "They do not lay any eggs.",
    "answer": "B",
-   "explanation": "Mereka bertelur di sepanjang jalan dan butuh beberapa generasi untuk menyelesaikan perjalanan pulang, jadi individu yang sama umumnya tidak sampai ke utara."
+   "explanation": "Mereka bertelur di sepanjang jalan dan butuh beberapa generasi untuk menyelesaikan perjalanan pulang, jadi individu yang sama umumnya tidak sampai ke utara.",
+   "fix": "",
+   "concept": "Inferensi",
+   "why_a": "Generasi musim gugur yang hidup lebih lama (sampai 8 bulan).",
+   "why_b": "",
+   "why_c": "Kupu-kupu memakai posisi matahari, bukan mengikuti burung.",
+   "why_d": "Mereka bertelur di sepanjang perjalanan ke utara."
   },
   {
    "type": "question",
@@ -1987,7 +2725,13 @@
    "c": "Because they only fly at night",
    "d": "Because their antennae stop working at noon",
    "answer": "B",
-   "explanation": "\"Since the sun moves across the sky during the day, the butterflies must also keep track of time.\""
+   "explanation": "\"Since the sun moves across the sky during the day, the butterflies must also keep track of time.\"",
+   "fix": "",
+   "concept": "Detail sebab-akibat",
+   "why_a": "Waktu tiba tidak dikaitkan dengan jam internal.",
+   "why_b": "",
+   "why_c": "Tidak disebut terbang malam hari.",
+   "why_d": "Antena hanya lokasi jam internal, tidak berhenti bekerja."
   },
   {
    "type": "question",
@@ -2003,7 +2747,13 @@
    "c": "Scientists did not expect monarchs to use the sun.",
    "d": "Antennae are not where one would expect to find an internal clock.",
    "answer": "D",
-   "explanation": "Penulis menunjukkan bahwa letak sebagian jam internal di antena adalah hal yang tidak terduga."
+   "explanation": "Penulis menunjukkan bahwa letak sebagian jam internal di antena adalah hal yang tidak terduga.",
+   "fix": "",
+   "concept": "Tujuan penulis (pilihan kata)",
+   "why_a": "Migrasi monarch sudah dibahas sejak paragraf 1.",
+   "why_b": "Panjang antena tidak disebut.",
+   "why_c": "\"Surprisingly\" ada di kalimat tentang antena, bukan tentang matahari.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -2019,7 +2769,13 @@
    "c": "milkweed",
    "d": "the caterpillar",
    "answer": "C",
-   "explanation": "\"Females lay their eggs only on milkweed, and the caterpillars feed on its leaves.\" Daun milkweed."
+   "explanation": "\"Females lay their eggs only on milkweed, and the caterpillars feed on its leaves.\" Daun milkweed.",
+   "fix": "",
+   "concept": "Reference (kata ganti)",
+   "why_a": "Ulat memakan daun tumbuhan, bukan daun betina.",
+   "why_b": "Telur tidak punya daun.",
+   "why_c": "",
+   "why_d": "Ulat yang makan, jadi \"its leaves\" bukan milik ulat."
   },
   {
    "type": "question",
@@ -2035,7 +2791,13 @@
    "c": "Monarchs fly too high for birds to reach.",
    "d": "Monarchs are too small to be worth eating.",
    "answer": "A",
-   "explanation": "Ulat menyimpan zat beracun dari milkweed sehingga ulat dan kupu-kupu dewasa terasa tidak enak bagi burung."
+   "explanation": "Ulat menyimpan zat beracun dari milkweed sehingga ulat dan kupu-kupu dewasa terasa tidak enak bagi burung.",
+   "fix": "",
+   "concept": "Detail sebab-akibat",
+   "why_a": "",
+   "why_b": "Pohon cemara adalah tempat musim dingin, bukan alasan burung menghindar.",
+   "why_c": "Ketinggian terbang tidak disebut.",
+   "why_d": "Ukuran tubuh tidak disebut."
   },
   {
    "type": "question",
@@ -2051,7 +2813,13 @@
    "c": "Colder winters in Mexico",
    "d": "The loss of milkweed",
    "answer": "D",
-   "explanation": "\"The loss of milkweed caused by agriculture and development has contributed to a significant decline.\""
+   "explanation": "\"The loss of milkweed caused by agriculture and development has contributed to a significant decline.\"",
+   "fix": "",
+   "concept": "Detail (stated)",
+   "why_a": "Populasi burung tidak disebut.",
+   "why_b": "Penyakit dari serangga lain tidak disebut.",
+   "why_c": "Musim dingin di Meksiko tidak disebut.",
+   "why_d": ""
   },
   {
    "type": "group",
@@ -2067,7 +2835,13 @@
    "c": "",
    "d": "",
    "answer": "",
-   "explanation": ""
+   "explanation": "",
+   "fix": "",
+   "concept": "",
+   "why_a": "",
+   "why_b": "",
+   "why_c": "",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -2083,7 +2857,13 @@
    "c": "How air conditioners work",
    "d": "The history of city planning",
    "answer": "A",
-   "explanation": "Paragraf 2 = penyebab, paragraf 3 = dampak, paragraf 4 = solusi."
+   "explanation": "Paragraf 2 = penyebab, paragraf 3 = dampak, paragraf 4 = solusi.",
+   "fix": "",
+   "concept": "Main idea bacaan",
+   "why_a": "",
+   "why_b": "Desa hanya pembanding di paragraf 2.",
+   "why_c": "AC hanya contoh sumber panas dan dampak biaya.",
+   "why_d": "Sejarah perencanaan kota tidak dibahas."
   },
   {
    "type": "question",
@@ -2099,7 +2879,13 @@
    "c": "slightly",
    "d": "clearly",
    "answer": "D",
-   "explanation": "\"Noticeably warmer\" = jelas terasa lebih hangat."
+   "explanation": "\"Noticeably warmer\" = jelas terasa lebih hangat.",
+   "fix": "",
+   "concept": "Vocabulary in context",
+   "why_a": "\"Strangely\" berarti aneh, tidak cocok.",
+   "why_b": "\"Rarely\" berarti jarang, padahal kota \"often\" lebih hangat.",
+   "why_c": "\"Slightly\" berarti sedikit, bertentangan dengan beberapa derajat yang terasa.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -2115,7 +2901,13 @@
    "c": "At night",
    "d": "In winter",
    "answer": "C",
-   "explanation": "\"...by several degrees, particularly at night.\""
+   "explanation": "\"...by several degrees, particularly at night.\"",
+   "fix": "",
+   "concept": "Detail (particularly at night)",
+   "why_a": "Pagi hari tidak disebut.",
+   "why_b": "Siang hari adalah saat bahan menyerap panas.",
+   "why_c": "",
+   "why_d": "Musim dingin tidak disebut."
   },
   {
    "type": "question",
@@ -2131,7 +2923,13 @@
    "c": "Plants in cities release warm air at night.",
    "d": "City materials slowly release heat they absorbed during the day.",
    "answer": "D",
-   "explanation": "Aspal, beton, dan bata menyerap panas siang hari lalu melepasnya perlahan setelah matahari terbenam."
+   "explanation": "Aspal, beton, dan bata menyerap panas siang hari lalu melepasnya perlahan setelah matahari terbenam.",
+   "fix": "",
+   "concept": "Detail sebab-akibat",
+   "why_a": "Angin tidak disebut.",
+   "why_b": "Bacaan tidak menyebut kota menerima lebih banyak sinar matahari.",
+   "why_c": "Tumbuhan justru mendinginkan udara.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -2147,7 +2945,13 @@
    "c": "a difference between cities and rural areas",
    "d": "a solution to the problem",
    "answer": "C",
-   "explanation": "Penulis membandingkan: di kota panas tertahan, sedangkan di desa tanah dan tanaman cepat dingin."
+   "explanation": "Penulis membandingkan: di kota panas tertahan, sedangkan di desa tanah dan tanaman cepat dingin.",
+   "fix": "",
+   "concept": "Fungsi frasa penghubung",
+   "why_a": "Bahan kota sudah disebut sebelum \"by contrast\".",
+   "why_b": "Evapotranspirasi baru dijelaskan setelahnya.",
+   "why_c": "",
+   "why_d": "Solusi dibahas di paragraf 4."
   },
   {
    "type": "question",
@@ -2163,7 +2967,13 @@
    "c": "plants release water vapor from their leaves",
    "d": "asphalt absorbs heat from the sun",
    "answer": "C",
-   "explanation": "Definisi diberikan langsung di paragraf 2."
+   "explanation": "Definisi diberikan langsung di paragraf 2.",
+   "fix": "",
+   "concept": "Definisi istilah",
+   "why_a": "Hujan tidak disebut.",
+   "why_b": "Panas pabrik adalah faktor ketiga, bukan evapotranspirasi.",
+   "why_c": "",
+   "why_d": "Penyerapan panas aspal adalah faktor pertama."
   },
   {
    "type": "question",
@@ -2179,7 +2989,13 @@
    "c": "Air conditioners",
    "d": "Street lights",
    "answer": "D",
-   "explanation": "Paragraf 2 hanya menyebut mobil, AC, dan pabrik."
+   "explanation": "Paragraf 2 hanya menyebut mobil, AC, dan pabrik.",
+   "fix": "",
+   "concept": "Soal NOT/EXCEPT",
+   "why_a": "Cars disebut di paragraf 2.",
+   "why_b": "Factories disebut di paragraf 2.",
+   "why_c": "Air conditioners disebut di paragraf 2.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -2195,7 +3011,13 @@
    "c": "higher temperatures",
    "d": "electricity costs",
    "answer": "C",
-   "explanation": "\"Higher temperatures increase the demand... They can also worsen air quality\" — yang memperburuk kualitas udara adalah suhu tinggi."
+   "explanation": "\"Higher temperatures increase the demand... They can also worsen air quality\" — yang memperburuk kualitas udara adalah suhu tinggi.",
+   "fix": "",
+   "concept": "Reference (kata ganti)",
+   "why_a": "Cities tidak disebut sebagai subjek kalimat sebelumnya.",
+   "why_b": "AC tidak \"worsen air quality\" menurut bacaan.",
+   "why_c": "",
+   "why_d": "Biaya listrik tidak bisa memperburuk kualitas udara."
   },
   {
    "type": "question",
@@ -2211,7 +3033,13 @@
    "c": "light colors absorb more heat",
    "d": "light paint is cheaper",
    "answer": "B",
-   "explanation": "Atap dingin \"reflect sunlight rather than absorb it\"; warna terang memantulkan sinar."
+   "explanation": "Atap dingin \"reflect sunlight rather than absorb it\"; warna terang memantulkan sinar.",
+   "fix": "",
+   "concept": "Inferensi",
+   "why_a": "Tumbuhan berhubungan dengan green roofs, bukan cool roofs.",
+   "why_b": "",
+   "why_c": "Kebalikannya: warna terang memantulkan, bukan menyerap.",
+   "why_d": "Harga cat tidak disebut."
   },
   {
    "type": "question",
@@ -2227,7 +3055,13 @@
    "c": "Factory workers",
    "d": "People who live in rural areas",
    "answer": "B",
-   "explanation": "\"...particularly for elderly people and young children.\""
+   "explanation": "\"...particularly for elderly people and young children.\"",
+   "fix": "",
+   "concept": "Detail (stated)",
+   "why_a": "Pengemudi tidak disebut.",
+   "why_b": "",
+   "why_c": "Pekerja pabrik tidak disebut.",
+   "why_d": "Penduduk desa justru lebih sejuk."
   },
   {
    "type": "group",
@@ -2243,7 +3077,13 @@
    "c": "",
    "d": "",
    "answer": "",
-   "explanation": ""
+   "explanation": "",
+   "fix": "",
+   "concept": "",
+   "why_a": "",
+   "why_b": "",
+   "why_c": "",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -2259,7 +3099,13 @@
    "c": "How glaciers form, move, and shape the land",
    "d": "The formation of river valleys",
    "answer": "C",
-   "explanation": "Paragraf 1 = pembentukan, paragraf 2 = pergerakan, paragraf 3 = pengaruh pada daratan, paragraf 4 = arti penting."
+   "explanation": "Paragraf 1 = pembentukan, paragraf 2 = pergerakan, paragraf 3 = pengaruh pada daratan, paragraf 4 = arti penting.",
+   "fix": "",
+   "concept": "Main idea bacaan",
+   "why_a": "Cara mengukur suhu tidak dibahas.",
+   "why_b": "Permukaan laut hanya disebut di akhir.",
+   "why_c": "",
+   "why_d": "Lembah sungai hanya contoh di paragraf 3."
   },
   {
    "type": "question",
@@ -2275,7 +3121,13 @@
    "c": "more snow falls than melts",
    "d": "rivers freeze every winter",
    "answer": "C",
-   "explanation": "\"Glaciers develop in places where more snow falls in winter than melts during summer.\""
+   "explanation": "\"Glaciers develop in places where more snow falls in winter than melts during summer.\"",
+   "fix": "",
+   "concept": "Detail (stated)",
+   "why_a": "Panjang musim tidak disebut.",
+   "why_b": "Kerataan tanah tidak disebut.",
+   "why_c": "",
+   "why_d": "Sungai membeku tidak disebut."
   },
   {
    "type": "question",
@@ -2291,7 +3143,13 @@
    "c": "compact",
    "d": "clear",
    "answer": "C",
-   "explanation": "Udara diperas keluar sehingga es menjadi padat (dense = compact)."
+   "explanation": "Udara diperas keluar sehingga es menjadi padat (dense = compact).",
+   "fix": "",
+   "concept": "Vocabulary in context",
+   "why_a": "\"Soft\" kebalikan dari es padat.",
+   "why_b": "\"Cold\" benar untuk es, tapi bukan arti dense.",
+   "why_c": "",
+   "why_d": "\"Clear\" berarti bening, bukan padat."
   },
   {
    "type": "question",
@@ -2307,7 +3165,13 @@
    "c": "The weight of new snow pressing down on it",
    "d": "Rain that freezes on its surface",
    "answer": "C",
-   "explanation": "\"The weight presses down on the older snow beneath it, squeezing out the air and slowly changing it into dense glacial ice.\""
+   "explanation": "\"The weight presses down on the older snow beneath it, squeezing out the air and slowly changing it into dense glacial ice.\"",
+   "fix": "",
+   "concept": "Detail sebab-akibat",
+   "why_a": "Angin tidak disebut.",
+   "why_b": "Panas matahari justru mencairkan.",
+   "why_c": "",
+   "why_d": "Hujan tidak disebut."
   },
   {
    "type": "question",
@@ -2323,7 +3187,13 @@
    "c": "sliding over a thin layer of meltwater",
    "d": "melting and refreezing each day",
    "answer": "C",
-   "explanation": "\"A thin layer of meltwater at the bottom ... may allow the entire mass to slide over the ground.\""
+   "explanation": "\"A thin layer of meltwater at the bottom ... may allow the entire mass to slide over the ground.\"",
+   "fix": "",
+   "concept": "Detail (stated)",
+   "why_a": "Angin tidak disebut.",
+   "why_b": "Gletser terbentuk di darat (on land).",
+   "why_c": "",
+   "why_d": "Mencair-membeku setiap hari tidak disebut."
   },
   {
    "type": "question",
@@ -2339,7 +3209,13 @@
    "c": "stop",
    "d": "rush",
    "answer": "D",
-   "explanation": "\"Surge forward much faster\" = melaju/bergerak maju dengan cepat = rush."
+   "explanation": "\"Surge forward much faster\" = melaju/bergerak maju dengan cepat = rush.",
+   "fix": "",
+   "concept": "Vocabulary in context",
+   "why_a": "\"Melt\" tidak cocok dengan \"forward much faster\".",
+   "why_b": "\"Shrink\" berarti menyusut, tidak cocok.",
+   "why_c": "\"Stop\" kebalikan dari bergerak lebih cepat.",
+   "why_d": ""
   },
   {
    "type": "question",
@@ -2355,7 +3231,13 @@
    "c": "To emphasize how glaciers push and reshape rock and soil",
    "d": "To suggest that people use glaciers to build roads",
    "answer": "C",
-   "explanation": "Seperti buldoser, gletser mengangkut batu dan tanah serta mengikis batuan dasar sehingga membentuk ulang daratan."
+   "explanation": "Seperti buldoser, gletser mengangkut batu dan tanah serta mengikis batuan dasar sehingga membentuk ulang daratan.",
+   "fix": "",
+   "concept": "Tujuan perbandingan (analogi)",
+   "why_a": "Kecepatan dibahas di paragraf 2.",
+   "why_b": "Analogi tidak berarti gletser terbuat dari logam.",
+   "why_c": "",
+   "why_d": "Membangun jalan tidak disebut."
   },
   {
    "type": "question",
@@ -2371,7 +3253,13 @@
    "c": "the farthest points a glacier once reached",
    "d": "the places where glaciers first formed",
    "answer": "C",
-   "explanation": "Moraine \"mark the farthest points the ice once reached.\""
+   "explanation": "Moraine \"mark the farthest points the ice once reached.\"",
+   "fix": "",
+   "concept": "Detail (stated)",
+   "why_a": "Kedalaman tidak disebut.",
+   "why_b": "Kecepatan tidak disebut.",
+   "why_c": "",
+   "why_d": "Moraine menandai titik terjauh, bukan tempat terbentuk."
   },
   {
    "type": "question",
@@ -2387,7 +3275,13 @@
    "c": "sea levels",
    "d": "average temperatures",
    "answer": "A",
-   "explanation": "Ilmuwan memantau gletser dan lapisan es karena gletser dan lapisan es itu peka terhadap perubahan iklim."
+   "explanation": "Ilmuwan memantau gletser dan lapisan es karena gletser dan lapisan es itu peka terhadap perubahan iklim.",
+   "fix": "",
+   "concept": "Reference (kata ganti)",
+   "why_a": "",
+   "why_b": "Ilmuwan yang memantau, bukan yang menjadi indikator.",
+   "why_c": "Permukaan laut disebut setelahnya.",
+   "why_d": "Suhu adalah yang diukur, bukan indikator."
   },
   {
    "type": "question",
@@ -2403,7 +3297,13 @@
    "c": "Glaciers grow faster in warmer climates.",
    "d": "Glaciers store most of the Earth's salt water.",
    "answer": "A",
-   "explanation": "Air dari gletser yang menyusut menaikkan permukaan laut, sehingga dapat berdampak pada wilayah pesisir."
+   "explanation": "Air dari gletser yang menyusut menaikkan permukaan laut, sehingga dapat berdampak pada wilayah pesisir.",
+   "fix": "",
+   "concept": "Inferensi",
+   "why_a": "",
+   "why_b": "Daerah tropis tidak disebut.",
+   "why_c": "Kebalikannya: gletser menyusut saat suhu naik.",
+   "why_d": "Gletser menyimpan air tawar, bukan air asin."
   }
  ]
 }

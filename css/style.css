@@ -163,3 +163,10 @@ tr.click{cursor:pointer}
 tr.click:hover td,tr.click:focus-visible td{background:color-mix(in srgb,var(--blue) 8%,transparent)}
 tr.click:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .link{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.expl p{margin:0 0 10px}.expl>:last-child{margin-bottom:0}
+.expl .vline{font-size:1.05em}
+.expl .whybad{background:var(--badbg);border-radius:8px;padding:8px 12px}
+.expl .others{margin:0 0 10px}.expl .others summary{cursor:pointer;color:var(--blue);font-weight:600}
+.expl .others p{margin:8px 0 0}
+.expl .concept{color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+.qhint{margin:-6px 0 12px}
