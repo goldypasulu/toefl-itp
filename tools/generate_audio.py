@@ -99,10 +99,11 @@ def sources_from_config() -> list[str]:
     if not CONFIG_JS.exists():
         return ["data/bank-soal.json"]
     js = "\n".join(l for l in CONFIG_JS.read_text("utf-8").splitlines() if not l.strip().startswith("//"))
-    m = re.search(r"dataUrl\s*:\s*(\[[^\]]*\]|\"[^\"]*\"|'[^']*')", js)
-    if not m:
-        return ["data/bank-soal.json"]
-    return re.findall(r"[\"']([^\"']+)[\"']", m.group(1))
+    out = []
+    for key, default in (("dataUrl", ["data/bank-soal.json"]), ("modulUrl", ["data/modul.json"])):
+        m = re.search(key + r"\s*:\s*(\[[^\]]*\]|\"[^\"]*\"|'[^']*')", js)
+        out += re.findall(r"[\"']([^\"']+)[\"']", m.group(1)) if m else default
+    return out
 
 
 def read_source(src: str) -> str:
@@ -154,7 +155,7 @@ def load_bank(srcs: list[str]):
             opts = ["x"] * 4
         if not ans or ans not in "ABCD" or len([o for o in opts if o]) < 2:
             continue
-        qs.append({"id": rid, "part": part, "paket": paket, "group": str(r.get("group") or ""),
+        qs.append({"id": rid, "part": part, "paket": paket, "modul": str(r.get("modul") or ""), "group": str(r.get("group") or ""),
                    "content": str(r.get("content") or ""), "question": str(r.get("question") or "")})
     for q in qs:
         if q["group"] and q["group"] not in groups:
@@ -186,8 +187,8 @@ def collect_lines(groups, qs) -> dict[str, tuple[str, str]]:
         for role, text in parse_script(groups[gid]["content"]):
             add(role, text)
     # "Questions X through Y. Listen to ..." sesuai urutan tryout tiap paket (lihat startTryoutSection di app.js)
-    for paket in dict.fromkeys(q["paket"] for q in qs):
-        items = [q for p in LISTEN_PARTS for q in qs if q["part"] == p and q["paket"] == paket]
+    for paket in dict.fromkeys(q["paket"] for q in qs if not q["modul"]):
+        items = [q for p in LISTEN_PARTS for q in qs if q["part"] == p and q["paket"] == paket and not q["modul"]]
         seen = set()
         for q in items:
             if q["part"] == "LA" or not q["group"] or q["group"] in seen:

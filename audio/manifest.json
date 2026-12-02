@@ -6,7 +6,7 @@
 "N": "kokoro:am_fenrir"
 },
 "speed": 1.0,
-"count": 119,
+"count": 183,
 "clips": {
 "0012f269932a4782": {
 "r": "M",
@@ -24,7 +24,15 @@
 "r": "M",
 "v": "kokoro:am_michael"
 },
+"00f41796ca654b00": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
 "03db9cc2b9d01be1": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"05345dd26217bc73": {
 "r": "W",
 "v": "kokoro:af_heart"
 },
@@ -36,9 +44,29 @@
 "r": "N",
 "v": "kokoro:am_fenrir"
 },
+"067ae5e5d952782a": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
 "06944e5552973ae8": {
 "r": "N",
 "v": "kokoro:am_fenrir"
+},
+"0a17744806dfcf4a": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"0d50848bf1913857": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"1173031770c7e97a": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
+"11f319ae8f9ae7ac": {
+"r": "W",
+"v": "kokoro:af_heart"
 },
 "12ca771405f030e1": {
 "r": "M",
@@ -64,9 +92,17 @@
 "r": "W",
 "v": "kokoro:af_heart"
 },
+"1a1fde455c2baa1f": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
 "1d2e00e8f29ca0cf": {
 "r": "N",
 "v": "kokoro:am_fenrir"
+},
+"1f0c2655fb7b65f1": {
+"r": "W",
+"v": "kokoro:af_heart"
 },
 "2315cef6eecb20d2": {
 "r": "N",
@@ -84,6 +120,10 @@
 "r": "W",
 "v": "kokoro:af_heart"
 },
+"27721f9631fa6116": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
 "27f4b457d68529dc": {
 "r": "N",
 "v": "kokoro:am_fenrir"
@@ -100,13 +140,29 @@
 "r": "M",
 "v": "kokoro:am_michael"
 },
+"2d5801b1dca7494e": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
 "2e6bcbe2ff3cac3b": {
 "r": "M",
 "v": "kokoro:am_michael"
 },
+"2fa087f033dfe751": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"322457aafd3f5fb5": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
 "3286d4de57809fe8": {
 "r": "M",
 "v": "kokoro:am_michael"
+},
+"3466919ae8d9d5d1": {
+"r": "W",
+"v": "kokoro:af_heart"
 },
 "346c657b0f1a8cef": {
 "r": "W",
@@ -115,6 +171,10 @@
 "35867e41afe0512b": {
 "r": "N",
 "v": "kokoro:am_fenrir"
+},
+"3771c281ae4e6677": {
+"r": "M",
+"v": "kokoro:am_michael"
 },
 "379837d42e3a7d16": {
 "r": "W",
@@ -152,6 +212,10 @@
 "r": "N",
 "v": "kokoro:am_fenrir"
 },
+"4be7450e554fafd2": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
 "4f5facd45c254faf": {
 "r": "M",
 "v": "kokoro:am_michael"
@@ -164,11 +228,27 @@
 "r": "N",
 "v": "kokoro:am_fenrir"
 },
+"56d321e2f7f7a71c": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
 "581f8148a3533e24": {
 "r": "W",
 "v": "kokoro:af_heart"
 },
+"5841c80720726e22": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
+"58468428084a22cf": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
 "59636b88042101a9": {
+"r": "N",
+"v": "kokoro:am_fenrir"
+},
+"5b86a0a94cf32d36": {
 "r": "N",
 "v": "kokoro:am_fenrir"
 },
@@ -176,13 +256,41 @@
 "r": "M",
 "v": "kokoro:am_michael"
 },
+"5c37d1247865e21c": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"5c4bca632c99e5ed": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
+"5c5955d8531dda47": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
 "5ca18ff741b959e8": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"5d3986aa14710640": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"5d4773e1ae8d87fb": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"5d85eb7fab0fe923": {
 "r": "W",
 "v": "kokoro:af_heart"
 },
 "6334edf564a52e4a": {
 "r": "N",
 "v": "kokoro:am_fenrir"
+},
+"634495f8e9b0c2e8": {
+"r": "M",
+"v": "kokoro:am_michael"
 },
 "655e6617326fbf6b": {
 "r": "W",
@@ -192,6 +300,14 @@
 "r": "W",
 "v": "kokoro:af_heart"
 },
+"67366c2ee2c1dbd3": {
+"r": "N",
+"v": "kokoro:am_fenrir"
+},
+"6a9ab3a658122538": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
 "6a9c3ba9c5281465": {
 "r": "M",
 "v": "kokoro:am_michael"
@@ -199,6 +315,10 @@
 "6b734e2bb4d7b417": {
 "r": "M",
 "v": "kokoro:am_michael"
+},
+"6ca7ce295adefddf": {
+"r": "W",
+"v": "kokoro:af_heart"
 },
 "6d5c7c95a630de3f": {
 "r": "N",
@@ -212,9 +332,17 @@
 "r": "M",
 "v": "kokoro:am_michael"
 },
+"74609ec57c8d8677": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
 "7ad5ac1b65de7522": {
 "r": "N",
 "v": "kokoro:am_fenrir"
+},
+"7db1d142511ee4cf": {
+"r": "M",
+"v": "kokoro:am_michael"
 },
 "806ed616456baee6": {
 "r": "M",
@@ -228,9 +356,37 @@
 "r": "W",
 "v": "kokoro:af_heart"
 },
+"83e60ea288da6742": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
 "855ca86f94d98561": {
 "r": "N",
 "v": "kokoro:am_fenrir"
+},
+"89b6aa6e5615f9c1": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
+"89f6aae88e7903b7": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"89fa2b1bdf5f40d4": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"8c64d85d3880cc6b": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"8d6754d2a938ef7b": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
+"8e234dae0cc81114": {
+"r": "M",
+"v": "kokoro:am_michael"
 },
 "92e6f7301aeedfb2": {
 "r": "M",
@@ -240,11 +396,35 @@
 "r": "N",
 "v": "kokoro:am_fenrir"
 },
+"95f6eca29a172f89": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"97656461b984cccb": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
+"98e5d6e24f34ad46": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
+"98ffcee34da7b89b": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
+"9a13c4a4eadedb4a": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
 "9a78aeede6bab6ab": {
 "r": "N",
 "v": "kokoro:am_fenrir"
 },
 "9b655c2f1d7672d1": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
+"9b69756834a0b42a": {
 "r": "M",
 "v": "kokoro:am_michael"
 },
@@ -276,9 +456,17 @@
 "r": "W",
 "v": "kokoro:af_heart"
 },
+"a3470ec22e4fd4e2": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
 "a56b512281621a2c": {
 "r": "W",
 "v": "kokoro:af_heart"
+},
+"a67942d2cf102145": {
+"r": "M",
+"v": "kokoro:am_michael"
 },
 "a9482c1c2e79fdff": {
 "r": "W",
@@ -324,9 +512,21 @@
 "r": "N",
 "v": "kokoro:am_fenrir"
 },
+"b753cde629182772": {
+"r": "N",
+"v": "kokoro:am_fenrir"
+},
 "b96c7c67c9bb044e": {
 "r": "W",
 "v": "kokoro:af_heart"
+},
+"b995d489842039cc": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"bf7020ca5b5ff673": {
+"r": "M",
+"v": "kokoro:am_michael"
 },
 "bf883a8e1a671fe3": {
 "r": "W",
@@ -364,6 +564,10 @@
 "r": "N",
 "v": "kokoro:am_fenrir"
 },
+"cac1a3a92024ba96": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
 "cb266ee52a8a545e": {
 "r": "W",
 "v": "kokoro:af_heart"
@@ -376,6 +580,14 @@
 "r": "N",
 "v": "kokoro:am_fenrir"
 },
+"d157dc8055247710": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"d1cf788435d92251": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
 "d2116a3ae3e9ce4a": {
 "r": "N",
 "v": "kokoro:am_fenrir"
@@ -387,6 +599,14 @@
 "d3a6ecbeb1e29c61": {
 "r": "N",
 "v": "kokoro:am_fenrir"
+},
+"d5660b82d2058e8e": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
+"d5ca763a7b1c2d43": {
+"r": "M",
+"v": "kokoro:am_michael"
 },
 "d5d2780f1bb65bee": {
 "r": "W",
@@ -412,9 +632,21 @@
 "r": "M",
 "v": "kokoro:am_michael"
 },
+"dcf85b13661bf5a4": {
+"r": "M",
+"v": "kokoro:am_michael"
+},
 "e41f1b0a118a55b2": {
 "r": "N",
 "v": "kokoro:am_fenrir"
+},
+"e4acba058a43ece8": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"e4f1ba23e0e91d9e": {
+"r": "M",
+"v": "kokoro:am_michael"
 },
 "e50c0f71bab56afe": {
 "r": "N",
@@ -432,6 +664,22 @@
 "r": "N",
 "v": "kokoro:am_fenrir"
 },
+"e9d866e2fc608b0d": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"eac2d022bb15b4b9": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"eb42e93d6fdd1cb2": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
+"ec902152ac2c0dfb": {
+"r": "W",
+"v": "kokoro:af_heart"
+},
 "ec911a9a2fda6287": {
 "r": "M",
 "v": "kokoro:am_michael"
@@ -439,6 +687,10 @@
 "ecd8cbb442ede02a": {
 "r": "M",
 "v": "kokoro:am_michael"
+},
+"eda80ce14759937c": {
+"r": "N",
+"v": "kokoro:am_fenrir"
 },
 "edf2eb6ac85a2b8e": {
 "r": "W",
@@ -483,6 +735,10 @@
 "fcbea4a49c81d58e": {
 "r": "N",
 "v": "kokoro:am_fenrir"
+},
+"fdd44caa8f4c4743": {
+"r": "M",
+"v": "kokoro:am_michael"
 }
 }
 }

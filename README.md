@@ -4,7 +4,8 @@ Aplikasi web statis untuk persiapan TOEFL ITP: latihan per section dengan pembah
 
 ## Fitur
 
-- **Latihan per section**: Listening Part A/B/C, Structure, Written Expression, dan Reading. Pembahasan bisa muncul langsung setelah menjawab atau di akhir latihan.
+- **Belajar dulu sebelum tes**: 64 topik (29 modul Structure, 15 unit Listening, 20 bacaan Reading). Tiap topik berisi materi lalu latihan yang langsung dibahas, dengan progres dan skor per topik. Saat ini materi dan soal tersedia untuk Structure modul 1–5 dan Listening unit 1–3; topik lain berstatus "Segera".
+- **Latihan bebas per section**: Listening Part A/B/C, Structure, Written Expression, dan Reading dari paket tryout. Pembahasan bisa muncul langsung setelah menjawab atau di akhir latihan.
 - **Full tryout**: 3 section berurutan (Listening ± 35 menit, Structure 25 menit, Reading 55 menit). Audio listening diputar sekali dengan mode lanjut otomatis seperti ujian asli.
 - **Pembahasan** untuk setiap soal, lengkap dengan transkrip listening dan bacaan.
 - **Prediksi skor** (310-677) dari rata-rata tiga hasil terakhir tiap section, memakai tabel konversi ITP yang umum dipakai buku persiapan. Ini perkiraan, bukan skor resmi.
@@ -92,6 +93,16 @@ window.TOEFL_CONFIG = { dataUrl: ["data/bank-soal.json", "data/paket-2.csv"] };
 ### Cara 3: Impor file di aplikasi
 
 **Bank soal › Impor file**: pilih .csv atau .json. Pilih "Ganti semua soal" atau "Tambahkan ke bank sekarang". Tersimpan di browser itu saja.
+
+## Modul belajar (`data/modul.json`)
+
+Modul terpisah dari paket tryout, supaya soal tryout tetap belum pernah dilihat. Isi file:
+
+- `sections`: judul section dan nama kelompok Structure (A–D).
+- `modules`: daftar topik. Tiap topik punya `id` (misalnya `S-06`, `L-04`, `R-01`), `sec`, `no`, `group` (khusus Structure), `title`, `desc`, `n` (jumlah soal yang direncanakan), dan `materi`. Materi ditulis dengan Markdown sederhana: `## judul`, `- daftar`, `> contoh`, `**tebal**`, `*miring*`, `` `kode` ``, dan tabel `| a | b |`.
+- `items`: soal dengan kolom yang sama seperti bank soal, ditambah kolom `modul` berisi id topiknya.
+
+Topik tanpa soal tampil dengan status "Segera". Audio listening untuk modul ikut dibuat oleh `tools/generate_audio.py` dan GitHub Actions. Progres disimpan di browser (localStorage). Hasil latihan modul tidak dihitung ke prediksi skor, karena soalnya fokus satu topik.
 
 ## Format kolom
 

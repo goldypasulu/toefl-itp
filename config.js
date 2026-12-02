@@ -7,9 +7,12 @@
 //  - link JSON/CSV lain yang mengizinkan akses (CORS), misalnya raw.githubusercontent.com
 // Bisa juga daftar beberapa sumber sekaligus: ["data/bank-soal.json", "https://...csv"]
 //
+// modulUrl: modul belajar (materi + soal per topik), terpisah dari paket tryout. Isi "" untuk mematikan.
+//
 // audioUrl: folder audio listening natural hasil tools/generate_audio.py (default "audio/").
 // Kalimat yang belum punya rekaman otomatis memakai suara browser. Isi "" untuk mematikan.
 window.TOEFL_CONFIG = {
   dataUrl: "data/bank-soal.json",
+  modulUrl: "data/modul.json",
   audioUrl: "audio/"
 };

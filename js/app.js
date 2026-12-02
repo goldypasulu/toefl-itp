@@ -85,7 +85,7 @@ function normalize(rows) {
     if (ids.has(id)) { warnings.push(`ID ganda: ${id}`); id += '-' + (++auto); }
     ids.add(id);
     const paket = String(r.paket || 'Umum').trim() || 'Umum';
-    if (type === 'group') { groups[id] = { id, part: p, paket, title: String(r.title || ''), content: String(r.content || '') }; order.push(['g', id]); return; }
+    if (type === 'group') { groups[id] = { id, part: p, paket, title: String(r.title || ''), content: String(r.content || ''), modul: String(r.modul || '') }; order.push(['g', id]); return; }
     const ans = String(r.answer || '').trim().toUpperCase().charAt(0);
     let opts = [r.a, r.b, r.c, r.d].map(x => String(x ?? ''));
     const question = String(r.question || '');
@@ -96,7 +96,7 @@ function normalize(rows) {
     }
     if (!ans || !'ABCD'.includes(ans)) { warnings.push(`${where}: kunci jawaban kosong atau bukan A-D, soal dilewati`); return; }
     if (opts.filter(Boolean).length < 2) { warnings.push(`${where}: pilihan jawaban kurang dari 2, soal dilewati`); return; }
-    qs.push({ id, part: p, paket, group: String(r.group || ''), content: String(r.content || ''), question, opts, answer: ans, expl: String(r.explanation || ''), fix: String(r.fix || ''), concept: String(r.concept || ''), why: ['a', 'b', 'c', 'd'].map(k => String(r['why_' + k] || '')) });
+    qs.push({ id, part: p, paket, modul: String(r.modul || ''), group: String(r.group || ''), content: String(r.content || ''), question, opts, answer: ans, expl: String(r.explanation || ''), fix: String(r.fix || ''), concept: String(r.concept || ''), why: ['a', 'b', 'c', 'd'].map(k => String(r['why_' + k] || '')) });
     order.push(['q', id]);
   });
   qs.forEach(q => { if (q.group && !groups[q.group]) { warnings.push(`${q.id}: grup "${q.group}" tidak ditemukan`); q.group = ''; } });
@@ -105,6 +105,53 @@ function normalize(rows) {
 function setBank(rows, source, at, errs = []) {
   const n = normalize(rows);
   BANK = { ...n, raw: rows, source, at, warnings: [...errs, ...n.warnings] };
+  attachModules();
+}
+
+/* ---------- modul belajar (data/modul.json, terpisah dari paket tryout) ---------- */
+let MOD = { list: [], groups: {}, qs: [], gq: {}, sec: {} };
+async function loadModules() {
+  const u = CFG.modulUrl === undefined ? 'data/modul.json' : CFG.modulUrl;
+  if (!u) return;
+  try {
+    const j = JSON.parse(await fetchText(u));
+    const n = normalize((j.items || []).map(r => ({ ...r, paket: r.paket || 'Modul' })));
+    n.qs.forEach(q => { if (!q.modul) q.modul = '?'; });
+    MOD = { list: j.modules || [], sec: j.sections || {}, groups: n.groups, qs: n.qs };
+    if (n.warnings.length) console.warn('Modul:', n.warnings);
+  } catch (e) { console.warn('Gagal memuat modul:', e.message); }
+  attachModules();
+}
+function attachModules() {
+  BANK.qs = BANK.qs.filter(q => !q.modul).concat(MOD.qs);
+  Object.assign(BANK.groups, MOD.groups);
+}
+const bankQs = () => BANK.qs.filter(q => !q.modul);
+const modQs = id => BANK.qs.filter(q => q.modul === id);
+const modById = id => MOD.list.find(m => m.id === id);
+const modLabel = m => `${({ S: 'Modul', L: 'Unit', R: 'Bacaan' })[m.sec]} ${m.no}`;
+const modProg = () => store.get('mod', {});
+function modStatus(m, pr) {
+  const n = modQs(m.id).length, x = pr[m.id] || {};
+  if (!n) return { key: 'soon', text: 'Segera', n: m.n || 0 };
+  if (x.best) return { key: 'done', text: `Skor ${x.best[0]}/${x.best[1]}`, n };
+  if (x.read) return { key: 'read', text: 'Materi dibaca', n };
+  return { key: 'new', text: 'Belum', n };
+}
+// Materi ditulis dengan Markdown sederhana: ## judul, - daftar, > contoh, **tebal**, *miring*, `kode`, tabel | a | b |.
+function md(text) {
+  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/`(.+?)`/g, '<code>$1</code>');
+  return String(text || '').split(/\n\s*\n/).map(b => {
+    const lines = b.trim().split('\n');
+    if (/^##\s/.test(lines[0])) return `<h3>${inline(lines[0].replace(/^##\s*/, ''))}</h3>` + (lines.length > 1 ? md(lines.slice(1).join('\n')) : '');
+    if (lines.every(l => /^\s*-\s/.test(l))) return `<ul>${lines.map(l => `<li>${inline(l.replace(/^\s*-\s*/, ''))}</li>`).join('')}</ul>`;
+    if (lines.every(l => /^>/.test(l))) return `<div class="ex">${lines.map(l => `<p>${inline(l.replace(/^>\s?/, ''))}</p>`).join('')}</div>`;
+    if (lines.every(l => /^\|/.test(l))) {
+      const rows = lines.filter(l => !/^\|[\s-|]+\|$/.test(l)).map(l => l.replace(/^\||\|$/g, '').split('|').map(c => inline(c.trim())));
+      return `<div class="scroll"><table class="stack"><thead><tr>${rows[0].map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    }
+    return `<p>${lines.map(inline).join('<br>')}</p>`;
+  }).join('');
 }
 async function fetchText(url) {
   const r = await fetch(url, { cache: 'no-store' });
@@ -125,8 +172,8 @@ async function loadBank() {
   if (c && Array.isArray(c.rows)) setBank(c.rows, c.source, c.at);
   else await loadDefault();
 }
-const pakets = () => [...new Set(BANK.qs.map(q => q.paket))];
-const qsOf = (part, paket) => BANK.qs.filter(q => q.part === part && (!paket || q.paket === paket));
+const pakets = () => [...new Set(bankQs().map(q => q.paket))];
+const qsOf = (part, paket) => BANK.qs.filter(q => !q.modul && q.part === part && (!paket || q.paket === paket));
 function unitsOf(part, paket) {
   const list = qsOf(part, paket);
   if (!PARTS[part].grouped) return list.map(q => [q]);
@@ -280,18 +327,20 @@ function prediction() {
 /* ---------- router ---------- */
 let S = null; // sesi aktif
 let timerId = null;
-const VIEWS = { beranda: vHome, latihan: vPractice, tryout: vTryout, riwayat: vHistory, bank: vBank, suara: vVoice, sesi: vSession, hasil: vResult };
+const VIEWS = { modul: vModule, beranda: vHome, latihan: vPractice, tryout: vTryout, riwayat: vHistory, bank: vBank, suara: vVoice, sesi: vSession, hasil: vResult };
 async function route() {
-  let v = (location.hash || '#beranda').slice(1);
+  let v = (location.hash || '#beranda').slice(1), arg = '';
+  const mm = v.match(/^modul-(.+)$/); if (mm) { v = 'modul'; arg = decodeURIComponent(mm[1]); }
   if (S && v !== 'sesi') {
     const ok = await ask('Keluar dari sesi ini? Jawaban yang belum dikirim akan hilang.', [{ label: 'Lanjutkan sesi', val: false, cls: 'ghost' }, { label: 'Keluar', val: true, cls: 'danger' }]);
     if (!ok) { history.replaceState(null, '', '#sesi'); return; }
     endSession();
   }
   if (!VIEWS[v] || (v === 'sesi' && !S) || (v === 'hasil' && !LAST)) v = 'beranda';
-  $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  if (v === 'modul' && !modById(arg)) v = 'latihan';
+  $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === (v === 'modul' ? 'latihan' : v)));
   $('.top').classList.toggle('session', v === 'sesi');
-  VIEWS[v]();
+  VIEWS[v](arg);
   if (v !== 'sesi') window.scrollTo(0, 0);
 }
 function go(v) { if (location.hash === '#' + v) route(); else location.hash = v; }
@@ -329,7 +378,7 @@ function vHome() {
       <button class="tile" data-go="riwayat"><b>Riwayat</b><span>${h.length ? `${h.length} sesi tercatat, ${tries.length} tryout.` : 'Belum ada sesi.'}</span></button>
     </div>
   </section>
-  ${BANK.qs.length ? '' : `<p class="msg err">Bank soal kosong atau gagal dimuat. Buka menu Bank soal.</p>`}
+  ${bankQs().length ? '' : `<p class="msg err">Bank soal kosong atau gagal dimuat. Buka menu Bank soal.</p>`}
   ${BANK.warnings.some(w => w.startsWith('Gagal')) ? `<p class="msg err">${esc(BANK.warnings.find(w => w.startsWith('Gagal')))}</p>` : ''}
   ${canAudio() ? '' : `<p class="note" style="margin-top:20px">Rekaman audio listening belum tersedia. Listening tetap bisa dikerjakan dengan membaca transkrip.</p>`}`;
   $('#tg').onchange = e => { const v = Math.min(677, Math.max(310, +e.target.value || 500)); store.set('target', v); vHome(); };
@@ -338,13 +387,71 @@ function vHome() {
 
 /* ---------- Latihan ---------- */
 function vPractice() {
+  const tab = store.get('ltab', 'S'), pr = modProg();
+  const secs = [['L', 'Listening'], ['S', 'Structure'], ['R', 'Reading']];
+  const ofSec = k => MOD.list.filter(m => m.sec === k);
+  const done = m => !!(pr[m.id] && pr[m.id].best);
+  const total = MOD.list.length, nDone = MOD.list.filter(done).length;
+  const last = modById(store.get('modLast', ''));
+  const next = (last && modQs(last.id).length && !done(last) ? last : null) || MOD.list.find(m => modQs(m.id).length && !done(m)) || last;
+  const tabs = `<div class="seg mtabs" role="tablist">${secs.map(([k, l]) => `<button role="tab" data-tab="${k}" class="${tab === k ? 'on' : ''}">${l} <span class="cnt">${ofSec(k).length}</span></button>`).join('')}<button role="tab" data-tab="bebas" class="${tab === 'bebas' ? 'on' : ''}">Latihan bebas</button></div>`;
+  const head = `
+  <section class="learn">
+    <div><h1>Belajar dulu sebelum tes</h1><p class="lead">Pelajari materinya, lalu kerjakan latihan. Setiap soal langsung dibahas.</p></div>
+    ${total ? `<div class="card lsum">
+      <div class="lbig"><b>${nDone}</b><span>dari ${total} topik dilatih</span></div>
+      <div class="lsecs">${secs.map(([k, l]) => { const a = ofSec(k), d = a.filter(done).length; return `<div><div class="row between small"><span>${l}</span><b>${d}/${a.length}</b></div><div class="meter"><i style="width:${a.length ? Math.round(d / a.length * 100) : 0}%"></i></div></div>`; }).join('')}</div>
+      ${next ? `<button class="btn pri lnext" data-mod="${esc(next.id)}"><span>Lanjutkan</span><small>${esc(modLabel(next))} · ${esc(next.title)}</small></button>` : ''}
+    </div>` : ''}
+  </section>
+  ${total ? tabs : ''}`;
+  if (tab !== 'bebas' && total) {
+    const list = ofSec(tab), groups = (MOD.sec[tab] && MOD.sec[tab].groups) || {};
+    let lastG = null, rows = '';
+    list.forEach(m => {
+      if (m.group && m.group !== lastG) { rows += `<div class="mgroup"><span class="gl">${esc(m.group)}</span>${esc(groups[m.group] || '')}</div>`; lastG = m.group; }
+      const st = modStatus(m, pr);
+      rows += `<button class="mrow ${st.key}" data-mod="${esc(m.id)}" ${st.key === 'soon' ? 'disabled' : ''}>
+        <span class="mno">${String(m.no).padStart(2, '0')}</span>
+        <span class="mtxt"><b>${esc(m.title)}</b><span class="small muted">${esc(modLabel(m))} · ${esc(m.desc || '')} · ${st.n} soal</span></span>
+        <span class="mst">${st.text}</span></button>`;
+    });
+    app.innerHTML = `${head}<p class="small muted" style="margin:14px 0 6px">${esc((MOD.sec[tab] && MOD.sec[tab].title) || '')} · ${list.length} ${tab === 'S' ? 'modul' : tab === 'L' ? 'unit' : 'bacaan'}</p><div class="mlist">${rows}</div>`;
+    bindLearn();
+    return;
+  }
+  vFree(head);
+}
+function bindLearn() {
+  $$('[data-tab]').forEach(b => b.onclick = () => { store.set('ltab', b.dataset.tab); vPractice(); });
+  $$('[data-mod]').forEach(b => b.onclick = () => go('modul-' + b.dataset.mod));
+}
+function vModule(id) {
+  const m = modById(id), qs = modQs(id), pr = modProg();
+  pr[id] = Object.assign({}, pr[id], { read: true }); store.set('mod', pr); store.set('modLast', id);
+  const secName = { S: 'Structure & Written Expression', L: 'Listening Comprehension', R: 'Reading Comprehension' }[m.sec];
+  const grp = m.group && MOD.sec[m.sec] && MOD.sec[m.sec].groups ? ` · Kelompok ${m.group}: ${MOD.sec[m.sec].groups[m.group]}` : '';
+  const x = pr[id];
+  app.innerHTML = `
+  <p><a href="#latihan" class="back">← Semua ${m.sec === 'S' ? 'modul' : m.sec === 'L' ? 'unit' : 'bacaan'}</a></p>
+  <p class="small muted" style="margin:0">${esc(secName)}${esc(grp)}</p>
+  <h1 style="margin-top:4px">${esc(modLabel(m))} · ${esc(m.title)}</h1>
+  <p class="lead">${esc(m.desc || '')}</p>
+  <article class="card materi">${m.materi ? md(m.materi) : '<p class="muted">Materi untuk topik ini belum tersedia.</p>'}</article>
+  <div class="card mstartbox">
+    <div><b>Latihan ${qs.length} soal</b><div class="small muted">${x.best ? `Skor terbaik ${x.best[0]}/${x.best[1]}${x.lastScore ? ` · terakhir ${x.lastScore[0]}/${x.lastScore[1]}` : ''}` : 'Setiap soal langsung dibahas setelah kamu menjawab.'}</div></div>
+    <button class="btn pri" id="mgo" ${qs.length ? '' : 'disabled'}>${x.best ? 'Ulangi latihan' : 'Mulai latihan'}</button>
+  </div>`;
+  const b = $('#mgo'); if (b) b.onclick = () => startSession({ mode: 'latihan', title: `${modLabel(m)} · ${m.title}`, items: qs, reveal: 'instant', paket: 'Modul', modul: id });
+}
+function vFree(head) {
   const st = Object.assign({ sel: 'LA', n: 10, paket: '', reveal: 'instant', order: 'acak' }, store.get('pset', {}));
   const avail = k => (k === 'L' ? SECS.L.parts : k === 'SW' ? SECS.S.parts : [k]).reduce((a, p) => a + qsOf(p, st.paket).length, 0);
   const tile = (k, name, desc) => `<button class="tile ${st.sel === k ? 'sel' : ''}" data-sel="${k}"><b>${name}</b><span>${desc}</span><span class="tag">${avail(k)} soal</span></button>`;
   const pk = pakets();
-  app.innerHTML = `
-  <h1>Latihan per section</h1>
-  <p class="lead">Pilih bagian yang mau dilatih. Setiap soal punya pembahasan, dan hasilnya ikut dihitung ke prediksi skor.</p>
+  app.innerHTML = `${head || ''}
+  <h2 style="margin-top:22px">Latihan bebas per section</h2>
+  <p class="lead">Soal dari paket tryout. Hasilnya ikut dihitung ke prediksi skor.</p>
   <h3 style="margin-top:22px">Listening Comprehension</h3>
   <div class="grid">${tile('LA', 'Part A', PARTS.LA.desc)}${tile('LB', 'Part B', PARTS.LB.desc)}${tile('LC', 'Part C', PARTS.LC.desc)}${tile('L', 'Semua Listening', 'Campuran Part A, B, dan C')}</div>
   <h3 style="margin-top:22px">Structure & Written Expression</h3>
@@ -362,6 +469,7 @@ function vPractice() {
     <button class="btn pri" id="go">Mulai latihan</button>
   </div>`;
   const save = () => store.set('pset', st);
+  bindLearn();
   $$('[data-sel]').forEach(b => b.onclick = () => { st.sel = b.dataset.sel; save(); vPractice(); });
   $('#pn').onchange = e => { st.n = +e.target.value; save(); };
   $('#pp').onchange = e => { st.paket = e.target.value; save(); vPractice(); };
@@ -667,9 +775,14 @@ function finishSession(timeUp) {
     LAST = { e, items, ans };
   } else {
     const r = grade(s.items, s.ans), scaled = {}, secN = {};
-    Object.entries(r.perSec).forEach(([k, [c, t]]) => { if (t >= 5) { scaled[k] = conv(k, c, t); secN[k] = t; } });
+    if (!s.modul) Object.entries(r.perSec).forEach(([k, [c, t]]) => { if (t >= 5) { scaled[k] = conv(k, c, t); secN[k] = t; } });
     const correct = s.items.filter(q => s.ans[q.id] === q.answer).length;
-    const e = { ts: Date.now(), mode: 'latihan', title: s.title, paket: s.paket, n: s.items.length, correct, perPart: r.perPart, secN, scaled, dur: Date.now() - s.start, ids: s.items.map(q => q.id), ans: s.ans };
+    const e = { ts: Date.now(), mode: 'latihan', title: s.title, paket: s.paket, n: s.items.length, correct, perPart: r.perPart, secN, scaled, dur: Date.now() - s.start, ids: s.items.map(q => q.id), ans: s.ans, modul: s.modul || undefined };
+    if (s.modul) {
+      const pr = modProg(), x = Object.assign({ read: true }, pr[s.modul]), sc = [correct, s.items.length];
+      x.lastScore = sc; if (!x.best || sc[0] / sc[1] >= x.best[0] / x.best[1]) x.best = sc;
+      pr[s.modul] = x; store.set('mod', pr);
+    }
     saveHist(e);
     LAST = { e, items: s.items, ans: s.ans };
   }
@@ -702,7 +815,7 @@ function vResult() {
   <div class="row between" style="margin-top:26px"><h2 style="margin:0">Pembahasan</h2>
     <div class="seg" role="group">${[['semua', `Semua (${items.length})`], ['salah', `Salah/kosong (${wrong})`], ['benar', `Benar (${items.length - wrong})`]].map(([k, l]) => `<button data-f="${k}" class="${RFILTER === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
   <div id="rv" style="margin-top:14px"></div>
-  <div class="row" style="margin-top:20px"><button class="btn pri" data-go="${e.mode === 'tryout' ? 'tryout' : 'latihan'}">${e.mode === 'tryout' ? 'Tryout lagi' : 'Latihan lagi'}</button>${fromHist ? '<button class="btn ghost" data-go="riwayat">Kembali ke riwayat</button>' : ''}<button class="btn ghost" data-go="beranda">Lihat prediksi skor</button></div>`;
+  <div class="row" style="margin-top:20px">${e.modul && modById(e.modul) ? `<button class="btn pri" data-go="modul-${esc(e.modul)}">Kembali ke materi</button><button class="btn ghost" data-go="latihan">Semua modul</button>` : `<button class="btn pri" data-go="${e.mode === 'tryout' ? 'tryout' : 'latihan'}">${e.mode === 'tryout' ? 'Tryout lagi' : 'Latihan lagi'}</button>`}${fromHist ? '<button class="btn ghost" data-go="riwayat">Kembali ke riwayat</button>' : ''}<button class="btn ghost" data-go="beranda">Lihat prediksi skor</button></div>`;
   $$('[data-f]').forEach(b => b.onclick = () => { RFILTER = b.dataset.f; vResult(); });
   $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
   renderReview(items, ans);
@@ -764,12 +877,12 @@ let BROWSE = { part: '', q: '', lim: 30 };
 function vBank() {
   const pk = pakets(), custom = !!store.get('bank', null);
   const cnt = (p, part) => qsOf(part, p).length;
-  const list = BANK.qs.filter(q => (!BROWSE.part || q.part === BROWSE.part) && (!BROWSE.q || (q.question + ' ' + q.id + ' ' + q.content).toLowerCase().includes(BROWSE.q.toLowerCase())));
+  const list = bankQs().filter(q => (!BROWSE.part || q.part === BROWSE.part) && (!BROWSE.q || (q.question + ' ' + q.id + ' ' + q.content).toLowerCase().includes(BROWSE.q.toLowerCase())));
   app.innerHTML = `
   <h1>Bank soal</h1>
   <p class="lead">Soal bisa diganti kapan saja tanpa mengubah kode: lewat Google Sheets, file CSV/JSON, atau file di repo GitHub.</p>
   <div class="card" style="margin-top:18px">
-    <div class="row between"><div><b>Sumber aktif:</b> ${esc(BANK.source || '–')}<div class="small muted">${BANK.at ? 'Dimuat ' + fmtDate(BANK.at) : ''} · ${BANK.qs.length} soal, ${Object.keys(BANK.groups).length} percakapan/bacaan</div></div>
+    <div class="row between"><div><b>Sumber aktif:</b> ${esc(BANK.source || '–')}<div class="small muted">${BANK.at ? 'Dimuat ' + fmtDate(BANK.at) : ''} · ${bankQs().length} soal, ${Object.keys(BANK.groups).filter(k => !BANK.groups[k].modul).length} percakapan/bacaan</div></div>
     ${custom ? '<button class="btn ghost" id="rst">Kembali ke bank bawaan</button>' : ''}</div>
     <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Paket</th>${PORDER.map(p => `<th class="num">${p}</th>`).join('')}<th class="num">Total</th></tr></thead><tbody>
       ${pk.map(p => `<tr><td>${esc(p)}</td>${PORDER.map(x => `<td class="num">${cnt(p, x)}</td>`).join('')}<td class="num"><b>${BANK.qs.filter(q => q.paket === p).length}</b></td></tr>`).join('')}
@@ -905,7 +1018,7 @@ document.addEventListener('pointerdown', () => TTS.unlock(), { once: true, captu
 document.addEventListener('keydown', () => TTS.unlock(), { once: true, capture: true });
 
 (async () => {
-  try { await Promise.all([loadBank(), AUDIO.init()]); } catch (e) { BANK.warnings.push('Gagal memuat bank soal: ' + e.message); }
+  try { await Promise.all([loadBank(), AUDIO.init()]); await loadModules(); } catch (e) { BANK.warnings.push('Gagal memuat bank soal: ' + e.message); }
   if (location.hash === '#sesi' || location.hash === '#hasil') history.replaceState(null, '', '#beranda');
   route();
 })();
