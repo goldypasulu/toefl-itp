@@ -8,9 +8,9 @@ Aplikasi web statis untuk persiapan TOEFL ITP: latihan per section dengan pembah
 - **Full tryout**: 3 section berurutan (Listening ± 35 menit, Structure 25 menit, Reading 55 menit). Audio listening diputar sekali dengan mode lanjut otomatis seperti ujian asli.
 - **Pembahasan** untuk setiap soal, lengkap dengan transkrip listening dan bacaan.
 - **Prediksi skor** (310-677) dari rata-rata tiga hasil terakhir tiap section, memakai tabel konversi ITP yang umum dipakai buku persiapan. Ini perkiraan, bukan skor resmi.
-- **Audio listening natural**: rekaman MP3 dari TTS neural (Kokoro open source, Microsoft Neural, atau Google Cloud) dibuat sekali lalu di-hosting gratis bersama situs. Kalimat yang belum direkam otomatis memakai suara browser (Web Speech API). Kecepatan bisa diatur.
+- **Audio listening natural**: rekaman MP3 dari TTS neural (Kokoro open source, Microsoft Neural, atau Google Cloud) dibuat sekali lalu di-hosting gratis bersama situs. Tidak ada suara robot browser. Kecepatan bisa diatur.
 - **Bank soal dinamis**: Google Sheets, file CSV/JSON, atau file di repo. Bank bawaan berisi 1 paket lengkap (140 soal orisinal).
-- Riwayat dan pengaturan tersimpan di browser (localStorage), tidak dikirim ke mana pun.
+- Riwayat bisa diklik untuk membuka jawaban dan pembahasan sesi itu. Riwayat dan pengaturan tersimpan di browser (localStorage), tidak dikirim ke mana pun.
 
 ## Hosting gratis (GitHub Pages + GitHub Actions)
 
@@ -27,11 +27,12 @@ Alternatif tanpa Actions: Netlify (drag-and-drop folder ke app.netlify.com/drop)
 
 ## Audio listening natural
 
-Suara text-to-speech bawaan browser sering terdengar robotik, terutama suara pria di Mac/iPhone. Karena itu aplikasi memutar rekaman MP3 yang dibuat sebelumnya dengan TTS neural:
+Aplikasi hanya memutar rekaman MP3 yang dibuat sebelumnya dengan TTS neural (suara text-to-speech bawaan browser tidak dipakai karena terdengar robotik):
 
 - Setiap baris naskah (`M:`, `W:`, `N:`) dan setiap pertanyaan menjadi satu klip di folder `audio/`. Nama file adalah hash dari peran + teks, jadi hanya kalimat baru atau yang diubah yang dibuat ulang.
-- Kalimat yang belum punya klip (misalnya soal baru dari Google Sheets yang belum diproses) otomatis memakai suara browser.
-- Menu **Suara** di aplikasi menunjukkan berapa kalimat yang sudah punya audio natural, dan bisa beralih ke suara browser.
+- Soal yang audionya belum dibuat (misalnya soal baru dari Google Sheets yang belum diproses) menampilkan transkrip sampai audionya dibuat.
+- Menu **Suara** di aplikasi menunjukkan berapa kalimat yang sudah direkam.
+- Alur seperti ujian asli: Part B dan C memutar percakapan/talk sekali tanpa soal tampil, lalu tiap pertanyaan dibacakan dan pilihan jawaban muncul. Pertanyaan listening tidak ditulis, dan audio tidak bisa diulang (kecuali Part A di mode latihan).
 
 ### Membuat audio di komputer sendiri
 
@@ -113,5 +114,4 @@ Satu tryout penuh butuh 30 (LA) + 8 (LB) + 12 (LC) + 15 (S) + 25 (W) + 50 (R) = 
 ## Catatan
 
 - Soal bawaan adalah soal latihan orisinal bergaya TOEFL ITP, bukan soal resmi ETS.
-- Suara browser (cadangan) tergantung perangkat. Aplikasi memilih suara paling natural yang ada (Natural/Online/Enhanced) dan menghindari suara lama yang robotik.
 - Struktur file: `index.html`, `config.js` (sumber data), `css/style.css`, `js/app.js`, `data/` (bank soal), `audio/` (klip MP3 + `manifest.json`), `tools/` (generator audio), `.github/workflows/audio.yml` (otomatisasi).

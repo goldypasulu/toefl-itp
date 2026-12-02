@@ -173,64 +173,13 @@ const AUDIO = {
   },
   label(spec) { const [e, v] = String(spec || '').split(':'); return v ? `${v} (${({ kokoro: 'Kokoro', edge: 'Microsoft Neural', google: 'Google Cloud' })[e] || e})` : '–'; }
 };
-const canAudio = () => TTS.ok || AUDIO.n > 0;
+const canAudio = () => AUDIO.n > 0;
+const wait = ms => new Promise(r => setTimeout(r, ms));
 
-/* ---------- text-to-speech ---------- */
+/* ---------- pemutar audio (hanya rekaman natural, tanpa suara browser) ---------- */
 const TTS = {
-  ok: 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined',
-  voices: [], token: 0, listeners: [], el: null,
-  init() {
-    if (!this.ok) return;
-    const load = () => {
-      this.voices = speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)).sort((a, b) => this.quality(b) - this.quality(a));
-      this.listeners.forEach(f => f());
-    };
-    load();
-    speechSynthesis.addEventListener ? speechSynthesis.addEventListener('voiceschanged', load) : (speechSynthesis.onvoiceschanged = load);
-  },
-  cfg() { return Object.assign({ accent: 'en-US', rate: 0.95, M: '', W: '', N: '', gap: 12, src: 'natural' }, store.get('voice', {})); },
-  useClips() { return AUDIO.n > 0 && (this.cfg().src !== 'browser' || !this.ok); },
-  pool() {
-    const a = this.cfg().accent.toLowerCase();
-    const v = this.voices.filter(x => a === 'any' || x.lang.replace('_', '-').toLowerCase().startsWith(a));
-    return v.length ? v : this.voices;
-  },
-  // Suara neural/online jauh lebih natural; suara efek dan suara lama macOS (Fred, Eddy, Reed, dst.) terdengar robot.
-  quality(v) {
-    const n = v.name.toLowerCase();
-    let s = 0;
-    if (/natural|neural/.test(n)) s += 6;
-    if (/online/.test(n)) s += 2;
-    if (/enhanced|premium|siri/.test(n)) s += 4;
-    if (/google/.test(n)) s += 2;
-    if (!v.localService) s += 1;
-    if (/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|fred|kathy|grandpa|grandma|rocko|shelley|sandy|reed|eddy|\bflo\b/.test(n)) s -= 10;
-    return s;
-  },
-  gender(v) {
-    const n = v.name.toLowerCase();
-    if (/female|woman|samantha|victoria|karen|moira|tessa|fiona|zira|susan|hazel|serena|kate|allison|\bava|joanna|kendra|kimberly|salli|emma|\bamy|aria|jenny|libby|sonia|natasha|clara|michelle|catherine|\bana\b|nancy|\bsara\b|zoe|nicky|shelley|sandy|grandma|\bflo\b|google us english|uk english female/.test(n)) return 'W';
-    if (/\bmale|daniel|\balex\b|fred|david|mark|george|\btom\b|aaron|arthur|rishi|oliver|james|\bguy\b|ryan|\beric\b|brian|matthew|justin|joey|thomas|william|andrew|christopher|roger|steffan|davis|tony|jason|evan|nathan|reed|rocko|eddy|ralph|grandpa|uk english male/.test(n)) return 'M';
-    return '';
-  },
-  pick() {
-    const c = this.cfg(), pool = this.pool(), all = this.voices;
-    const byId = id => all.find(v => v.voiceURI === id);
-    let M = byId(c.M) || pool.find(v => this.gender(v) === 'M');
-    let W = byId(c.W) || pool.find(v => this.gender(v) === 'W');
-    const any = pool[0];
-    M = M || any; W = W || any;
-    let N = byId(c.N) || pool.find(v => v !== M && v !== W) || M;
-    const same = M && W && M === W;
-    return { M: { voice: M, pitch: same ? 0.8 : 1 }, W: { voice: W, pitch: same ? 1.25 : 1 }, N: { voice: N, pitch: 1 } };
-  },
-  split(text) {
-    const parts = String(text).replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [];
-    const out = []; let cur = '';
-    parts.forEach(p => { if ((cur + p).length > 180 && cur) { out.push(cur.trim()); cur = p; } else cur += p; });
-    if (cur.trim()) out.push(cur.trim());
-    return out;
-  },
+  token: 0, el: null,
+  cfg() { return Object.assign({ rate: 1, gap: 12 }, store.get('voice', {})); },
   // Satu elemen <audio> dipakai ulang agar tetap "terbuka" di iOS/Safari setelah sentuhan pertama.
   audioEl() {
     if (!this.el) { this.el = new Audio(); this.el.preload = 'auto'; }
@@ -254,61 +203,29 @@ const TTS = {
       a.src = url;
       a.playbackRate = rate; a.defaultPlaybackRate = rate;
       if ('preservesPitch' in a) a.preservesPitch = true;
-      a.play().then(() => { if (tok !== this.token) { a.pause(); fin(true); } }).catch(() => fin(false));
+      a.play().then(() => { if (tok !== this.token) { a.pause(); fin(true); } }).catch(e => fin(e && e.name === 'NotAllowedError' ? 'blocked' : false));
     });
   },
-  sayOne(s, v, c) {
-    return new Promise(res => {
-      const u = new SpeechSynthesisUtterance(s.text), pv = v[s.role] || v.N;
-      if (pv.voice) { u.voice = pv.voice; u.lang = pv.voice.lang; } else u.lang = c.accent === 'en-GB' ? 'en-GB' : 'en-US';
-      u.pitch = pv.pitch; u.rate = c.rate;
-      let done = false;
-      const fin = ok => { if (done) return; done = true; clearTimeout(guard); res(ok); };
-      const guard = setTimeout(() => fin(true), Math.max(6000, s.text.length * 140 / c.rate));
-      u.onend = () => fin(true); u.onerror = ev => fin(!!ev && ev.error === 'interrupted');
-      speechSynthesis.speak(u);
-    });
-  },
-  speak(segs) {
+  // Memutar baris naskah berurutan. Hasil: true (semua terputar), false (belum direkam / gagal), 'blocked' (browser butuh klik dulu), 'stop'.
+  // Baris bertanda optional (kalimat pembuka) dilewati jika belum direkam.
+  async speak(segs) {
     this.stop();
-    const tok = ++this.token, c = this.cfg(), v = this.ok ? this.pick() : {}, clips = this.useClips();
-    // Tiap baris: pakai klip MP3 natural jika ada, selain itu suara browser (dipecah per kalimat).
-    const list = [];
-    segs.forEach((s, i) => {
-      const gap0 = i > 0 ? (s.pause || 550) : 0, url = clips ? AUDIO.url(s.role, s.text) : null;
-      if (url) list.push({ role: s.role, text: s.text, url, gap: gap0 });
-      else this.split(s.text).forEach((t, j) => list.push({ role: s.role, text: t, gap: j === 0 ? gap0 : 180 }));
-    });
-    list.filter(x => x.url).slice(0, 12).forEach(x => fetch(x.url).catch(() => { }));
-    return new Promise(async res => {
-      if (!list.length || (!this.ok && !list.some(x => x.url))) { res(false); return; }
-      let errs = 0;
-      await new Promise(r => setTimeout(r, 60));
-      for (const s of list) {
-        if (tok !== this.token) { res('stop'); return; }
-        if (s.gap) await new Promise(r => setTimeout(r, s.gap));
-        if (tok !== this.token) { res('stop'); return; }
-        let ok = s.url ? await this.playClip(s.url, c.rate, tok) : false;
-        if (!ok && tok === this.token && this.ok) {
-          // Klip gagal dimuat atau tidak ada: ucapkan dengan suara browser.
-          const parts = s.url ? this.split(s.text) : [s.text];
-          ok = true;
-          for (const [j, t] of parts.entries()) {
-            if (tok !== this.token) break;
-            if (j) await new Promise(r => setTimeout(r, 180));
-            ok = (await this.sayOne({ role: s.role, text: t }, v, c)) && ok;
-          }
-        }
-        if (!ok) errs++;
-      }
-      res(tok !== this.token ? 'stop' : errs < list.length);
-    });
+    const tok = ++this.token, c = this.cfg();
+    const list = segs.map((s, i) => ({ ...s, url: AUDIO.url(s.role, s.text), gap: i ? (s.pause || 550) : (s.pause || 0) })).filter(s => s.url || !s.optional);
+    if (!list.length || list.some(s => !s.url)) return false;
+    list.slice(0, 12).forEach(s => fetch(s.url).catch(() => { }));
+    await wait(60);
+    for (const s of list) {
+      if (tok !== this.token) return 'stop';
+      if (s.gap) await wait(s.gap);
+      if (tok !== this.token) return 'stop';
+      const ok = await this.playClip(s.url, c.rate, tok);
+      if (tok !== this.token) return 'stop';
+      if (ok !== true) return ok === 'blocked' ? 'blocked' : false;
+    }
+    return true;
   },
-  stop() {
-    this.token++;
-    if (this.ok) try { speechSynthesis.cancel(); } catch (e) { }
-    if (this.el) try { this.el.pause(); } catch (e) { }
-  }
+  stop() { this.token++; if (this.el) try { this.el.pause(); } catch (e) { } }
 };
 function parseScript(text) {
   const out = []; let role = 'N';
@@ -414,7 +331,7 @@ function vHome() {
   </section>
   ${BANK.qs.length ? '' : `<p class="msg err">Bank soal kosong atau gagal dimuat. Buka menu Bank soal.</p>`}
   ${BANK.warnings.some(w => w.startsWith('Gagal')) ? `<p class="msg err">${esc(BANK.warnings.find(w => w.startsWith('Gagal')))}</p>` : ''}
-  ${canAudio() ? '' : `<p class="note" style="margin-top:20px">Browser ini tidak mendukung text-to-speech. Listening tetap bisa dikerjakan dengan membaca transkrip. Gunakan Chrome, Edge, atau Safari terbaru untuk audio.</p>`}`;
+  ${canAudio() ? '' : `<p class="note" style="margin-top:20px">Rekaman audio listening belum tersedia. Listening tetap bisa dikerjakan dengan membaca transkrip.</p>`}`;
   $('#tg').onchange = e => { const v = Math.min(677, Math.max(310, +e.target.value || 500)); store.set('target', v); vHome(); };
   $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
 }
@@ -519,7 +436,7 @@ function startTryoutSection(T) {
 /* ---------- sesi (mesin soal) ---------- */
 function startSession(o) {
   TTS.stop();
-  S = Object.assign({ i: 0, ans: {}, flag: {}, shown: {}, played: {}, start: Date.now(), cd: null, _focusTop: true }, o);
+  S = Object.assign({ i: 0, ans: {}, flag: {}, shown: {}, played: {}, fail: {}, busy: false, start: Date.now(), cd: null, _focusTop: true }, o);
   if (o.mode === 'tryout' && o.sec !== 'L') S.deadline = Date.now() + secMinutes(o.paket, o.sec) * 60000;
   S.listenLock = o.mode === 'tryout' && o.sec === 'L';
   clearInterval(timerId);
@@ -541,35 +458,47 @@ function groupRange(q) {
   const idx = S.items.map((x, i) => x.group === q.group ? i : -1).filter(i => i >= 0);
   return [idx[0] + 1, idx[idx.length - 1] + 1];
 }
-function audioSegs(q, full) {
-  const segs = [];
-  if (q.part === 'LA') { segs.push(...parseScript(q.content)); }
-  else if (q.group && full) {
-    const g = BANK.groups[q.group], [a, b] = groupRange(q), kind = q.part === 'LB' ? 'a conversation' : 'a talk';
-    // Teks ini harus sama dengan collect_lines() di tools/generate_audio.py agar klip natural-nya ditemukan.
-    segs.push({ role: 'N', text: S.mode === 'tryout' ? `Questions ${a} through ${b}. Listen to ${kind}.` : `Listen to ${kind}.` });
-    segs.push(...parseScript(g.content));
+// Part B/C bergrup: percakapan diputar sekali tanpa soal tampil, lalu tiap pertanyaan dibacakan dan pilihan muncul.
+const seqQ = q => isL(q) && q.part !== 'LA' && !!q.group;
+const kindOf = q => q.part === 'LB' ? 'a conversation' : 'a talk';
+async function runListening(stage) {
+  const q = S.items[S.i], me = S;
+  const alive = () => S === me && S.items[S.i] === q && $('#aud');
+  const box = $('#aud'), stat = $('#astat');
+  if (!box || S.busy) return;
+  S.busy = true; box.classList.add('on');
+  let r;
+  if (stage === 'talk') {
+    const g = BANK.groups[q.group], [a, b] = groupRange(q), kind = kindOf(q);
+    // Teks pembuka harus sama dengan collect_lines() di tools/generate_audio.py agar klipnya ditemukan.
+    r = await TTS.speak([{ role: 'N', text: S.mode === 'tryout' ? `Questions ${a} through ${b}. Listen to ${kind}.` : `Listen to ${kind}.`, optional: true }, ...parseScript(g.content)]);
+    if (S === me) S.busy = false;
+    if (r === 'stop' || !alive()) return;
+    if (r === 'blocked') return askToStart(stage);
+    S.played['g:' + q.group] = true;
+    if (r !== true) S.fail['g:' + q.group] = true;
+    vSession(); // lanjut ke pertanyaan
+    return;
   }
-  if (!q.group && q.part !== 'LA' && q.content) segs.push(...parseScript(q.content));
-  segs.push({ role: 'N', text: q.question, pause: 900 });
-  return segs;
-}
-async function playQ(full) {
-  const q = S.items[S.i], box = $('#aud'), stat = $('#astat');
-  if (!box) return;
-  clearInterval(S.cdId); S.cd = null;
-  box.classList.add('on'); stat.textContent = 'Memutar audio...';
-  if (full && q.group) S.played['g:' + q.group] = true;
   S.played[q.id] = true;
   const pl = $('#pl'); if (pl && S.listenLock) pl.disabled = true;
-  const token = S;
-  const ok = await TTS.speak(audioSegs(q, full));
-  if (ok === 'stop' || S !== token || S.items[S.i] !== q || !$('#aud')) return;
+  r = await TTS.speak(stage === 'ask' ? [{ role: 'N', text: q.question, pause: 700 }]
+    : [...parseScript(q.content), { role: 'N', text: q.question, pause: 900 }]);
+  if (S === me) S.busy = false;
+  if (r === 'stop' || !alive()) return;
+  if (r === 'blocked') { S.played[q.id] = false; return askToStart(stage); }
   box.classList.remove('on');
-  if (!ok) { S.played[q.id] = false; if (pl) pl.disabled = false; stat.textContent = 'Audio tidak terputar. Tekan tombol putar.'; return; }
-  stat.textContent = S.listenLock ? 'Audio selesai. Pilih jawabanmu.' : 'Audio selesai. Putar ulang jika perlu.';
-  const qt = $('#qhid'); if (qt && !S.listenLock) qt.hidden = false;
+  if (r !== true) { S.fail[q.id] = true; vSession(); return; }
+  stat.textContent = S.listenLock || stage === 'ask' ? 'Pilih jawabanmu.' : 'Audio selesai. Putar ulang jika perlu.';
   if (S.listenLock && S.T.realistic) startCountdown();
+}
+// Browser menolak memutar suara sebelum ada klik dari pengguna: tampilkan tombol mulai (audio belum terdengar sama sekali).
+function askToStart(stage) {
+  const box = $('#aud'), stat = $('#astat'); if (!box) return;
+  box.classList.remove('on');
+  const pl = $('#pl'); if (pl) pl.disabled = false;
+  stat.innerHTML = '<button class="btn pri" id="unblk">Mulai audio</button> Browser butuh satu klik sebelum memutar suara.';
+  $('#unblk').onclick = () => { TTS.unlock(); stat.textContent = ''; runListening(stage); };
 }
 function startCountdown() {
   const gap = TTS.cfg().gap, bar = $('#cdbar');
@@ -606,30 +535,42 @@ function vSession() {
   const q = S.items[S.i], n = S.items.length, L = isL(q), g = q.group ? BANK.groups[q.group] : null;
   const userAns = S.ans[q.id], reveal = S.reveal === 'instant' && S.shown[q.id];
   const answered = Object.keys(S.ans).length;
-  const canPrev = !S.listenLock && S.i > 0;
   const last = S.i === n - 1;
-  const noTTS = !canAudio();
-  let left = '';
+  const noAud = !canAudio();
+  let left = '', stage = null, hideBody = false;
   if (L) {
-    const fresh = q.group ? !S.played['g:' + q.group] : true;
-    const showText = !S.listenLock || noTTS;
+    const gk = q.group ? 'g:' + q.group : '';
+    const failed = S.fail[q.id] || (gk && S.fail[gk]);
     const tr = (q.part === 'LA' || !q.group) ? q.content : g.content;
+    let stat, play = '';
+    if (noAud) stat = 'Audio belum tersedia untuk bank soal ini. Baca transkrip di bawah.';
+    else if (failed) stat = 'Audio untuk soal ini belum direkam atau gagal dimuat. Baca transkrip di bawah.';
+    else if (seqQ(q)) {
+      if (reveal || S.played[q.id]) stat = 'Audio sudah diputar dan tidak bisa diulang.';
+      else if (!S.played[gk]) { stage = 'talk'; hideBody = true; stat = `Dengarkan ${q.part === 'LB' ? 'percakapan' : 'talk'} ini. Soal dan pilihan jawaban muncul setelah audio selesai.`; }
+      else { stage = 'ask'; stat = 'Dengarkan pertanyaannya.'; }
+    } else {
+      if (!S.played[q.id] && !reveal) stage = 'la';
+      play = `<button class="play" id="pl" aria-label="Putar audio" ${S.listenLock && S.played[q.id] ? 'disabled' : ''}><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button>`;
+      stat = S.listenLock ? 'Audio diputar sekali.' : 'Tekan putar untuk mendengarkan lagi.';
+    }
+    // Seperti ujian asli: pertanyaan listening hanya dibacakan. Teksnya muncul di pembahasan atau jika audio tidak ada.
+    const showQ = (noAud || failed || reveal) && !hideBody;
     left = `
     ${g ? `<p class="qlabel">${esc(g.title)}</p>` : ''}
     <div class="audio" id="aud">
-      ${noTTS ? '' : `<button class="play" id="pl" aria-label="Putar audio" ${S.listenLock && S.played[q.id] ? 'disabled' : ''}><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button>
-      <div class="wave" aria-hidden="true">${'<i></i>'.repeat(14)}</div>`}
-      <span class="astat" id="astat">${noTTS ? 'Text-to-speech tidak tersedia. Baca transkrip di bawah.' : S.listenLock ? 'Audio akan diputar sekali.' : 'Tekan putar untuk mendengarkan.'}</span>
-      ${!S.listenLock && !noTTS && q.group ? `<button class="btn ghost" id="plq">Pertanyaan saja</button>` : ''}
-      ${!S.listenLock && !noTTS ? `<button class="btn ghost" id="stp">Stop</button>` : ''}
+      ${noAud ? '' : `${play}<div class="wave" aria-hidden="true">${'<i></i>'.repeat(14)}</div>`}
+      <span class="astat" id="astat">${stat}</span>
+      ${play && !S.listenLock ? `<button class="btn ghost" id="stp">Stop</button>` : ''}
     </div>
     <div hidden><div class="row between small"><span>Waktu menjawab</span><span id="cdt"></span></div><div class="countdown" id="cdbar"></div></div>
-    ${showText ? `<div class="qtext" id="qhid" ${noTTS || reveal || userAns ? '' : 'hidden'}>${esc(q.question)}</div>` : ''}
-    ${(noTTS || reveal) ? `<div class="transcript">${transcriptHTML(tr)}</div>` : ''}`;
-    S._fresh = fresh;
+    ${showQ ? `<div class="qtext">${esc(q.question)}</div>` : ''}
+    ${(noAud || failed || reveal) ? `<div class="transcript">${transcriptHTML(tr)}</div>` : ''}`;
   }
-  const body = qBodyHTML(q, reveal, userAns) + (reveal ? explHTML(q, userAns) : '');
-  const palette = (S.mode === 'tryout' && !S.listenLock) || (S.mode === 'latihan' && S.reveal === 'end')
+  S.navLock = hideBody;
+  const canPrev = !S.listenLock && S.i > 0 && !hideBody;
+  const body = hideBody ? '' : qBodyHTML(q, reveal, userAns) + (reveal ? explHTML(q, userAns) : '');
+  const palette = !hideBody && ((S.mode === 'tryout' && !S.listenLock) || (S.mode === 'latihan' && S.reveal === 'end'))
     ? `<div class="palette" aria-label="Nomor soal">${S.items.map((x, i) => `<button data-j="${i}" class="${S.ans[x.id] ? 'done' : ''} ${i === S.i ? 'cur' : ''} ${S.flag[x.id] ? 'flag' : ''}" aria-label="Soal ${i + 1}">${i + 1}</button>`).join('')}</div>` : '';
   const passage = q.part === 'R' && g ? `<div class="passage" aria-label="Bacaan"><p class="qlabel">${esc(g.title)}</p>${g.content.split(/\n\s*\n/).map((p, i) => `<p data-n="${i + 1}">${esc(p)}</p>`).join('')}</div>` : '';
   app.innerHTML = `
@@ -648,26 +589,25 @@ function vSession() {
       ${S.mode === 'tryout' && !S.listenLock ? `<label class="row small" style="margin-top:12px"><input type="checkbox" id="fl" ${S.flag[q.id] ? 'checked' : ''} style="width:20px;height:20px"> Tandai ragu-ragu</label>` : ''}
       <div class="navq">
         <button class="btn ghost" id="prev" ${canPrev ? '' : 'disabled'}>Sebelumnya</button>
-        <button class="btn pri" id="next">${last ? (S.mode === 'tryout' ? 'Selesai section' : 'Lihat hasil') : 'Berikutnya'}</button>
+        <button class="btn pri" id="next" ${hideBody ? 'disabled' : ''}>${last ? (S.mode === 'tryout' ? 'Selesai section' : 'Lihat hasil') : 'Berikutnya'}</button>
       </div>
       ${palette}
     </div>
   </div>`;
   $$('.opt').forEach(b => b.onclick = () => choose(b.dataset.k));
-  $('#prev').onclick = () => { if (canPrev) { TTS.stop(); S.i--; vSession(); } };
+  $('#prev').onclick = () => { if (canPrev) { TTS.stop(); S.busy = false; S.i--; vSession(); } };
   $('#next').onclick = nextQ;
   $('#quit').onclick = async () => {
     const un = n - Object.keys(S.ans).length;
     const ok = await ask(`${S.mode === 'tryout' ? 'Akhiri section ini sekarang?' : 'Selesaikan latihan sekarang?'}${un ? ` Masih ada ${un} soal belum dijawab.` : ''}`, [{ label: 'Kembali', val: false }, { label: 'Ya, selesai', val: true, cls: 'pri' }]);
     if (ok) finishSession(false);
   };
-  $$('.palette button').forEach(b => b.onclick = () => { TTS.stop(); S.i = +b.dataset.j; vSession(); });
+  $$('.palette button').forEach(b => b.onclick = () => { TTS.stop(); S.busy = false; S.i = +b.dataset.j; vSession(); });
   const fl = $('#fl'); if (fl) fl.onchange = e => { S.flag[q.id] = e.target.checked; vSession(); };
-  if (L && !noTTS) {
-    const pl = $('#pl'); if (pl) pl.onclick = () => { if (S.listenLock && S.played[q.id]) return; playQ(true); };
-    const plq = $('#plq'); if (plq) plq.onclick = () => playQ(false);
-    const stp = $('#stp'); if (stp) stp.onclick = () => { TTS.stop(); $('#aud').classList.remove('on'); $('#astat').textContent = 'Audio dihentikan.'; };
-    if (!S.played[q.id] && !reveal) playQ(S._fresh || q.part === 'LA');
+  if (L && !noAud) {
+    const pl = $('#pl'); if (pl) pl.onclick = () => { if (S.listenLock && S.played[q.id]) return; S.busy = false; runListening('la'); };
+    const stp = $('#stp'); if (stp) stp.onclick = () => { TTS.stop(); S.busy = false; $('#aud').classList.remove('on'); $('#astat').textContent = 'Audio dihentikan.'; };
+    if (stage) runListening(stage);
   }
   if (S._focusTop) { window.scrollTo(0, 0); S._focusTop = false; }
 }
@@ -675,15 +615,15 @@ function choose(k) {
   const q = S.items[S.i];
   if (S.reveal === 'instant' && S.shown[q.id]) return;
   S.ans[q.id] = k;
-  if (S.reveal === 'instant' && S.mode === 'latihan') { S.shown[q.id] = true; TTS.stop(); vSession(); return; }
+  if (S.reveal === 'instant' && S.mode === 'latihan') { S.shown[q.id] = true; TTS.stop(); S.busy = false; vSession(); return; }
   $$('.opt').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('pick', on); b.setAttribute('aria-pressed', on); });
   const p = $(`.palette button[data-j="${S.i}"]`); if (p) p.classList.add('done');
-  const qt = $('#qhid'); if (qt) qt.hidden = false;
 }
 async function nextQ() {
   if (!S) return;
   clearInterval(S.cdId);
-  if (S.i < S.items.length - 1) { TTS.stop(); S.i++; S._focusTop = true; vSession(); return; }
+  if (S.navLock) return;
+  if (S.i < S.items.length - 1) { TTS.stop(); S.busy = false; S.i++; S._focusTop = true; vSession(); return; }
   if (S.mode === 'latihan' || S.listenLock) { finishSession(false); return; }
   const un = S.items.length - Object.keys(S.ans).length;
   const ok = un ? await ask(`Masih ada ${un} soal belum dijawab. Selesaikan section sekarang?`, [{ label: 'Periksa lagi', val: false }, { label: 'Selesai', val: true, cls: 'pri' }]) : true;
@@ -712,14 +652,14 @@ function finishSession(timeUp) {
     const total = T.secs.length === 3 ? totalOf(scaled.L, scaled.S, scaled.R) : null;
     const correct = items.filter(q => ans[q.id] === q.answer).length;
     const dur = T.secs.reduce((a, k) => a + T.done[k].dur, 0);
-    const e = { ts: Date.now(), mode: 'tryout', title: `Tryout ${T.paket}`, paket: T.paket, n: items.length, correct, perPart: r.perPart, secN, scaled, total, dur };
+    const e = { ts: Date.now(), mode: 'tryout', title: `Tryout ${T.paket}`, paket: T.paket, n: items.length, correct, perPart: r.perPart, secN, scaled, total, dur, ids: items.map(q => q.id), ans };
     saveHist(e);
     LAST = { e, items, ans };
   } else {
     const r = grade(s.items, s.ans), scaled = {}, secN = {};
     Object.entries(r.perSec).forEach(([k, [c, t]]) => { if (t >= 5) { scaled[k] = conv(k, c, t); secN[k] = t; } });
     const correct = s.items.filter(q => s.ans[q.id] === q.answer).length;
-    const e = { ts: Date.now(), mode: 'latihan', title: s.title, paket: s.paket, n: s.items.length, correct, perPart: r.perPart, secN, scaled, dur: Date.now() - s.start };
+    const e = { ts: Date.now(), mode: 'latihan', title: s.title, paket: s.paket, n: s.items.length, correct, perPart: r.perPart, secN, scaled, dur: Date.now() - s.start, ids: s.items.map(q => q.id), ans: s.ans };
     saveHist(e);
     LAST = { e, items: s.items, ans: s.ans };
   }
@@ -731,7 +671,7 @@ function saveHist(e) { const h = hist(); h.unshift(e); store.set('hist', h.slice
 /* ---------- hasil & pembahasan ---------- */
 let RFILTER = 'semua';
 function vResult() {
-  const { e, items, ans } = LAST;
+  const { e, items, ans, fromHist, missing } = LAST;
   const parts = PORDER.filter(p => e.perPart[p]);
   const stats = e.mode === 'tryout'
     ? `${e.total != null ? `<div class="stat main"><div class="small">Skor total (perkiraan)</div><div class="n">${e.total}</div><div class="small">rentang 310-677</div></div>` : ''}
@@ -743,6 +683,7 @@ function vResult() {
   app.innerHTML = `
   <h1>${esc(e.title)}: hasil</h1>
   <p class="lead">${fmtDate(e.ts)} · ${e.correct} dari ${e.n} benar.${e.mode === 'tryout' && e.total == null ? ' Skor total muncul jika ketiga section dikerjakan.' : ''}</p>
+  ${missing ? `<p class="note">${missing} soal dari sesi ini sudah tidak ada di bank soal, jadi tidak ditampilkan di pembahasan.</p>` : ''}
   <div class="res-top">${stats}</div>
   <div class="card"><h3>Ketepatan per bagian</h3>
     ${parts.map(p => { const [c, t] = e.perPart[p]; return `<div class="hbar"><span>${PARTS[p].name.replace('Listening ', 'L. ').replace(' Comprehension', '')}</span><div class="t"><i style="width:${pct(c, t)}%"></i></div><span class="num" style="text-align:right">${pct(c, t)}%</span></div>`; }).join('')}
@@ -751,7 +692,7 @@ function vResult() {
   <div class="row between" style="margin-top:26px"><h2 style="margin:0">Pembahasan</h2>
     <div class="seg" role="group">${[['semua', `Semua (${items.length})`], ['salah', `Salah/kosong (${wrong})`], ['benar', `Benar (${items.length - wrong})`]].map(([k, l]) => `<button data-f="${k}" class="${RFILTER === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
   <div id="rv" style="margin-top:14px"></div>
-  <div class="row" style="margin-top:20px"><button class="btn pri" data-go="${e.mode === 'tryout' ? 'tryout' : 'latihan'}">${e.mode === 'tryout' ? 'Tryout lagi' : 'Latihan lagi'}</button><button class="btn ghost" data-go="beranda">Lihat prediksi skor</button></div>`;
+  <div class="row" style="margin-top:20px"><button class="btn pri" data-go="${e.mode === 'tryout' ? 'tryout' : 'latihan'}">${e.mode === 'tryout' ? 'Tryout lagi' : 'Latihan lagi'}</button>${fromHist ? '<button class="btn ghost" data-go="riwayat">Kembali ke riwayat</button>' : ''}<button class="btn ghost" data-go="beranda">Lihat prediksi skor</button></div>`;
   $$('[data-f]').forEach(b => b.onclick = () => { RFILTER = b.dataset.f; vResult(); });
   $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
   renderReview(items, ans);
@@ -789,12 +730,21 @@ function vHistory() {
   const h = hist(), tr = h.filter(e => e.mode === 'tryout' && e.total != null).slice(0, 10).reverse();
   app.innerHTML = `
   <h1>Riwayat</h1>
-  <p class="lead">Semua sesi tersimpan di browser ini saja. Data tidak terkirim ke mana pun.</p>
+  <p class="lead">Semua sesi tersimpan di browser ini saja. Klik sebuah sesi untuk melihat jawaban dan pembahasannya.</p>
   ${tr.length ? `<div class="card" style="margin:18px 0"><h3>Skor tryout</h3>${tr.map(e => `<div class="hbar"><span>${new Date(e.ts).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}</span><div class="t"><i style="width:${Math.round((e.total - 310) / 367 * 100)}%"></i></div><span style="text-align:right"><b>${e.total}</b></span></div>`).join('')}</div>` : ''}
-  ${h.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Waktu</th><th>Sesi</th><th class="num">Benar</th><th class="num">Skor</th></tr></thead><tbody>
-    ${h.map(e => `<tr><td>${fmtDate(e.ts)}</td><td>${esc(e.title)}</td><td class="num">${e.correct}/${e.n}</td><td class="num">${e.total != null ? `<b>${e.total}</b>` : Object.entries(e.scaled || {}).map(([k, v]) => `${SECS[k].short} ${v}`).join(', ') || '–'}</td></tr>`).join('')}
+  ${h.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Waktu</th><th>Sesi</th><th class="num">Benar</th><th class="num">Skor</th><th></th></tr></thead><tbody>
+    ${h.map((e, i) => `<tr class="${e.ids ? 'click' : ''}" data-h="${i}" ${e.ids ? 'tabindex="0"' : ''}><td>${fmtDate(e.ts)}</td><td>${esc(e.title)}</td><td class="num">${e.correct}/${e.n}</td><td class="num">${e.total != null ? `<b>${e.total}</b>` : Object.entries(e.scaled || {}).map(([k, v]) => `${SECS[k].short} ${v}`).join(', ') || '–'}</td><td>${e.ids ? '<span class="link">Pembahasan</span>' : '<span class="small muted">–</span>'}</td></tr>`).join('')}
   </tbody></table></div>
   <button class="btn danger" id="clr" style="margin-top:18px">Hapus riwayat</button>` : `<p class="muted" style="margin-top:20px">Belum ada sesi. Mulai dari menu Latihan atau Tryout.</p>`}`;
+  const open = i => {
+    const e = h[i]; if (!e || !e.ids) return;
+    const qm = new Map(BANK.qs.map(q => [q.id, q])), items = e.ids.map(id => qm.get(id)).filter(Boolean);
+    if (!items.length) { ask('Soal dari sesi ini sudah tidak ada di bank soal yang aktif.', [{ label: 'OK', val: 1, cls: 'pri' }]); return; }
+    RFILTER = 'semua';
+    LAST = { e, items, ans: e.ans || {}, fromHist: true, missing: e.ids.length - items.length };
+    go('hasil');
+  };
+  $$('tr[data-h]').forEach(r => { r.onclick = () => open(+r.dataset.h); r.onkeydown = ev => { if (ev.key === 'Enter') open(+r.dataset.h); }; });
   const c = $('#clr');
   if (c) c.onclick = async () => { if (await ask('Hapus semua riwayat dan prediksi skor? Ini tidak bisa dibatalkan.', [{ label: 'Batal', val: false }, { label: 'Hapus', val: true, cls: 'danger' }])) { store.del('hist'); vHistory(); } };
 }
@@ -903,51 +853,27 @@ function listeningLines() {
   return [...m.values()];
 }
 function vVoice() {
-  const c = TTS.cfg(), lines = listeningLines(), have = AUDIO.n ? lines.filter(([r, t]) => AUDIO.url(r, t)).length : 0;
-  const nat = TTS.useClips(), vs = AUDIO.voices || {};
-  const natCard = `
-  <div class="card" style="margin-top:18px;max-width:720px">
-    <h3>Audio natural</h3>
-    ${AUDIO.n ? `<p style="margin-top:0">Tersedia <b>${have} dari ${lines.length}</b> kalimat listening di bank soal ini sebagai rekaman suara neural.
-      Pria: <b>${esc(AUDIO.label(vs.M))}</b>, wanita: <b>${esc(AUDIO.label(vs.W))}</b>, narator: <b>${esc(AUDIO.label(vs.N))}</b>.</p>
-      ${have < lines.length ? `<p class="small muted">${lines.length - have} kalimat belum punya rekaman (biasanya soal baru dari Google Sheets atau impor). Kalimat itu memakai suara browser sampai audio dibuat ulang dengan <code>tools/generate_audio.py</code>.</p>` : ''}
-      ${TTS.ok ? `<div class="field"><span class="f">Sumber suara</span><div class="seg" role="group">${[['natural', 'Audio natural (disarankan)'], ['browser', 'Suara browser']].map(([k, l]) => `<button data-src="${k}" class="${(c.src === 'browser' ? 'browser' : 'natural') === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>` : ''}`
-    : `<p class="small muted" style="margin-top:0">Belum ada audio natural (folder <code>audio/</code> kosong). Listening memakai suara browser. Buat audio sekali dengan <code>python tools/generate_audio.py</code> atau biarkan GitHub Actions membuatnya otomatis. Lihat README.</p>`}
-  </div>`;
-  const common = `
-  <div class="card" style="margin-top:18px;max-width:720px">
-    <div class="field"><label class="f" for="rt">Kecepatan bicara: <span id="rtv">${c.rate.toFixed(2)}x</span></label><input type="range" id="rt" min="0.6" max="1.3" step="0.05" value="${c.rate}"><div class="small muted">Tes asli kira-kira kecepatan normal (1.0x). Mulai dari 0.85x jika masih sulit.</div></div>
-    <div class="field"><label class="f" for="gp">Waktu menjawab di mode realistis (detik)</label><input type="number" id="gp" min="5" max="30" value="${c.gap}" style="max-width:120px"></div>
-    <div class="row"><button class="btn" id="demo">Putar contoh percakapan</button>${['W', 'M', 'N'].map(r => `<button class="btn ghost" data-t="${r}">Tes ${({ W: 'wanita', M: 'pria', N: 'narator' })[r]}</button>`).join('')}</div>
-  </div>`;
-  if (!TTS.ok) {
-    app.innerHTML = `<h1>Suara listening</h1>${natCard}${AUDIO.n ? common : '<p class="note" style="margin-top:18px">Browser ini juga tidak mendukung text-to-speech. Gunakan Chrome, Edge, atau Safari versi terbaru.</p>'}`;
-    voiceBind(); return;
-  }
-  const pool = TTS.pool(), pk = TTS.pick();
-  const sel = (role, label) => `<div class="field"><label class="f" for="v${role}">${label}</label><select id="v${role}"><option value="">Otomatis${pk[role].voice ? ' (' + esc(pk[role].voice.name) + ')' : ''}</option>${pool.map(v => `<option value="${esc(v.voiceURI)}" ${c[role] === v.voiceURI ? 'selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}</select></div>`;
+  const c = TTS.cfg(), lines = listeningLines(), have = AUDIO.n ? lines.filter(([r, t]) => AUDIO.url(r, t)).length : 0, vs = AUDIO.voices || {};
   app.innerHTML = `
   <h1>Suara listening</h1>
-  <p class="lead">${nat ? 'Listening memakai rekaman suara neural yang sudah dibuat sebelumnya. Suara browser hanya cadangan untuk kalimat yang belum direkam.' : 'Audio dibuat oleh text-to-speech bawaan browser. Kualitas suara tergantung perangkat.'}</p>
-  ${natCard}${common}
-  <details class="card" style="margin-top:18px;max-width:720px" ${nat ? '' : 'open'}><summary><b>Suara browser${nat ? ' (cadangan)' : ''}</b></summary>
-    <div class="field" style="margin-top:12px"><span class="f">Aksen</span><div class="seg" role="group">${[['en-US', 'Amerika (US)'], ['en-GB', 'Inggris (UK)'], ['any', 'Semua']].map(([k, l]) => `<button data-a="${k}" class="${c.accent === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
-    ${sel('W', 'Suara wanita (W)')}${sel('M', 'Suara pria (M)')}${sel('N', 'Suara narator (N)')}
-    <p class="small muted">${TTS.voices.length} suara bahasa Inggris di perangkat ini, diurutkan dari yang paling natural. Suara bertanda "Natural", "Online", atau "Enhanced" jauh lebih baik. Microsoft Edge punya suara pria US yang natural (Andrew, Brian, Christopher, Guy). Di Mac/iPhone: Pengaturan › Aksesibilitas › Konten Lisan › Suara Sistem, unduh suara "Enhanced"/"Premium" (misalnya Evan atau Nathan). Di Android pasang "Speech Services by Google".</p>
-  </details>`;
-  $$('[data-a]').forEach(b => b.onclick = () => { voiceSet('accent', b.dataset.a); voiceSet('M', ''); voiceSet('W', ''); voiceSet('N', ''); vVoice(); });
-  ['M', 'W', 'N'].forEach(r => $('#v' + r).onchange = e => voiceSet(r, e.target.value));
-  voiceBind();
-}
-const voiceSet = (k, v) => { const x = TTS.cfg(); x[k] = v; store.set('voice', x); };
-function voiceBind() {
-  $$('[data-src]').forEach(b => b.onclick = () => { voiceSet('src', b.dataset.src); vVoice(); });
-  const rt = $('#rt'); if (rt) rt.oninput = e => { voiceSet('rate', +e.target.value); $('#rtv').textContent = (+e.target.value).toFixed(2) + 'x'; };
-  const gp = $('#gp'); if (gp) gp.onchange = e => voiceSet('gap', Math.min(30, Math.max(5, +e.target.value || 12)));
+  <p class="lead">Listening memakai rekaman suara neural yang natural, dibuat sebelumnya dengan <code>tools/generate_audio.py</code>.</p>
+  <div class="card" style="margin-top:18px;max-width:720px">
+    ${AUDIO.n ? `<p style="margin-top:0"><b>${have} dari ${lines.length}</b> kalimat listening di bank soal ini sudah direkam.
+      Pria: <b>${esc(AUDIO.label(vs.M))}</b>, wanita: <b>${esc(AUDIO.label(vs.W))}</b>, narator: <b>${esc(AUDIO.label(vs.N))}</b>.</p>
+      ${have < lines.length ? `<p class="small muted">${lines.length - have} kalimat belum direkam (biasanya soal baru dari Google Sheets atau impor). Soal itu menampilkan transkrip sampai audionya dibuat lewat GitHub Actions atau <code>tools/generate_audio.py</code>.</p>` : ''}`
+    : `<p class="msg err" style="margin-top:0">Belum ada rekaman audio. Listening hanya menampilkan transkrip. Buat audio dengan <code>python tools/generate_audio.py</code> atau GitHub Actions (lihat README).</p>`}
+    <div class="field"><label class="f" for="rt">Kecepatan bicara: <span id="rtv">${c.rate.toFixed(2)}x</span></label><input type="range" id="rt" min="0.7" max="1.3" step="0.05" value="${c.rate}"><div class="small muted">Tes asli memakai kecepatan normal (1.0x). Turunkan ke 0.85x jika masih sulit.</div></div>
+    <div class="field"><label class="f" for="gp">Waktu menjawab di mode realistis (detik)</label><input type="number" id="gp" min="5" max="30" value="${c.gap}" style="max-width:120px"></div>
+    ${AUDIO.n ? `<div class="row"><button class="btn" id="demo">Putar contoh percakapan</button>${['W', 'M', 'N'].map(r => `<button class="btn ghost" data-t="${r}">Tes ${({ W: 'wanita', M: 'pria', N: 'narator' })[r]}</button>`).join('')}</div><p id="vmsg" class="small muted"></p>` : ''}
+  </div>`;
+  const set = (k, v) => { const x = TTS.cfg(); x[k] = v; store.set('voice', x); };
+  $('#rt').oninput = e => { set('rate', +e.target.value); $('#rtv').textContent = (+e.target.value).toFixed(2) + 'x'; };
+  $('#gp').onchange = e => set('gap', Math.min(30, Math.max(5, +e.target.value || 12)));
+  const say = async segs => { const r = await TTS.speak(segs); const m = $('#vmsg'); if (m) m.textContent = r === false ? 'Rekaman contoh ini belum tersedia.' : ''; };
   // Teks contoh ini juga dibuat klipnya oleh tools/generate_audio.py (FIXED).
-  const lines = { W: 'Hi, this is the woman\'s voice for the listening section.', M: 'Hello, this is the man\'s voice for the listening section.', N: 'What does the man mean?' };
-  $$('[data-t]').forEach(b => b.onclick = () => TTS.speak([{ role: b.dataset.t, text: lines[b.dataset.t] }]));
-  const d = $('#demo'); if (d) d.onclick = () => TTS.speak([...parseScript("W: Would you mind turning down the music? I'm trying to study.\nM: Not at all."), { role: 'N', text: 'What will the man probably do?', pause: 900 }]);
+  const lines2 = { W: 'Hi, this is the woman\'s voice for the listening section.', M: 'Hello, this is the man\'s voice for the listening section.', N: 'What does the man mean?' };
+  $$('[data-t]').forEach(b => b.onclick = () => say([{ role: b.dataset.t, text: lines2[b.dataset.t] }]));
+  const d = $('#demo'); if (d) d.onclick = () => say([...parseScript("W: Would you mind turning down the music? I'm trying to study.\nM: Not at all."), { role: 'N', text: 'What will the man probably do?', pause: 900 }]);
 }
 
 /* ---------- keyboard ---------- */
@@ -958,14 +884,12 @@ document.addEventListener('keydown', e => {
   const opt = 'ABCD'.includes(k) && k.length === 1 ? k : map[k];
   if (opt && !e.ctrlKey && !e.metaKey) { const b = $(`.opt[data-k="${opt}"]`); if (b && !b.disabled) { choose(opt); e.preventDefault(); } }
   else if (e.key === 'ArrowRight') { nextQ(); }
-  else if (e.key === 'ArrowLeft' && !S.listenLock && S.i > 0) { TTS.stop(); S.i--; vSession(); }
+  else if (e.key === 'ArrowLeft' && !S.listenLock && !S.navLock && S.i > 0) { TTS.stop(); S.busy = false; S.i--; vSession(); }
 });
 window.addEventListener('beforeunload', e => { if (S) { e.preventDefault(); e.returnValue = ''; } });
 window.addEventListener('hashchange', route);
 document.addEventListener('pointerdown', () => TTS.unlock(), { once: true, capture: true });
 document.addEventListener('keydown', () => TTS.unlock(), { once: true, capture: true });
-TTS.init();
-TTS.listeners.push(() => { if ((location.hash || '').slice(1) === 'suara') vVoice(); });
 
 (async () => {
   try { await Promise.all([loadBank(), AUDIO.init()]); } catch (e) { BANK.warnings.push('Gagal memuat bank soal: ' + e.message); }

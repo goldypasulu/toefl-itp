@@ -159,3 +159,7 @@ pre{overflow-x:auto;background:var(--card);padding:12px;border-radius:10px;font-
   .hbar{grid-template-columns:5.5em minmax(0,1fr) 2.6em}
   table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}
 }
+tr.click{cursor:pointer}
+tr.click:hover td,tr.click:focus-visible td{background:color-mix(in srgb,var(--blue) 8%,transparent)}
+tr.click:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.link{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
