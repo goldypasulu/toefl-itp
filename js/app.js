@@ -426,23 +426,49 @@ function bindLearn() {
   $$('[data-tab]').forEach(b => b.onclick = () => { store.set('ltab', b.dataset.tab); vPractice(); });
   $$('[data-mod]').forEach(b => b.onclick = () => go('modul-' + b.dataset.mod));
 }
+const SEC_SHORT = { S: 'Structure', L: 'Listening', R: 'Reading' };
+const TAGS = { S: ['SUBJ', 'subject'], V: ['VERB', 'verb'], C: ['CONN', 'connector'], X: ['BUKAN', 'bukan S/V'] };
+const inlineMd = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/`(.+?)`/g, '<code>$1</code>');
+// Contoh kalimat beranotasi: kata diawali S: (subject), V: (verb), C: (connector), X: (bukan S/V). Kata tanpa awalan diberi titik.
+function sentenceHTML(src) {
+  const toks = String(src).trim().split(/\s+/).map(w => { const m = w.match(/^([SVCX]):(.+)$/); return m ? [m[1], m[2]] : ['', w]; });
+  return `<div class="sent" aria-label="${esc(toks.map(t => t[1]).join(' '))}">${toks.map(([k, w]) => `<span class="tk ${k ? 't' + k : ''}"><small>${k ? TAGS[k][0] : '·'}</small><span>${esc(w)}</span></span>`).join('')}</div>
+    <div class="legend">${Object.entries(TAGS).map(([k, [a, b]]) => `<span><i class="t${k}">${a}</i>${b}</span>`).join('')}</div>`;
+}
 function vModule(id) {
   const m = modById(id), qs = modQs(id), pr = modProg();
   pr[id] = Object.assign({}, pr[id], { read: true }); store.set('mod', pr); store.set('modLast', id);
-  const secName = { S: 'Structure & Written Expression', L: 'Listening Comprehension', R: 'Reading Comprehension' }[m.sec];
-  const grp = m.group && MOD.sec[m.sec] && MOD.sec[m.sec].groups ? ` · Kelompok ${m.group}: ${MOD.sec[m.sec].groups[m.group]}` : '';
-  const x = pr[id];
+  const x = pr[id], lessons = m.lessons || [], strat = m.strategies || [], vocab = m.vocab || [];
+  const nMat = lessons.length + strat.length;
+  const mins = Math.round(qs.length * (m.sec === 'R' ? 1.4 : 1) + nMat * 1.6);
+  let k = 0;
+  const card = (inner, cls = '') => `<section class="lcard ${cls}"><div class="lnum">${++k}</div><div class="lbody">${inner}</div></section>`;
+  const cards = [
+    ...lessons.map(l => card(`<h3>${esc(l.title)}</h3>${md(l.body)}${l.sentence ? sentenceHTML(l.sentence) : ''}${l.examples ? `<div class="ex">${l.examples.map(e => `<p>${inlineMd(e)}</p>`).join('')}</div>` : ''}${l.tips ? `<p class="tip"><b>Tips:</b> ${inlineMd(l.tips)}</p>` : ''}`)),
+    ...strat.map(t => card(`<p class="ask-k">Ketika soalnya bertanya…</p><h3 class="ask">${esc(t.ask)}</h3>${md(t.tip)}`)),
+    vocab.length ? card(`<h3>Kosakata penting</h3><dl class="vocab">${vocab.map(([w, d]) => `<div><dt>${esc(w)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`) : ''
+  ].join('');
+  const qn = m.sec === 'R' ? qs.filter(q => q.part === 'R').length : qs.length;
   app.innerHTML = `
-  <p><a href="#latihan" class="back">← Semua ${m.sec === 'S' ? 'modul' : m.sec === 'L' ? 'unit' : 'bacaan'}</a></p>
-  <p class="small muted" style="margin:0">${esc(secName)}${esc(grp)}</p>
-  <h1 style="margin-top:4px">${esc(modLabel(m))} · ${esc(m.title)}</h1>
-  <p class="lead">${esc(m.desc || '')}</p>
-  <article class="card materi">${m.materi ? md(m.materi) : '<p class="muted">Materi untuk topik ini belum tersedia.</p>'}</article>
-  <div class="card mstartbox">
-    <div><b>Latihan ${qs.length} soal</b><div class="small muted">${x.best ? `Skor terbaik ${x.best[0]}/${x.best[1]}${x.lastScore ? ` · terakhir ${x.lastScore[0]}/${x.lastScore[1]}` : ''}` : 'Setiap soal langsung dibahas setelah kamu menjawab.'}</div></div>
+  <p style="margin:0"><a href="#latihan" class="back">‹ Semua topik</a></p>
+  <div class="mhead">
+    <div>
+      <p class="kicker">${SEC_SHORT[m.sec]} · ${esc(modLabel(m))}</p>
+      <h1>${esc(m.title)}</h1>
+      ${m.sub ? `<p class="msub">${esc(m.sub)}</p>` : ''}
+    </div>
+    ${x.best ? `<div class="best"><span>Skor terbaik</span><b>${x.best[0]}/${x.best[1]}</b></div>` : ''}
+  </div>
+  <p class="lead mgoal">${esc(m.goal || m.desc || '')}</p>
+  <div class="mstats">${nMat ? `<span><b>${nMat}</b> ${m.sec === 'R' ? 'strategi' : 'materi'}</span>` : ''}<span><b>${qn}</b> soal</span><span><b>±${mins}</b> menit</span></div>
+  <ol class="steps"><li class="on"><button data-jump="mat"><i>1</i>Pelajari materi</button></li><li class="${x.best ? 'done' : ''}"><button data-jump="go"><i>2</i>Kerjakan latihan</button></li></ol>
+  <div id="mat">${cards || (m.materi ? `<article class="card materi">${md(m.materi)}</article>` : '<p class="muted">Materi untuk topik ini belum tersedia.</p>')}</div>
+  <div class="card ready" id="mgobox">
+    <div><h3>Siap berlatih?</h3><p class="muted" style="margin:0">${qn} soal, langsung dibahas setelah kamu menjawab.${x.lastScore ? ` Skor terakhir ${x.lastScore[0]}/${x.lastScore[1]}.` : ''}</p></div>
     <button class="btn pri" id="mgo" ${qs.length ? '' : 'disabled'}>${x.best ? 'Ulangi latihan' : 'Mulai latihan'}</button>
   </div>`;
-  const b = $('#mgo'); if (b) b.onclick = () => startSession({ mode: 'latihan', title: `${modLabel(m)} · ${m.title}`, items: qs, reveal: 'instant', paket: 'Modul', modul: id });
+  $$('[data-jump]').forEach(b => b.onclick = () => $(b.dataset.jump === 'go' ? '#mgobox' : '#mat').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  const b = $('#mgo'); if (b) b.onclick = () => startSession({ mode: 'latihan', title: `${modLabel(m)} · ${m.title}`, items: qs.filter(q => true), reveal: 'instant', paket: 'Modul', modul: id });
 }
 function vFree(head) {
   const st = Object.assign({ sel: 'LA', n: 10, paket: '', reveal: 'instant', order: 'acak' }, store.get('pset', {}));

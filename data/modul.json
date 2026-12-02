@@ -30,7 +30,40 @@
    "title": "Kelas Kata & Fungsinya",
    "desc": "Mengenali noun, verb, adjective, adverb, dan kata tugas",
    "n": 15,
-   "materi": "## Mengapa kelas kata penting\nHampir semua soal Structure dan Written Expression bisa dijawab kalau kamu tahu **posisi** sebuah kata dalam kalimat dan **kelas kata** apa yang boleh mengisi posisi itu. TOEFL sering mengganti satu kata dengan saudaranya: *decide, decision, decisive, decisively*. Maknanya mirip, tapi hanya satu yang benar di posisi tertentu.\n\n## Empat kelas kata utama\n| Kelas | Fungsi | Akhiran umum | Contoh |\n|---|---|---|---|\n| Noun | nama benda, orang, ide; menjadi subject atau object | -tion, -ment, -ness, -ity, -ance, -er | decision, movement, kindness |\n| Verb | tindakan atau keadaan | -ize, -ify, -en, -ate | organize, simplify, widen |\n| Adjective | menerangkan noun | -ful, -ous, -ive, -al, -able, -ic | careful, famous, active |\n| Adverb | menerangkan verb, adjective, atau adverb lain | -ly | carefully, extremely |\n\n## Cara menentukan kelas kata dari posisinya\n- Setelah **the / a / an / possessive (his, their)** dan sebelum verb atau preposisi → **noun**.\n- Di antara article dan noun → **adjective**.\n- Setelah linking verb (**be, seem, become, look, feel**) → **adjective**.\n- Menerangkan verb, adjective, atau angka → **adverb**.\n\n> The **construction** of the bridge took five years. (setelah *the*, sebelum *of* → noun)\n> The bridge was built **carefully**. (menerangkan verb *built* → adverb)\n> The results seem **reliable**. (setelah linking verb → adjective)\n\n## Kata tugas\nArticle (*a, an, the*), preposisi (*in, on, of*), konjungsi (*and, but, because*), dan pronoun (*it, they, which*) disebut kata tugas. Kata-kata ini jarang berubah bentuk, tapi menjadi petunjuk penting untuk menebak kelas kata di sekitarnya.\n\n## Strategi\n- Lihat kata **sebelum** dan **sesudah** rumpang.\n- Tentukan kelas kata yang dibutuhkan, baru cocokkan akhirannya.\n- Hati-hati dengan kata berakhiran -ly yang sebenarnya adjective: *friendly, lovely, costly*."
+   "sub": "Parts of Speech & Word Functions",
+   "goal": "Mengenali kelas kata setiap kata di dalam kalimat dari penanda bentuknya dan dari posisinya, sebagai bekal istilah untuk seluruh modul Structure berikutnya.",
+   "lessons": [
+    {
+     "title": "Noun: nama segala sesuatu",
+     "body": "Noun adalah kata yang menamai orang, benda, tempat, atau gagasan: *teacher, book, market, freedom*. Cara tercepat mengenalinya: noun bisa didahului *a / an / the* atau kata penentu lain (*my, this, some*), dan umumnya bisa dijamakkan (*book* jadi *books*). Banyak noun punya akhiran khas: **-tion** (action), **-ment** (payment), **-ness** (kindness), **-ity** (activity). Pronoun adalah pengganti noun supaya kata yang sama tidak diulang terus: *he, she, it, they, this*.",
+     "sentence": "The S:teacher V:wrote a short message X:on X:the X:board.",
+     "tips": "Coba beri *the* di depan sebuah kata: kalau terasa wajar (*the board*), kata itu noun."
+    },
+    {
+     "title": "Verb: tindakan atau keadaan",
+     "body": "Verb menyatakan tindakan (*run, write, bring*) atau keadaan (*be, seem, have*). Penanda utamanya: verb berubah bentuk menurut waktu dan menurut subject: *work, works, worked, working*. Di kalimat yang lengkap, verb biasanya berdiri tepat setelah subject.",
+     "sentence": "My S:brother V:works X:in X:a X:small X:bakery.",
+     "tips": "Uji satu kata dengan mengubah waktunya: kalau bisa jadi bentuk lampau (*work* jadi *worked*), kata itu verb."
+    },
+    {
+     "title": "Adjective: penerang noun",
+     "body": "Adjective menerangkan noun, misalnya *a heavy bag* atau *the water is cold*. Ada dua posisi khasnya: tepat sebelum noun dan setelah kata *be* (*is, am, are, was, were*). Akhiran yang sering menandai adjective: **-ful** (useful), **-ous** (famous), **-ive** (active), **-able** (comfortable).",
+     "sentence": "The S:soup V:was hot and a little salty.",
+     "tips": "Adjective tidak pernah ikut jamak: dua tas kecil tetap *two small bags*, bukan *two smalls bags*."
+    },
+    {
+     "title": "Adverb: penerang verb dan adjective",
+     "body": "Adverb menerangkan verb (*walk slowly*), adjective (*very cold*), atau adverb lain (*too slowly*). Sebagian besar adverb dibentuk dari adjective dengan menambah **-ly**: *quick* jadi *quickly*, *careful* jadi *carefully*. Adverb juga bisa menyatakan waktu dan tempat: *yesterday, here, often*.",
+     "sentence": "The old S:clock still V:works quite well.",
+     "tips": "Tanyakan \"kata ini menerangkan apa?\". Kalau yang diterangkan verb atau adjective, pakai adverb."
+    },
+    {
+     "title": "Kata tugas: preposition, conjunction, determiner",
+     "body": "Preposition (*in, on, at, for, with, of, to*) selalu diikuti noun dan menghubungkannya dengan bagian lain kalimat: *the book on the table*. Conjunction (*and, but, or, because, although*) menyambung kata dengan kata atau clause dengan clause. Determiner (*a, an, the, this, my, some, each*) berdiri di depan noun untuk menentukannya. Karena kelas kata ditentukan oleh posisi, satu kata bisa berganti kelas: *water* adalah noun di *the water is cold*, tetapi verb di *they water the plants*.",
+     "sentence": "S:We V:waited X:in X:the X:hall C:because the S:door V:was locked.",
+     "tips": "Sesudah preposition tidak boleh ada verb biasa. Yang boleh hanya noun atau bentuk -ing (*by walking*)."
+    }
+   ]
   },
   {
    "id": "S-02",
@@ -40,7 +73,40 @@
    "title": "Unsur Kalimat & Pola Dasar",
    "desc": "Subject, verb, object, complement, modifier dan lima pola dasar",
    "n": 15,
-   "materi": "## Kalimat lengkap butuh subject dan verb\nSetiap kalimat bahasa Inggris minimal punya **subject** (pelaku atau yang dibicarakan) dan **verb** (kata kerja yang berubah sesuai tense). Banyak soal Structure hanya menguji satu hal: apakah kalimat sudah punya subject dan verb utama.\n\n## Unsur kalimat\n- **Subject (S)**: noun atau pronoun yang melakukan tindakan. *The students*\n- **Verb (V)**: kata kerja utama. *study*\n- **Object (O)**: penerima tindakan. *the map*\n- **Complement (C)**: keterangan subject setelah linking verb. *is a doctor, seems tired*\n- **Modifier (M)**: keterangan tambahan (tempat, waktu, cara). *in the library, every day*\n\n## Lima pola dasar\n| Pola | Contoh |\n|---|---|\n| S + V | Birds **fly**. |\n| S + V + O | The scientist **measured** the temperature. |\n| S + V + C | The lake **is** deep. |\n| S + V + O + O | The professor **gave** the students a test. |\n| S + V + O + C | The voters **elected** her president. |\n\n> Modifier bisa ditempel di pola mana pun: *Birds fly **south in winter***.\n\n## Transitive dan intransitive\n- Verb **transitive** wajib punya object: *raise, lay, set, find*. ✗ *She raised.* ✓ *She raised her hand.*\n- Verb **intransitive** tidak punya object: *rise, lie, sit, arrive*. ✗ *The sun rises the sky.*\n\n## Strategi\n- Cari verb utama dulu. Kalau belum ada, jawabannya hampir pasti verb lengkap.\n- Kalau subject belum ada, jawabannya noun atau pronoun.\n- Kalau sudah ada S + V lengkap, jangan pilih jawaban yang menambah S atau V baru tanpa penghubung."
+   "sub": "Sentence Elements & Basic Patterns",
+   "goal": "Menyebutkan fungsi setiap bagian kalimat dan mengenali lima pola dasar kalimat, sehingga kamu tahu unsur apa yang hilang atau berlebih di sebuah kalimat.",
+   "lessons": [
+    {
+     "title": "Lima unsur kalimat",
+     "body": "Setiap bagian kalimat punya tugas. **Subject** adalah pelakunya. **Verb** menyatakan tindakan atau keadaan. **Object** adalah yang dikenai tindakan. **Complement** adalah pelengkap yang menerangkan subject atau object. **Modifier** adalah keterangan tambahan: ia bisa dihilangkan dan kalimatnya tetap utuh. Empat unsur pertama disebut unsur inti; modifier tidak.",
+     "sentence": "The young S:cook V:made a simple cake X:for X:his X:friends.",
+     "tips": "Tanya \"siapa\" lalu \"berbuat apa\". Dua jawaban itulah subject dan verb; sisanya object, complement, atau modifier."
+    },
+    {
+     "title": "Pola S–V dan S–V–O",
+     "body": "Sebagian verb tidak butuh object. Verb seperti ini disebut **intransitif**: *arrive, sleep, rise, fly*. Polanya cukup S–V, misalnya *Birds fly*. Sebagian verb lain wajib punya object; verb seperti ini disebut **transitif**: *sell, buy, need, lock*. Polanya S–V–O, dan object-nya berupa noun phrase.",
+     "sentence": "The S:farmer V:sells fresh vegetables X:every X:Saturday X:morning.",
+     "tips": "Setelah verb, tanya \"apa?\". Kalau ada jawabannya, verb itu transitif dan object-nya wajib ada."
+    },
+    {
+     "title": "Pola S–V–C: linking verb",
+     "body": "Linking verb (*be, become, seem, look, feel, smell, taste, stay*) tidak punya object. Setelahnya datang **complement** yang menerangkan subject. Complement itu bisa berupa adjective, misalnya *The bread is fresh*, atau berupa noun, misalnya *She became a teacher*. Polanya S–V–C.",
+     "sentence": "My S:sister V:became a nurse X:last X:year.",
+     "tips": "Setelah linking verb pakai adjective (*feels soft*), jangan adverb (*feels softly*)."
+    },
+    {
+     "title": "Dua bagian setelah verb",
+     "body": "Verb seperti *give, send, show, tell,* dan *lend* bisa punya dua object: **IO** (indirect object, penerimanya) lalu **DO** (direct object, bendanya). Polanya S–V–IO–DO: *She gave her sister a book*. Bentuk alternatifnya memakai *to* dan bendanya lebih dulu: *She gave a book to her sister*. Ada juga pola **S–V–O–C**, yaitu object lalu complement yang menerangkan object itu: *They painted the door green*.",
+     "sentence": "S:She V:gave her sister a new book.",
+     "tips": "Tanpa *to*, penerimanya berdiri lebih dulu; dengan *to*, bendanya yang lebih dulu."
+    },
+    {
+     "title": "Coret modifier dulu",
+     "body": "Modifier adalah bagian yang bisa dibuang tanpa merusak kalimat: frasa yang dimulai preposition (*in the morning, with a knife*), keterangan waktu (*yesterday, every day*), serta adjective dan adverb tambahan. Kalau modifier dicoret, yang tersisa adalah pola intinya. Unsur inti tidak boleh dibuang, dan subject tidak pernah berada di dalam frasa preposition.",
+     "sentence": "X:On X:rainy X:days the street S:sellers V:cover their carts.",
+     "tips": "Coret setiap frasa yang dimulai preposition; yang masih tersisa itulah pola inti kalimatnya."
+    }
+   ]
   },
   {
    "id": "S-03",
@@ -50,7 +116,40 @@
    "title": "Frasa, Klausa & Jenis Kalimat",
    "desc": "Phrase, clause, dan empat jenis kalimat bahasa Inggris",
    "n": 15,
-   "materi": "## Frasa dan klausa\n- **Frasa (phrase)**: kelompok kata **tanpa** pasangan subject + verb. *in the morning, the tall building, to finish the work*\n- **Klausa (clause)**: kelompok kata **dengan** subject + verb. *the building collapsed, because it rained*\n\n## Klausa independen dan dependen\n- **Independent clause** bisa berdiri sendiri: *The museum opened.*\n- **Dependent clause** diawali penghubung (*because, although, when, which, that*) dan tidak bisa berdiri sendiri: ✗ *Because the museum opened.*\n\n> Dependent clause yang berdiri sendiri disebut **fragment**, dan selalu salah di TOEFL.\n\n## Empat jenis kalimat\n| Jenis | Susunan | Contoh |\n|---|---|---|\n| Simple | 1 independent clause | The river flooded. |\n| Compound | 2 independent clause + and/but/so/or | The river flooded, **so** the road closed. |\n| Complex | independent + dependent | The road closed **because** the river flooded. |\n| Compound-complex | gabungan keduanya | The river flooded **after** it rained, **so** the road closed. |\n\n## Aturan menghitung\nJumlah **penghubung** = jumlah **klausa** − 1. Dua klausa butuh satu penghubung, tiga klausa butuh dua.\n\n> ✗ *The rain stopped, we went outside.* (2 klausa, 0 penghubung: run-on)\n> ✓ *The rain stopped, **and** we went outside.*\n> ✓ ***When** the rain stopped, we went outside.*\n\n## Strategi\n- Hitung verb lengkap di kalimat, lalu hitung penghubungnya.\n- Kalau kurang penghubung, pilih jawaban yang menambah konjungsi.\n- Kalau kelebihan, pilih jawaban berupa frasa (tanpa verb)."
+   "sub": "Phrases, Clauses & Sentence Types",
+   "goal": "Membedakan frasa dan klausa, mengenali klausa independen dan dependen, lalu menghitung penghubung yang dibutuhkan agar kalimat tidak menjadi fragment atau run-on.",
+   "lessons": [
+    {
+     "title": "Frasa dan klausa",
+     "body": "**Frasa** adalah kelompok kata tanpa pasangan subject + verb: *in the morning, the tall building, to finish the work*. **Klausa** adalah kelompok kata yang punya subject + verb: *the building collapsed, because it rained*. Frasa tidak bisa berdiri sendiri sebagai kalimat; klausa bisa, asalkan independen.",
+     "sentence": "The S:museum V:opened X:in X:the X:morning.",
+     "tips": "Cari pasangan subject + verb. Kalau tidak ada, kelompok kata itu hanya frasa."
+    },
+    {
+     "title": "Klausa independen dan dependen",
+     "body": "**Independent clause** bisa berdiri sendiri: *The museum opened.* **Dependent clause** diawali penghubung seperti *because, although, when, if, which, that* dan tidak bisa berdiri sendiri. Dependent clause yang ditulis sendirian disebut **fragment** dan selalu salah di TOEFL: ✗ *Because the museum opened.*",
+     "sentence": "C:Because the S:rain V:stopped, the S:children V:played outside.",
+     "tips": "Kalau sebuah klausa diawali *because, although, when*, ia butuh klausa lain sebagai pasangannya."
+    },
+    {
+     "title": "Compound sentence: FANBOYS",
+     "body": "Dua klausa independen digabung dengan koma + konjungsi koordinatif **FANBOYS**: *for, and, nor, but, or, yet, so*. Tanpa konjungsi, dua klausa yang hanya dipisah koma disebut **run-on** (comma splice). Kata seperti *however, therefore, then* bukan konjungsi, jadi tidak boleh menyambung klausa hanya dengan koma.",
+     "sentence": "The S:river V:flooded, C:so the S:road V:closed.",
+     "tips": "Koma saja tidak cukup untuk menyambung dua klausa. Harus ada FANBOYS (atau titik koma)."
+    },
+    {
+     "title": "Complex dan compound-complex",
+     "body": "**Complex sentence** = independent clause + dependent clause: *The road closed because the river flooded.* Urutannya bebas; kalau dependent clause di depan, pisahkan dengan koma. **Compound-complex** menggabungkan keduanya: *The river flooded after it rained, so the road closed.*",
+     "sentence": "The S:road V:closed C:because the S:river V:flooded.",
+     "tips": "Dependent clause di depan → pakai koma. Di belakang → biasanya tanpa koma."
+    },
+    {
+     "title": "Hitung klausa dan penghubung",
+     "body": "Aturan emas Section 2: **jumlah penghubung = jumlah klausa − 1**. Dua klausa butuh satu penghubung, tiga klausa butuh dua. Kalau penghubungnya kurang, kalimat menjadi run-on. Kalau berlebih (misalnya *although ... but*), kalimat juga salah.",
+     "sentence": "C:When the S:rain V:stopped, S:we V:went outside.",
+     "tips": "Hitung verb lengkap di kalimat, lalu hitung penghubungnya. Pilih jawaban yang membuat keduanya pas."
+    }
+   ]
   },
   {
    "id": "S-04",
@@ -60,7 +159,40 @@
    "title": "Menemukan Subject & Verb Utama",
    "desc": "Fondasi Section 2: setiap clause butuh subject dan verb utama",
    "n": 15,
-   "materi": "## Fondasi Section 2\nLangkah pertama di setiap soal Structure: **temukan subject dan verb utama**. Kalimat sering dibuat panjang dengan frasa pengecoh agar kamu bingung mana subject intinya.\n\n## Ciri verb utama\n- Berubah sesuai tense dan subject: *is, was, has studied, will go, migrates*.\n- **Bukan** verb utama: *to + V1* (to study), *V-ing* tanpa be (studying), *V3* tanpa have/be (studied sebagai penjelas).\n\n> ✗ *The birds **migrating** south each winter.* (tidak ada verb utama)\n> ✓ *The birds **migrate** south each winter.*\n> ✓ *The birds **migrating** south each winter **travel** thousands of miles.*\n\n## Subject bisa berupa\n- Noun atau pronoun: *The theory, It*\n- Gerund: ***Swimming** is good exercise.*\n- Infinitive: ***To learn** a language takes time.*\n- Noun clause: ***What she discovered** changed science.*\n\n## Pengecoh di antara subject dan verb\nFrasa preposisi, appositive, dan klausa relatif sering diselipkan di antara subject dan verb. Abaikan dulu bagian itu.\n\n> The **effects** [of the new law on small businesses] **are** still unclear.\n> The **professor** [who wrote these books] **teaches** on Mondays.\n\n## There is / there are\n*There* bukan subject. Subject sebenarnya ada **setelah** verb: *There **are** many **reasons**.*\n\n## Strategi\n- Kurung frasa preposisi dan klausa relatif.\n- Sisa kalimat seharusnya: subject inti + verb utama.\n- Satu klausa = satu subject + satu verb utama."
+   "sub": "Finding the Subject & Main Verb",
+   "goal": "Menemukan subject inti dan verb utama di kalimat panjang, karena hampir setiap soal Structure dimulai dari pertanyaan: apakah kalimat ini sudah punya subject dan verb?",
+   "lessons": [
+    {
+     "title": "Ciri verb utama",
+     "body": "Verb utama berubah sesuai tense dan subject: *is, was, has studied, will go, migrates*. Satu klausa hanya punya satu verb utama (boleh berupa auxiliary + verb, misalnya *has been studying*). Kalau kalimat belum punya verb utama, jawaban soal Structure hampir pasti verb lengkap.",
+     "sentence": "The S:birds X:migrating X:south V:travel thousands of kilometers.",
+     "tips": "Uji dengan mengubah waktunya. Hanya verb utama yang bisa diubah ke bentuk lampau atau masa depan."
+    },
+    {
+     "title": "Bentuk yang bukan verb utama",
+     "body": "Tiga bentuk ini sering menyamar sebagai verb padahal bukan verb utama: **to + V1** (*to study*), **V-ing tanpa be** (*studying*), dan **V3 tanpa have/be** yang berfungsi sebagai penjelas (*grown indoors*). Ketiganya hanya bagian dari frasa.",
+     "sentence": "S:Plants X:grown X:indoors V:need extra light.",
+     "tips": "V-ing butuh *be* dan V3 butuh *have* atau *be* untuk menjadi verb utama."
+    },
+    {
+     "title": "Subject tidak selalu noun biasa",
+     "body": "Subject bisa berupa noun atau pronoun (*The theory, It*), **gerund** (*Swimming is good exercise*), **infinitive** (*To learn a language takes time*), atau **noun clause** (*What she discovered changed science*). Gerund, infinitive, dan noun clause sebagai subject dianggap tunggal.",
+     "sentence": "S:Swimming V:is good exercise.",
+     "tips": "Gerund, infinitive, dan noun clause sebagai subject selalu memakai verb tunggal (*is, takes, changes*)."
+    },
+    {
+     "title": "Pengecoh di antara subject dan verb",
+     "body": "Frasa preposisi, frasa partisip, dan klausa relatif sering diselipkan di antara subject dan verb agar subject intinya tersamar. Kurung dulu bagian itu, lalu cocokkan verb dengan subject inti.",
+     "sentence": "The S:effects X:of X:the X:new X:law V:are still unclear.",
+     "tips": "Subject inti tidak pernah berada di dalam frasa preposisi."
+    },
+    {
+     "title": "There is/are dan inversi",
+     "body": "*There* bukan subject. Subject sebenarnya ada **setelah** verb: *There are many reasons*. Hal yang sama terjadi pada kalimat yang diawali keterangan tempat: *In the village stands an old well* (subject = *an old well*).",
+     "sentence": "There V:are many S:reasons X:for X:the X:delay.",
+     "tips": "Pada *there is/are*, lihat noun setelah verb untuk menentukan tunggal atau jamak."
+    }
+   ]
   },
   {
    "id": "S-05",
@@ -70,7 +202,40 @@
    "title": "Frasa Preposisi & Appositive",
    "desc": "Coret pengecoh agar subject inti kalimat langsung terlihat",
    "n": 15,
-   "materi": "## Coret pengecoh agar inti kalimat terlihat\nDua pengecoh paling sering di TOEFL adalah **frasa preposisi** dan **appositive**. Keduanya tidak pernah mengandung subject atau verb utama kalimat.\n\n## Frasa preposisi\nPreposisi + noun: *of the students, in the lab, during the war, with a friend*.\n\n> The **color** (of the leaves) **changes** in autumn.\n> One (of the students) **is** absent. → subject = *One*, bukan *students*\n\nAkibatnya, verb mengikuti noun **sebelum** frasa preposisi.\n\n## Appositive\nAppositive adalah **frasa noun** yang menerangkan noun lain, biasanya diapit koma.\n\n> **Jupiter**, (the largest planet), **is** made mostly of gas.\n> (A gifted musician), **Mozart** **wrote** his first symphony at age eight.\n\nAppositive bisa di tengah atau di awal kalimat. Bentuknya **frasa noun**, bukan klausa: ✗ *It is the largest planet, Jupiter is...*\n\n## Pola soal TOEFL\n- Rumpang di depan koma pada awal kalimat sering berupa appositive: *____, Mozart wrote...* → pilih frasa noun.\n- Verb salah di Written Expression sering karena mengikuti noun di dalam frasa preposisi.\n\n## Strategi\n- Kurung frasa preposisi: (of..., in..., with...).\n- Kurung appositive di antara koma.\n- Periksa subject inti dan verb yang tersisa."
+   "sub": "Prepositional Phrases & Appositives",
+   "goal": "Mencoret frasa preposisi dan appositive agar subject inti dan verb utamanya terlihat jelas, lalu memastikan keduanya cocok.",
+   "lessons": [
+    {
+     "title": "Frasa preposisi",
+     "body": "Frasa preposisi = preposisi + noun: *of the students, in the lab, during the war, with a friend*. Frasa ini tidak pernah mengandung subject atau verb utama. Akibatnya, noun di dalamnya sering menjadi jebakan: *One of the students is absent* (subject = *One*).",
+     "sentence": "S:One X:of X:the X:students V:is absent today.",
+     "tips": "Noun setelah *of* bukan subject. Lihat noun sebelum *of*."
+    },
+    {
+     "title": "Verb mengikuti subject inti",
+     "body": "Setelah frasa preposisi dicoret, cocokkan verb dengan noun yang tersisa. *The color of the leaves changes* (bukan *change*), karena subject intinya *color*, bukan *leaves*.",
+     "sentence": "The S:color X:of X:the X:leaves V:changes X:in X:autumn.",
+     "tips": "Baca kalimat tanpa frasa preposisi: *The color changes in autumn.* Langsung terdengar mana yang benar."
+    },
+    {
+     "title": "Appositive di tengah kalimat",
+     "body": "**Appositive** adalah frasa noun yang menerangkan noun lain, biasanya diapit koma: *Jupiter, the largest planet, is made mostly of gas.* Bentuknya selalu frasa noun, bukan klausa. ✗ *Jupiter, it is the largest planet, is ...*",
+     "sentence": "S:Jupiter, X:the X:largest X:planet, V:is mostly gas.",
+     "tips": "Di antara dua koma setelah nama, pilih frasa noun tanpa verb."
+    },
+    {
+     "title": "Appositive di awal kalimat",
+     "body": "Appositive juga bisa berdiri di depan subject: *A gifted musician, Mozart wrote his first symphony at eight.* Soal Structure sering mengosongkan bagian ini. Jawaban yang benar adalah frasa noun, bukan klausa (*He was a gifted musician*) dan bukan konjungsi.",
+     "sentence": "X:A X:gifted X:musician, S:Mozart V:wrote his first symphony.",
+     "tips": "Rumpang di awal kalimat yang diikuti koma + subject + verb → pilih frasa noun."
+    },
+    {
+     "title": "Together with, along with, as well as",
+     "body": "Frasa *together with, along with, as well as, in addition to* juga pengecoh. Frasa ini tidak menambah jumlah subject. *The teacher, together with her students, is planning a trip* tetap tunggal.",
+     "sentence": "The S:teacher, X:together X:with X:her X:students, V:is here.",
+     "tips": "Hanya *and* yang membuat subject menjadi jamak."
+    }
+   ]
   },
   {
    "id": "S-06",
@@ -295,7 +460,51 @@
    "title": "Percakapan di Kampus",
    "desc": "Part A",
    "n": 10,
-   "materi": "## Situasi kampus di Part A\nPart A berisi percakapan pendek antara dua orang, biasanya mahasiswa, dosen, atau staf kampus. Setelah percakapan, narator mengajukan **satu pertanyaan**. Jawabannya hampir selalu ada di **kalimat pembicara kedua**.\n\n## Kosakata kampus yang sering muncul\n| Ungkapan | Arti |\n|---|---|\n| hand in / turn in | menyerahkan tugas |\n| drop a course | membatalkan mata kuliah |\n| advisor | dosen pembimbing akademik |\n| due | tenggat |\n| registrar | bagian administrasi akademik |\n| dorm / residence hall | asrama |\n| office hours | jam konsultasi dosen |\n| make-up exam | ujian susulan |\n\n## Jenis pertanyaan\n- *What does the man/woman mean?* → parafrase kalimat pembicara kedua.\n- *What can be inferred...?* → kesimpulan yang tidak diucapkan langsung.\n- *Where does the conversation probably take place?* → tebak tempat dari kosakata.\n\n## Jebakan bunyi mirip\nPilihan jawaban sering memakai kata yang **bunyinya mirip** dengan percakapan tapi maknanya berbeda.\n\n> Percakapan: *I need to **fill** this **form**.*\n> Pengecoh: *She will **feel** the **storm**.*\n\n## Strategi\n- Fokus pada kalimat terakhir.\n- Pilih jawaban yang menyatakan ulang (parafrase), bukan yang mengulang kata yang sama persis.\n- Hindari pilihan yang terdengar mirip tapi tidak masuk akal."
+   "sub": "Campus Conversations",
+   "goal": "Mengenali situasi dan kosakata kampus yang paling sering muncul di Part A, lalu menjawab pertanyaan tentang makna, kesimpulan, dan tempat percakapan.",
+   "lessons": [
+    {
+     "title": "Format Part A",
+     "body": "Part A berisi 30 percakapan pendek antara dua orang, biasanya mahasiswa, dosen, atau staf kampus. Setelah percakapan, narator mengajukan **satu pertanyaan** yang tidak tertulis. Jawabannya hampir selalu ada di **kalimat pembicara kedua**.",
+     "examples": [
+      "**W:** Did you finish the lab report?",
+      "**M:** I'm still waiting for the results.",
+      "**N:** What does the man mean? → Ia belum selesai."
+     ],
+     "tips": "Fokuskan perhatian pada kalimat terakhir sebelum pertanyaan."
+    },
+    {
+     "title": "Kosakata administrasi",
+     "body": "| Ungkapan | Arti |\n|---|---|\n| hand in / turn in | menyerahkan tugas |\n| drop a course | membatalkan mata kuliah |\n| registrar | bagian administrasi akademik |\n| due | tenggat |\n| make-up exam | ujian susulan |",
+     "tips": "Pilihan jawaban biasanya memparafrase ungkapan ini, misalnya *hand in* menjadi *submit*."
+    },
+    {
+     "title": "Orang dan tempat di kampus",
+     "body": "| Ungkapan | Arti |\n|---|---|\n| advisor | dosen pembimbing akademik |\n| office hours | jam konsultasi dosen |\n| dorm / residence hall | asrama |\n| off campus | di luar kampus |\n| tutoring center | pusat bimbingan belajar |",
+     "examples": [
+      "*Come by during my office hours.* → datang di jam konsultasi."
+     ],
+     "tips": "Pertanyaan *Where does the conversation take place?* dijawab dari kosakata ini."
+    },
+    {
+     "title": "Mean, infer, dan suggest",
+     "body": "**What does the man mean?** → parafrase langsung kalimatnya. **What can be inferred?** → kesimpulan yang tidak diucapkan tetapi pasti benar. **What does the woman suggest?** → tindakan yang disarankan.",
+     "examples": [
+      "**M:** Great! I can never get up early enough.",
+      "Inferensi: ia biasanya melewatkan sarapan."
+     ],
+     "tips": "Jawaban inferensi tidak boleh menambah informasi yang tidak didukung percakapan."
+    },
+    {
+     "title": "Jebakan bunyi mirip",
+     "body": "Pilihan jawaban sering memakai kata yang **bunyinya mirip** dengan percakapan, atau mengulang kata yang sama persis, padahal maknanya berbeda. Jawaban benar biasanya memakai kata lain dengan makna sama.",
+     "examples": [
+      "Percakapan: *I need to **fill** this **form**.*",
+      "Pengecoh: *She will **feel** the **storm**.*"
+     ],
+     "tips": "Curigai pilihan yang terdengar paling mirip dengan percakapan."
+    }
+   ]
   },
   {
    "id": "L-02",
@@ -304,7 +513,51 @@
    "title": "Saran dan Tawaran",
    "desc": "Part A",
    "n": 10,
-   "materi": "## Saran, tawaran, dan permintaan\nBanyak soal Part A menanyakan apa yang **disarankan** pembicara atau apa yang **akan dilakukan**. Kenali pola ungkapannya.\n\n## Ungkapan saran\n| Ungkapan | Contoh |\n|---|---|\n| Why don't you...? | Why don't you ask the librarian? |\n| Why not...? | Why not take the bus? |\n| You'd better... | You'd better start early. |\n| If I were you, I'd... | If I were you, I'd call first. |\n| Have you thought about...? | Have you thought about the tutoring center? |\n| How about / What about + V-ing? | How about studying together? |\n\n## Ungkapan tawaran\n- *Would you like me to...?*, *Let me...*, *I'd be glad to...*, *Shall I...?*\n\n## Menerima dan menolak\n- Menerima: *That would be great.*, *I'd appreciate it.*, *Sure.*\n- Menolak halus: *Thanks, but...*, *I wish I could, but...*, *That's OK, I can manage.*\n\n> *Would you mind...?* → jawaban **Not at all / Of course not** berarti **bersedia**.\n\n## Strategi\n- Tanda saran ada di awal kalimat (*Why don't you, You'd better*).\n- Jawaban yang benar biasanya memparafrase tindakan yang disarankan.\n- Perhatikan kata *but*: makna utama biasanya setelah *but*."
+   "sub": "Suggestions & Offers",
+   "goal": "Mengenali ungkapan saran, tawaran, permintaan, serta cara menerima dan menolak, karena pola ini sangat sering diuji di Part A.",
+   "lessons": [
+    {
+     "title": "Ungkapan saran",
+     "body": "| Ungkapan | Contoh |\n|---|---|\n| Why don't you...? | Why don't you ask the librarian? |\n| Why not...? | Why not take the bus? |\n| You'd better... | You'd better start early. |\n| If I were you, I'd... | If I were you, I'd call first. |\n| How about + V-ing? | How about studying together? |\n| Have you thought about...? | Have you thought about the tutoring center? |",
+     "tips": "Pertanyaan *What does the woman suggest?* biasanya dijawab dengan memparafrase tindakan setelah ungkapan ini."
+    },
+    {
+     "title": "Ungkapan tawaran",
+     "body": "Tawaran bantuan diawali *Would you like me to...?, Let me..., Shall I...?, I'd be glad to...*. Pertanyaan yang biasa muncul: *What does the woman offer to do?*",
+     "examples": [
+      "**M:** This box is really heavy.",
+      "**W:** Let me help you carry it. → menawarkan membantu mengangkat."
+     ],
+     "tips": "Jawaban benar adalah tindakan yang ditawarkan, bukan masalahnya."
+    },
+    {
+     "title": "Menerima dan menolak",
+     "body": "Menerima: *That would be great. / I'd appreciate it. / Sure.* Menolak halus: *Thanks, but... / That's OK, I can manage. / I'm fine, thanks.* Makna utama kalimat penolakan biasanya ada **setelah** *but*.",
+     "examples": [
+      "**W:** Would you like me to drive you?",
+      "**M:** Thanks, but my brother is picking me up. → menolak."
+     ],
+     "tips": "Dengar kata *but*: informasi setelahnya adalah jawabannya."
+    },
+    {
+     "title": "Would you mind...?",
+     "body": "*Would you mind...?* artinya \"apakah kamu keberatan...?\". Jawaban **Not at all / Of course not / No, go ahead** justru berarti **bersedia**. Ini jebakan klasik karena jawabannya terdengar negatif.",
+     "examples": [
+      "**W:** Would you mind closing the window?",
+      "**M:** Of course not. → ia akan menutup jendela."
+     ],
+     "tips": "Untuk *Would you mind*, jawaban \"tidak\" = \"ya, saya mau\"."
+    },
+    {
+     "title": "Permintaan tidak langsung",
+     "body": "Permintaan sering disampaikan secara halus: *I could use some help... / I was wondering if... / Do you think you could...?* Pertanyaannya: *What does the man want the woman to do?*",
+     "examples": [
+      "**M:** Now that you mention it, I could use a couple of notebooks.",
+      "→ ia ingin dibelikan buku catatan."
+     ],
+     "tips": "*I could use...* = saya butuh / mau."
+    }
+   ]
   },
   {
    "id": "L-03",
@@ -313,7 +566,50 @@
    "title": "Negatif dan Perbandingan",
    "desc": "Part A",
    "n": 10,
-   "materi": "## Negatif dan perbandingan\nPart A sangat suka menguji kalimat negatif yang maknanya justru **positif**, dan perbandingan yang maknanya **sangat kuat**.\n\n## Negatif ganda = positif\n> *It's **not unusual** for him to be late.* → ia **sering** terlambat.\n> *I **can't disagree** with you.* → saya **setuju**.\n\n## Kata bermakna hampir negatif\n*barely, hardly, scarcely, rarely, seldom* bermakna \"hampir tidak\".\n> *I **hardly** slept.* → tidur sangat sedikit.\n\n## Negatif + perbandingan = superlatif\n| Ungkapan | Makna |\n|---|---|\n| I couldn't agree more. | sangat setuju |\n| Nothing is more important than... | ...paling penting |\n| It couldn't have been worse. | sangat buruk |\n| I've never seen a better movie. | film terbaik |\n\n## Perbandingan biasa\n- *more ... than, -er than, as ... as, not as ... as*\n> *The test **wasn't as hard as** I expected.* → lebih mudah dari perkiraan.\n\n## Strategi\n- Ubah kalimat negatif menjadi makna positif sederhana di kepala.\n- Waspadai pilihan yang memakai kata negatif yang sama persis dengan percakapan. Itu sering jebakan."
+   "sub": "Negatives & Comparisons",
+   "goal": "Memahami kalimat negatif yang bermakna positif, kata hampir-negatif, dan perbandingan yang bermakna sangat kuat.",
+   "lessons": [
+    {
+     "title": "Negatif ganda = positif",
+     "body": "Dua kata negatif saling meniadakan. *It's not unusual* berarti \"biasa terjadi\". *I can't disagree* berarti \"saya setuju\". Awalan negatif (*un-, in-, im-, dis-*) dihitung sebagai negatif.",
+     "examples": [
+      "*It's **not unusual** for him to be late.* → ia **sering** terlambat."
+     ],
+     "tips": "Coret dua negatifnya, lalu baca maknanya yang positif."
+    },
+    {
+     "title": "Kata hampir-negatif",
+     "body": "*barely, hardly, scarcely, rarely, seldom* bermakna \"hampir tidak\" atau \"jarang\". *Hardly* tidak sama dengan *hard*.",
+     "examples": [
+      "*I **hardly** slept.* → tidur sangat sedikit.",
+      "*There was **hardly anyone** there.* → hampir kosong."
+     ],
+     "tips": "Pengecoh sering memakai *hard* atau makna sebaliknya."
+    },
+    {
+     "title": "Negatif + perbandingan = superlatif",
+     "body": "| Ungkapan | Makna |\n|---|---|\n| I couldn't agree more. | sangat setuju |\n| It couldn't have been worse. | sangat buruk |\n| I've never heard a better talk. | talk terbaik |\n| Nothing is more important than... | ...paling penting |",
+     "tips": "Kalau ada kata negatif + comparative, maknanya ekstrem (paling)."
+    },
+    {
+     "title": "Perbandingan biasa",
+     "body": "*not as ... as* berarti \"kurang ... dibanding\". *no more than* berarti \"paling banyak\". *better than I expected* berarti kejutan positif.",
+     "examples": [
+      "*The test **wasn't as hard as** I expected.* → lebih mudah dari perkiraan.",
+      "*It's **no more than** a five-minute walk.* → dekat."
+     ],
+     "tips": "Bandingkan dengan harapan pembicara: lebih baik atau lebih buruk dari perkiraan?"
+    },
+    {
+     "title": "Penolakan halus",
+     "body": "*I can't say I did / I wouldn't say so / Not exactly* adalah cara sopan untuk berkata \"tidak\". Jangan terjebak makna harfiahnya.",
+     "examples": [
+      "**W:** Did you like the new textbook?",
+      "**M:** I can't say I did. → ia tidak suka."
+     ],
+     "tips": "Pilihan yang mengulang kata negatif yang sama persis sering merupakan jebakan."
+    }
+   ]
   },
   {
    "id": "L-04",
@@ -417,7 +713,85 @@
    "no": 1,
    "title": "The Role of Libraries in Society",
    "desc": "Main Idea · Sosial",
-   "n": 10
+   "n": 10,
+   "sub": "Peran Perpustakaan dalam Masyarakat",
+   "goal": "Menentukan gagasan utama bacaan dan tiap paragraf, serta menolak pilihan yang terlalu luas atau terlalu sempit.",
+   "strategies": [
+    {
+     "ask": "What does the passage mainly discuss? / What is the topic of the passage?",
+     "tip": "Baca kalimat pertama tiap paragraf, lalu gabungkan. Jawaban benar harus mencakup **semua** paragraf, bukan salah satunya saja."
+    },
+    {
+     "ask": "Which of the following would be the best title for the passage?",
+     "tip": "Buang pilihan yang hanya benar untuk satu paragraf (terlalu sempit) dan pilihan yang bicara di luar isi bacaan (terlalu luas). Judul yang baik = topik + sudut pandang penulis."
+    },
+    {
+     "ask": "According to the passage / According to paragraph 2...",
+     "tip": "Cari kata kunci soal di paragraf yang ditunjuk. Jawaban benar hampir selalu parafrase, bukan salinan persis kalimat bacaan."
+    },
+    {
+     "ask": "The word \"X\" in paragraph N is closest in meaning to",
+     "tip": "Tutup pilihan jawaban, tebak dulu makna kata dari kalimatnya, baru cocokkan. Arti kamus yang paling umum sering dipakai sebagai pengecoh."
+    },
+    {
+     "ask": "The word \"it/they/this\" in paragraph N refers to",
+     "tip": "Cari noun **sebelum** kata rujukan, lalu ganti kata itu dengan kandidat dan baca ulang kalimatnya. Jumlahnya (tunggal/jamak) harus cocok."
+    },
+    {
+     "ask": "It can be inferred / The passage suggests that",
+     "tip": "Jawaban tidak tertulis langsung, tetapi harus **pasti** benar menurut teks. Tolak pilihan yang menambah informasi baru dari luar bacaan."
+    }
+   ],
+   "vocab": [
+    [
+     "storehouses",
+     "gudang penyimpanan"
+    ],
+    [
+     "manuscripts",
+     "naskah tulisan tangan"
+    ],
+    [
+     "costly",
+     "mahal; memakan biaya besar"
+    ],
+    [
+     "preserved",
+     "menyimpan dan melindungi"
+    ],
+    [
+     "resident",
+     "penduduk setempat"
+    ],
+    [
+     "privilege",
+     "hak istimewa"
+    ],
+    [
+     "branches",
+     "cabang (unit di lokasi lain)"
+    ],
+    [
+     "civic",
+     "kewargaan; menyangkut warga kota"
+    ],
+    [
+     "reliability",
+     "keandalan; layak dipercaya"
+    ],
+    [
+     "underlying",
+     "yang mendasari"
+    ],
+    [
+     "steady",
+     "tetap; tidak berubah"
+    ],
+    [
+     "access",
+     "akses; hak untuk masuk atau memakai"
+    ]
+   ]
   },
   {
    "id": "R-02",
@@ -425,7 +799,85 @@
    "no": 2,
    "title": "The Development of Writing Systems",
    "desc": "Topic & Best Title · Sejarah",
-   "n": 10
+   "n": 10,
+   "sub": "Perkembangan Sistem Tulisan",
+   "goal": "Menentukan topik bacaan dan memilih judul yang mewakili seluruh paragraf, bukan hanya satu bagian dan bukan pula yang lebih luas daripada isinya.",
+   "strategies": [
+    {
+     "ask": "Which of the following would be the best title for the passage?",
+     "tip": "Rumuskan dulu topik bacaan dalam 3–5 kata versimu sendiri, baru lihat pilihan. Judul terbaik harus cocok untuk **semua** paragraf, bukan hanya paragraf yang paling berkesan."
+    },
+    {
+     "ask": "Judul terlalu sempit / terlalu luas",
+     "tip": "Uji tiap pilihan dengan dua pertanyaan: \"Apakah ini hanya benar untuk satu paragraf?\" dan \"Apakah ini menjanjikan isi yang tidak ada di bacaan?\" Keduanya berarti pilihan itu salah."
+    },
+    {
+     "ask": "The passage is mainly concerned with / What is the topic of the passage?",
+     "tip": "Topik = apa yang dibicarakan; main idea = apa yang dikatakan tentangnya. Cari gagasan yang muncul kembali di kalimat pertama tiap paragraf."
+    },
+    {
+     "ask": "According to paragraph 2...",
+     "tip": "Kembali ke paragraf yang ditunjuk dan cari kata kuncinya. Jawaban benar hampir selalu parafrase, bukan salinan kalimat bacaan."
+    },
+    {
+     "ask": "The word \"X\" in paragraph N is closest in meaning to",
+     "tip": "Tutup pilihan, tebak makna kata dari kalimatnya, baru cocokkan. Arti kamus yang paling umum sering dipasang sebagai pengecoh."
+    },
+    {
+     "ask": "The word \"them/it/this\" in paragraph N refers to",
+     "tip": "Cari noun **sebelum** kata rujukan, lalu ganti kata itu dengan kandidat dan baca ulang kalimatnya. Noun yang paling dekat belum tentu jawabannya."
+    },
+    {
+     "ask": "It can be inferred that / The passage suggests that",
+     "tip": "Jawaban tidak tertulis langsung, tetapi harus **pasti** benar menurut teks. Tolak pilihan yang menambah informasi dari luar bacaan."
+    }
+   ],
+   "vocab": [
+    [
+     "notches",
+     "takik; guratan pada kayu atau tulang"
+    ],
+    [
+     "quantities",
+     "jumlah; kuantitas"
+    ],
+    [
+     "unreliable",
+     "tidak dapat diandalkan"
+    ],
+    [
+     "scribes",
+     "juru tulis"
+    ],
+    [
+     "decisive",
+     "menentukan; sangat penting"
+    ],
+    [
+     "abstract",
+     "abstrak; tidak berwujud benda"
+    ],
+    [
+     "inventory",
+     "daftar lengkap; kumpulan persediaan"
+    ],
+    [
+     "literacy",
+     "kemampuan membaca dan menulis"
+    ],
+    [
+     "acquire",
+     "memperoleh; menguasai"
+    ],
+    [
+     "enforced",
+     "ditegakkan; dipaksakan berlakunya"
+    ],
+    [
+     "outlive",
+     "bertahan lebih lama daripada"
+    ]
+   ]
   },
   {
    "id": "R-03",
@@ -2987,6 +3439,512 @@
    "why_b": "",
    "why_c": "Ada sedikit orang, jadi buka.",
    "why_d": "Ia berada di sana."
+  },
+  {
+   "type": "group",
+   "id": "M-R-01-G",
+   "paket": "Modul",
+   "modul": "R-01",
+   "part": "R",
+   "group": "",
+   "title": "The Role of Libraries in Society",
+   "content": "For most of history, libraries were not places for the public. The great libraries of the ancient world, such as the one in Alexandria, were storehouses of knowledge that served scholars, priests, and rulers. Their collections consisted of manuscripts that had been copied by hand, a slow and costly process, so each volume was carefully preserved and rarely allowed to leave the building.\n\nThis situation began to change in the nineteenth century. As printing made books cheaper and more people learned to read, reformers argued that reading should not be a privilege of the wealthy. In 1854, the Boston Public Library opened as one of the first large libraries in the United States that any resident of the city could use free of charge. Within a few decades, cities across the country had built their own public libraries, often with branches in different neighborhoods so that people did not have to travel far.\n\nPublic libraries soon became more than places to borrow books. They offered reading rooms where workers could study in the evening, lectures on science and history, and story hours for children. Many people regarded the library as a civic institution, much like a school or a park, that helped citizens take part in the life of their community.\n\nToday libraries face a new challenge. Much information is now available online, and some people ask whether libraries are still necessary. Supporters answer that the underlying purpose of a library has remained steady: to give everyone free access to information. Librarians now teach visitors how to judge the reliability of websites, lend laptops and internet connections, and help people apply for jobs. In this sense, the library has changed its tools but not its mission.",
+   "question": "",
+   "a": "",
+   "b": "",
+   "c": "",
+   "d": "",
+   "answer": "",
+   "explanation": "",
+   "fix": "",
+   "concept": "",
+   "why_a": "",
+   "why_b": "",
+   "why_c": "",
+   "why_d": ""
+  },
+  {
+   "type": "question",
+   "id": "M-R-01-01",
+   "paket": "Modul",
+   "modul": "R-01",
+   "part": "R",
+   "group": "M-R-01-G",
+   "title": "",
+   "content": "",
+   "question": "What does the passage mainly discuss?",
+   "a": "The history of the library in Alexandria",
+   "b": "How libraries have served society over time",
+   "c": "Why printed books became cheaper",
+   "d": "How to find reliable websites",
+   "answer": "B",
+   "explanation": "Keempat paragraf membahas peran perpustakaan dari zaman kuno sampai sekarang.",
+   "fix": "",
+   "concept": "Main idea: harus mencakup semua paragraf",
+   "why_a": "Alexandria hanya contoh di paragraf 1 (terlalu sempit).",
+   "why_b": "",
+   "why_c": "Harga buku hanya disebut sekilas di paragraf 2.",
+   "why_d": "Website hanya dibahas di paragraf 4."
+  },
+  {
+   "type": "question",
+   "id": "M-R-01-02",
+   "paket": "Modul",
+   "modul": "R-01",
+   "part": "R",
+   "group": "M-R-01-G",
+   "title": "",
+   "content": "",
+   "question": "Which of the following would be the best title for the passage?",
+   "a": "The Changing Role of Libraries",
+   "b": "Famous Libraries of the Ancient World",
+   "c": "The Invention of Printing",
+   "d": "Free Internet for Everyone",
+   "answer": "A",
+   "explanation": "Judul yang mencakup semua paragraf adalah perubahan peran perpustakaan.",
+   "fix": "",
+   "concept": "Best title: topik + sudut pandang",
+   "why_a": "",
+   "why_b": "Hanya cocok untuk paragraf 1 (terlalu sempit).",
+   "why_c": "Penemuan percetakan tidak dibahas.",
+   "why_d": "Internet gratis hanya salah satu layanan di paragraf 4."
+  },
+  {
+   "type": "question",
+   "id": "M-R-01-03",
+   "paket": "Modul",
+   "modul": "R-01",
+   "part": "R",
+   "group": "M-R-01-G",
+   "title": "",
+   "content": "",
+   "question": "The word \"costly\" in paragraph 1 is closest in meaning to",
+   "a": "careful",
+   "b": "expensive",
+   "c": "beautiful",
+   "d": "rare",
+   "answer": "B",
+   "explanation": "Menyalin dengan tangan lambat dan mahal: costly = expensive.",
+   "fix": "",
+   "concept": "Vocabulary in context",
+   "why_a": "\"Careful\" berarti hati-hati.",
+   "why_b": "",
+   "why_c": "\"Beautiful\" berarti indah.",
+   "why_d": "\"Rare\" berarti jarang, akibat dari mahal, bukan arti kata itu."
+  },
+  {
+   "type": "question",
+   "id": "M-R-01-04",
+   "paket": "Modul",
+   "modul": "R-01",
+   "part": "R",
+   "group": "M-R-01-G",
+   "title": "",
+   "content": "",
+   "question": "According to paragraph 1, why were manuscripts rarely allowed to leave the building?",
+   "a": "They were written in foreign languages.",
+   "b": "Scholars did not want to share them.",
+   "c": "They were slow and expensive to produce.",
+   "d": "The buildings were far from cities.",
+   "answer": "C",
+   "explanation": "Karena disalin tangan, lambat dan mahal, sehingga dijaga ketat.",
+   "fix": "",
+   "concept": "Detail sebab-akibat",
+   "why_a": "Bahasa asing tidak disebut.",
+   "why_b": "Bacaan tidak menyebut ilmuwan enggan berbagi.",
+   "why_c": "",
+   "why_d": "Lokasi gedung tidak disebut."
+  },
+  {
+   "type": "question",
+   "id": "M-R-01-05",
+   "paket": "Modul",
+   "modul": "R-01",
+   "part": "R",
+   "group": "M-R-01-G",
+   "title": "",
+   "content": "",
+   "question": "What is the main idea of paragraph 2?",
+   "a": "Libraries became open to the general public.",
+   "b": "Boston built the largest library in the world.",
+   "c": "Printing was invented in the nineteenth century.",
+   "d": "Wealthy people stopped reading books.",
+   "answer": "A",
+   "explanation": "Paragraf 2 membahas perpustakaan mulai terbuka untuk semua warga.",
+   "fix": "",
+   "concept": "Main idea paragraf",
+   "why_a": "",
+   "why_b": "Bacaan tidak menyebut terbesar di dunia.",
+   "why_c": "Percetakan sudah ada; yang dibahas buku menjadi murah.",
+   "why_d": "Tidak disebut."
+  },
+  {
+   "type": "question",
+   "id": "M-R-01-06",
+   "paket": "Modul",
+   "modul": "R-01",
+   "part": "R",
+   "group": "M-R-01-G",
+   "title": "",
+   "content": "",
+   "question": "The word \"resident\" in paragraph 2 is closest in meaning to",
+   "a": "visitor",
+   "b": "student",
+   "c": "person living in a place",
+   "d": "government official",
+   "answer": "C",
+   "explanation": "\"Any resident of the city\" = siapa pun yang tinggal di kota itu.",
+   "fix": "",
+   "concept": "Vocabulary in context",
+   "why_a": "Visitor berarti pengunjung, belum tentu tinggal di sana.",
+   "why_b": "Student terlalu sempit.",
+   "why_c": "",
+   "why_d": "Pejabat tidak cocok dengan makna \"any resident\"."
+  },
+  {
+   "type": "question",
+   "id": "M-R-01-07",
+   "paket": "Modul",
+   "modul": "R-01",
+   "part": "R",
+   "group": "M-R-01-G",
+   "title": "",
+   "content": "",
+   "question": "Why did many cities build branches of their libraries?",
+   "a": "To store more manuscripts",
+   "b": "So that people did not have to travel far",
+   "c": "To hold lectures on science",
+   "d": "Because the main buildings were too old",
+   "answer": "B",
+   "explanation": "Cabang dibangun di berbagai lingkungan agar warga tidak perlu jauh.",
+   "fix": "",
+   "concept": "Detail (stated)",
+   "why_a": "Naskah tulisan tangan dibahas di paragraf 1.",
+   "why_b": "",
+   "why_c": "Ceramah dibahas di paragraf 3, bukan alasan cabang.",
+   "why_d": "Usia gedung tidak disebut."
+  },
+  {
+   "type": "question",
+   "id": "M-R-01-08",
+   "paket": "Modul",
+   "modul": "R-01",
+   "part": "R",
+   "group": "M-R-01-G",
+   "title": "",
+   "content": "",
+   "question": "The word \"They\" in paragraph 3 refers to",
+   "a": "books",
+   "b": "public libraries",
+   "c": "workers",
+   "d": "children",
+   "answer": "B",
+   "explanation": "Kalimat sebelumnya membahas public libraries; merekalah yang menawarkan reading rooms.",
+   "fix": "",
+   "concept": "Reference",
+   "why_a": "Buku tidak menawarkan ruang baca.",
+   "why_b": "",
+   "why_c": "Workers memakai ruang baca, bukan menyediakannya.",
+   "why_d": "Anak-anak disebut setelahnya."
+  },
+  {
+   "type": "question",
+   "id": "M-R-01-09",
+   "paket": "Modul",
+   "modul": "R-01",
+   "part": "R",
+   "group": "M-R-01-G",
+   "title": "",
+   "content": "",
+   "question": "According to paragraph 4, what has NOT changed about libraries?",
+   "a": "The tools they use",
+   "b": "Their basic purpose",
+   "c": "The number of books they lend",
+   "d": "Their opening hours",
+   "answer": "B",
+   "explanation": "\"The underlying purpose ... has remained steady\" dan \"changed its tools but not its mission\".",
+   "fix": "",
+   "concept": "Detail (stated)",
+   "why_a": "Alatnya justru berubah (laptop, internet).",
+   "why_b": "",
+   "why_c": "Jumlah buku tidak disebut.",
+   "why_d": "Jam buka tidak disebut."
+  },
+  {
+   "type": "question",
+   "id": "M-R-01-10",
+   "paket": "Modul",
+   "modul": "R-01",
+   "part": "R",
+   "group": "M-R-01-G",
+   "title": "",
+   "content": "",
+   "question": "It can be inferred from paragraph 4 that the author believes libraries",
+   "a": "will disappear soon",
+   "b": "should stop lending books",
+   "c": "are still useful today",
+   "d": "are less important than schools",
+   "answer": "C",
+   "explanation": "Penulis menutup dengan perpustakaan mengganti alat tapi tetap menjalankan misinya, jadi masih bermanfaat.",
+   "fix": "",
+   "concept": "Inferensi sikap penulis",
+   "why_a": "Penulis justru membela perpustakaan.",
+   "why_b": "Tidak ada saran berhenti meminjamkan buku.",
+   "why_c": "",
+   "why_d": "Perpustakaan disejajarkan dengan sekolah, bukan dianggap kurang penting."
+  },
+  {
+   "type": "group",
+   "id": "M-R-02-G",
+   "paket": "Modul",
+   "modul": "R-02",
+   "part": "R",
+   "group": "",
+   "title": "The Development of Writing Systems",
+   "content": "Long before people wrote words, they found ways to record numbers. Archaeologists have discovered animal bones more than twenty thousand years old marked with rows of notches, which may have been used to count days or animals. Such marks were useful for simple quantities, but they could not record who owned something or what had been traded, and memory alone was unreliable for complex business.\n\nThe first true writing system appeared in Mesopotamia around 3200 BCE. Farmers and merchants there pressed small clay tokens into wet clay to represent goods such as grain and sheep. Over time, scribes replaced the tokens with signs drawn directly on clay tablets using a sharp reed. At first the signs were pictures of objects, but they gradually became simple wedge-shaped marks known as cuneiform.\n\nThe decisive step came when signs began to stand for sounds rather than things. A picture could show a sheep, but it could not easily express abstract ideas such as \"justice\" or a person's name. By using signs for syllables, scribes could write any word in the language. Cuneiform was then used not only to keep an inventory of goods but also to record laws, letters, and stories.\n\nLater, the alphabet simplified writing even further. Around 1800 BCE, people in the eastern Mediterranean developed a system with only a few dozen signs, each standing for a single sound. Because an alphabet was far easier to acquire than thousands of cuneiform signs, literacy was no longer limited to a small group of trained professionals. Written laws could be shared and enforced across large areas, and written records could outlive the people who created them.",
+   "question": "",
+   "a": "",
+   "b": "",
+   "c": "",
+   "d": "",
+   "answer": "",
+   "explanation": "",
+   "fix": "",
+   "concept": "",
+   "why_a": "",
+   "why_b": "",
+   "why_c": "",
+   "why_d": ""
+  },
+  {
+   "type": "question",
+   "id": "M-R-02-01",
+   "paket": "Modul",
+   "modul": "R-02",
+   "part": "R",
+   "group": "M-R-02-G",
+   "title": "",
+   "content": "",
+   "question": "Which of the following would be the best title for the passage?",
+   "a": "Counting with Bones",
+   "b": "From Marks to Alphabets: How Writing Developed",
+   "c": "The Life of Mesopotamian Farmers",
+   "d": "Ancient Laws and Their Punishments",
+   "answer": "B",
+   "explanation": "Bacaan mengikuti perkembangan dari tanda hitungan sampai alfabet.",
+   "fix": "",
+   "concept": "Best title",
+   "why_a": "Tulang bertakik hanya di paragraf 1 (terlalu sempit).",
+   "why_b": "",
+   "why_c": "Petani Mesopotamia hanya contoh di paragraf 2.",
+   "why_d": "Hukum hanya disebut sebagai salah satu yang ditulis."
+  },
+  {
+   "type": "question",
+   "id": "M-R-02-02",
+   "paket": "Modul",
+   "modul": "R-02",
+   "part": "R",
+   "group": "M-R-02-G",
+   "title": "",
+   "content": "",
+   "question": "What is the topic of the passage?",
+   "a": "The history of writing systems",
+   "b": "The history of trade",
+   "c": "The education of scribes",
+   "d": "The use of clay in art",
+   "answer": "A",
+   "explanation": "Setiap paragraf membahas satu tahap sistem tulisan.",
+   "fix": "",
+   "concept": "Topik bacaan",
+   "why_a": "",
+   "why_b": "Perdagangan hanya alasan munculnya tulisan.",
+   "why_c": "Juru tulis hanya pelaku di paragraf 2–3.",
+   "why_d": "Tanah liat hanya media tulisan, bukan seni."
+  },
+  {
+   "type": "question",
+   "id": "M-R-02-03",
+   "paket": "Modul",
+   "modul": "R-02",
+   "part": "R",
+   "group": "M-R-02-G",
+   "title": "",
+   "content": "",
+   "question": "According to paragraph 1, what was a limitation of notches?",
+   "a": "They disappeared quickly.",
+   "b": "They could only record simple quantities.",
+   "c": "They were too difficult to carve.",
+   "d": "They were used only by scribes.",
+   "answer": "B",
+   "explanation": "Notches berguna untuk jumlah sederhana tapi tidak bisa mencatat pemilik atau barang.",
+   "fix": "",
+   "concept": "Detail (stated)",
+   "why_a": "Tulangnya bertahan 20.000 tahun.",
+   "why_b": "",
+   "why_c": "Kesulitan mengukir tidak disebut.",
+   "why_d": "Juru tulis muncul jauh kemudian."
+  },
+  {
+   "type": "question",
+   "id": "M-R-02-04",
+   "paket": "Modul",
+   "modul": "R-02",
+   "part": "R",
+   "group": "M-R-02-G",
+   "title": "",
+   "content": "",
+   "question": "The word \"unreliable\" in paragraph 1 is closest in meaning to",
+   "a": "not dependable",
+   "b": "not available",
+   "c": "very slow",
+   "d": "very expensive",
+   "answer": "A",
+   "explanation": "Ingatan tidak bisa diandalkan untuk bisnis rumit: unreliable = not dependable.",
+   "fix": "",
+   "concept": "Vocabulary in context",
+   "why_a": "",
+   "why_b": "Not available berarti tidak tersedia.",
+   "why_c": "Kecepatan tidak terkait.",
+   "why_d": "Harga tidak terkait."
+  },
+  {
+   "type": "question",
+   "id": "M-R-02-05",
+   "paket": "Modul",
+   "modul": "R-02",
+   "part": "R",
+   "group": "M-R-02-G",
+   "title": "",
+   "content": "",
+   "question": "According to paragraph 2, what did scribes use to make signs on clay tablets?",
+   "a": "A metal knife",
+   "b": "A sharp reed",
+   "c": "Their fingers",
+   "d": "Small clay tokens",
+   "answer": "B",
+   "explanation": "\"Using a sharp reed\".",
+   "fix": "",
+   "concept": "Detail (stated)",
+   "why_a": "Pisau logam tidak disebut.",
+   "why_b": "",
+   "why_c": "Jari tidak disebut.",
+   "why_d": "Token adalah cara lama yang digantikan tanda."
+  },
+  {
+   "type": "question",
+   "id": "M-R-02-06",
+   "paket": "Modul",
+   "modul": "R-02",
+   "part": "R",
+   "group": "M-R-02-G",
+   "title": "",
+   "content": "",
+   "question": "Why does the author describe the use of signs for sounds as \"decisive\"?",
+   "a": "It made clay tablets cheaper.",
+   "b": "It allowed any word, including abstract ideas, to be written.",
+   "c": "It ended the use of numbers.",
+   "d": "It was invented by farmers.",
+   "answer": "B",
+   "explanation": "Tanda untuk bunyi membuat semua kata, termasuk ide abstrak dan nama, bisa ditulis.",
+   "fix": "",
+   "concept": "Tujuan pilihan kata penulis",
+   "why_a": "Harga tablet tidak disebut.",
+   "why_b": "",
+   "why_c": "Angka tetap dipakai.",
+   "why_d": "Penemunya tidak disebut petani."
+  },
+  {
+   "type": "question",
+   "id": "M-R-02-07",
+   "paket": "Modul",
+   "modul": "R-02",
+   "part": "R",
+   "group": "M-R-02-G",
+   "title": "",
+   "content": "",
+   "question": "The word \"inventory\" in paragraph 3 is closest in meaning to",
+   "a": "a new invention",
+   "b": "a list of goods",
+   "c": "a story",
+   "d": "a law",
+   "answer": "B",
+   "explanation": "\"Keep an inventory of goods\" = mencatat daftar barang.",
+   "fix": "",
+   "concept": "Vocabulary in context",
+   "why_a": "Jebakan bunyi mirip invention.",
+   "why_b": "",
+   "why_c": "Cerita disebut terpisah setelahnya.",
+   "why_d": "Hukum juga disebut terpisah."
+  },
+  {
+   "type": "question",
+   "id": "M-R-02-08",
+   "paket": "Modul",
+   "modul": "R-02",
+   "part": "R",
+   "group": "M-R-02-G",
+   "title": "",
+   "content": "",
+   "question": "The word \"each\" in paragraph 4 refers to",
+   "a": "people",
+   "b": "signs",
+   "c": "areas",
+   "d": "professionals",
+   "answer": "B",
+   "explanation": "\"A few dozen signs, each standing for a single sound\": each = tiap tanda.",
+   "fix": "",
+   "concept": "Reference",
+   "why_a": "Orang tidak mewakili bunyi.",
+   "why_b": "",
+   "why_c": "Wilayah disebut kemudian.",
+   "why_d": "Profesional disebut kemudian."
+  },
+  {
+   "type": "question",
+   "id": "M-R-02-09",
+   "paket": "Modul",
+   "modul": "R-02",
+   "part": "R",
+   "group": "M-R-02-G",
+   "title": "",
+   "content": "",
+   "question": "According to paragraph 4, why did literacy spread after the alphabet appeared?",
+   "a": "The alphabet was easier to learn.",
+   "b": "Clay became more common.",
+   "c": "Scribes taught everyone for free.",
+   "d": "Laws required everyone to read.",
+   "answer": "A",
+   "explanation": "Alfabet jauh lebih mudah dipelajari daripada ribuan tanda cuneiform.",
+   "fix": "",
+   "concept": "Detail sebab-akibat",
+   "why_a": "",
+   "why_b": "Tanah liat tidak disebut di paragraf 4.",
+   "why_c": "Pengajaran gratis tidak disebut.",
+   "why_d": "Hukum yang ditegakkan adalah akibat, bukan sebab."
+  },
+  {
+   "type": "question",
+   "id": "M-R-02-10",
+   "paket": "Modul",
+   "modul": "R-02",
+   "part": "R",
+   "group": "M-R-02-G",
+   "title": "",
+   "content": "",
+   "question": "It can be inferred from the passage that before the alphabet, reading and writing were",
+   "a": "taught in every home",
+   "b": "limited to a small group of specialists",
+   "c": "forbidden by law",
+   "d": "used only for counting",
+   "answer": "B",
+   "explanation": "Setelah alfabet, literasi \"no longer limited to a small group of trained professionals\", artinya sebelumnya terbatas.",
+   "fix": "",
+   "concept": "Inferensi",
+   "why_a": "Kebalikannya.",
+   "why_b": "",
+   "why_c": "Larangan tidak disebut.",
+   "why_d": "Cuneiform sudah dipakai untuk hukum, surat, dan cerita."
   }
  ]
 }

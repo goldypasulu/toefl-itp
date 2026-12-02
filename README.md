@@ -99,7 +99,12 @@ window.TOEFL_CONFIG = { dataUrl: ["data/bank-soal.json", "data/paket-2.csv"] };
 Modul terpisah dari paket tryout, supaya soal tryout tetap belum pernah dilihat. Isi file:
 
 - `sections`: judul section dan nama kelompok Structure (A–D).
-- `modules`: daftar topik. Tiap topik punya `id` (misalnya `S-06`, `L-04`, `R-01`), `sec`, `no`, `group` (khusus Structure), `title`, `desc`, `n` (jumlah soal yang direncanakan), dan `materi`. Materi ditulis dengan Markdown sederhana: `## judul`, `- daftar`, `> contoh`, `**tebal**`, `*miring*`, `` `kode` ``, dan tabel `| a | b |`.
+- `modules`: daftar topik. Tiap topik punya `id` (misalnya `S-06`, `L-04`, `R-01`), `sec`, `no`, `group` (khusus Structure), `title`, `sub` (subjudul, misalnya judul bahasa Inggris), `desc` (baris singkat di daftar), `goal` (tujuan belajar), `n` (jumlah soal yang direncanakan), lalu isi materinya:
+  - `lessons`: kartu materi bernomor. Tiap kartu berisi `title`, `body`, dan opsional `sentence`, `examples` (daftar baris contoh), serta `tips`.
+  - `sentence`: contoh kalimat beranotasi. Beri awalan pada kata: `S:` subject, `V:` verb, `C:` connector, `X:` bukan S/V. Contoh: `The S:farmer V:sells fresh vegetables X:every X:Saturday.`
+  - `strategies` (untuk Reading): kartu "Ketika soalnya bertanya…" berisi `ask` (pola pertanyaan) dan `tip`.
+  - `vocab`: kosakata penting, berupa daftar pasangan `["kata", "arti"]`.
+  - Teks `body`, `tip`, dan `tips` mendukung Markdown sederhana: `**tebal**`, `*miring*`, `` `kode` ``, daftar `- `, dan tabel `| a | b |`.
 - `items`: soal dengan kolom yang sama seperti bank soal, ditambah kolom `modul` berisi id topiknya.
 
 Topik tanpa soal tampil dengan status "Segera". Audio listening untuk modul ikut dibuat oleh `tools/generate_audio.py` dan GitHub Actions. Progres disimpan di browser (localStorage). Hasil latihan modul tidak dihitung ke prediksi skor, karena soalnya fokus satu topik.
