@@ -283,6 +283,16 @@ function parseScript(text) {
   });
   return out;
 }
+// Bacaan: paragraf dipisah baris kosong. Jika satu paragraf berisi beberapa baris, tiap baris diberi
+// nomor yang berlanjut antar paragraf (untuk soal "line 3" / "Lines 14-15"); jika tidak, nomor paragraf.
+function passageHTML(content) {
+  const paras = String(content).trim().split(/\n\s*\n/).map(p => p.trim().split(/\r?\n/));
+  const lined = paras.some(p => p.length > 1);
+  let n = 0;
+  return paras.map((p, i) => lined
+    ? `<p class="lined">${p.map(l => `<span data-n="${++n}">${esc(l)} </span>`).join('')}</p>`
+    : `<p data-n="${i + 1}">${esc(p[0])}</p>`).join('');
+}
 const transcriptHTML = text => parseScript(text).map(s => `<b>${ROLE[s.role]}:</b> ${esc(s.text)}`).join('\n');
 
 /* ---------- modal & util ---------- */
@@ -404,6 +414,7 @@ function vPractice() {
       ${next ? `<button class="btn pri lnext" data-mod="${esc(next.id)}"><span>Lanjutkan</span><small>${esc(modLabel(next))} · ${esc(next.title)}</small></button>` : ''}
     </div>` : ''}
   </section>
+  ${weakHTML()}
   ${total ? tabs : ''}`;
   if (tab !== 'bebas' && total) {
     const list = ofSec(tab), groups = (MOD.sec[tab] && MOD.sec[tab].groups) || {};
@@ -422,7 +433,23 @@ function vPractice() {
   }
   vFree(head);
 }
+// Pintasan latihan untuk tiga bagian yang paling perlu diasah; soal diambil dari paket "Fokus".
+const WEAK = [['LB', 'Listening Part B'], ['S', 'Structure'], ['W', 'Written Expression']];
+const weakUnits = part => pakets().filter(p => /^fokus/i.test(p)).flatMap(p => unitsOf(part, p));
+function weakHTML() {
+  const tiles = WEAK.map(([p, name]) => {
+    const n = weakUnits(p).flat().length;
+    return n ? `<button class="tile" data-weak="${p}"><b>${name}</b><span>${p === 'LB' ? '2 percakapan acak' : '10 soal acak'}, langsung dibahas.</span><span class="tag">${n} soal</span></button>` : '';
+  }).join('');
+  return tiles ? `<h2 style="margin-top:22px">Latih titik lemah</h2><div class="grid" style="margin-bottom:22px">${tiles}</div>` : '';
+}
+function startWeak(part) {
+  const pick = []; let c = 0;
+  for (const u of shuffle(weakUnits(part))) { if (c >= (part === 'LB' ? 8 : 10)) break; pick.push(u); c += u.length; }
+  startSession({ mode: 'latihan', title: 'Titik lemah · ' + PARTS[part].name, items: pick.flat(), reveal: 'instant', paket: 'Fokus' });
+}
 function bindLearn() {
+  $$('[data-weak]').forEach(b => b.onclick = () => startWeak(b.dataset.weak));
   $$('[data-tab]').forEach(b => b.onclick = () => { store.set('ltab', b.dataset.tab); vPractice(); });
   $$('[data-mod]').forEach(b => b.onclick = () => go('modul-' + b.dataset.mod));
 }
@@ -517,7 +544,7 @@ function vFree(head) {
 
 /* ---------- Tryout ---------- */
 function vTryout() {
-  const pk = pakets();
+  const pk = pakets().filter(p => !/^fokus/i.test(p)); // paket Fokus khusus latihan, bukan simulasi ujian
   const st = Object.assign({ paket: pk[0] || '', realistic: true }, store.get('tset', {}));
   if (!pk.includes(st.paket)) st.paket = pk[0] || '';
   const count = (p, sec) => SECS[sec].parts.reduce((a, x) => a + qsOf(x, p).length, 0);
@@ -667,11 +694,11 @@ function explHTML(q, userAns) {
   const others = 'ABCD'.split('').filter(k => k !== q.answer && k !== userAns && why(k));
   return `<div class="expl">
     <p class="vline">${right ? '<span class="verdict-ok">Benar</span>' : userAns ? '<span class="verdict-bad">Belum tepat</span>' : '<span class="verdict-bad">Tidak dijawab</span>'} — jawabannya <b>${q.answer}</b>${q.part === 'W' ? '' : optTxt(q.answer)}</p>
-    ${q.expl ? `<p>${esc(q.expl)}</p>` : '<p class="muted">Belum ada pembahasan untuk soal ini.</p>'}
+    ${q.expl ? md(q.expl) : '<p class="muted">Belum ada pembahasan untuk soal ini.</p>'}
     ${q.fix ? `<p><b>Perbaikan:</b> ${esc(q.fix)}</p>` : ''}
-    ${userAns && !right && why(userAns) ? `<p class="whybad"><b>Mengapa ${userAns} salah:</b> ${esc(why(userAns))}</p>` : ''}
-    ${others.length ? `<details class="others"><summary>${userAns && !right ? 'Mengapa pilihan lain juga salah' : 'Mengapa pilihan lain salah'}</summary>${others.map(k => `<p><b>${k}</b>${q.part === 'W' ? optTxt(k) : ''}: ${esc(why(k))}</p>`).join('')}</details>` : ''}
-    ${q.concept ? `<p class="concept"><b>Konsep:</b> ${esc(q.concept)}</p>` : ''}
+    ${userAns && !right && why(userAns) ? `<p class="whybad"><b>Mengapa ${userAns} salah:</b> ${inlineMd(why(userAns))}</p>` : ''}
+    ${others.length ? `<details class="others"><summary>${userAns && !right ? 'Mengapa pilihan lain juga salah' : 'Mengapa pilihan lain salah'}</summary>${others.map(k => `<p><b>${k}</b>${q.part === 'W' ? optTxt(k) : ''}: ${inlineMd(why(k))}</p>`).join('')}</details>` : ''}
+    ${q.concept ? `<p class="concept"><b>Konsep:</b> ${inlineMd(q.concept)}</p>` : ''}
   </div>`;
 }
 function vSession() {
@@ -716,7 +743,7 @@ function vSession() {
   const body = hideBody ? '' : qBodyHTML(q, reveal, userAns) + (reveal ? explHTML(q, userAns) : '');
   const palette = !hideBody && ((S.mode === 'tryout' && !S.listenLock) || (S.mode === 'latihan' && S.reveal === 'end'))
     ? `<div class="palette" aria-label="Nomor soal">${S.items.map((x, i) => `<button data-j="${i}" class="${S.ans[x.id] ? 'done' : ''} ${i === S.i ? 'cur' : ''} ${S.flag[x.id] ? 'flag' : ''}" aria-label="Soal ${i + 1}">${i + 1}</button>`).join('')}</div>` : '';
-  const passage = q.part === 'R' && g ? `<div class="passage" aria-label="Bacaan"><p class="qlabel">${esc(g.title)}</p>${g.content.split(/\n\s*\n/).map((p, i) => `<p data-n="${i + 1}">${esc(p)}</p>`).join('')}</div>` : '';
+  const passage = q.part === 'R' && g ? `<div class="passage" aria-label="Bacaan"><p class="qlabel">${esc(g.title)}</p>${passageHTML(g.content)}</div>` : '';
   app.innerHTML = `
   <div class="bar">
     <b>${esc(S.title)}</b>
@@ -859,7 +886,7 @@ function renderReview(items, ans) {
     if (RFILTER === 'benar' && !ok) return;
     const g = q.group ? BANK.groups[q.group] : null;
     if (g && g.id !== lastG) {
-      html += `<details class="rv"><summary>${esc(g.title)} · ${q.part === 'R' ? 'lihat bacaan' : 'lihat transkrip'}</summary>${q.part === 'R' ? g.content.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('') : `${canAudio() ? `<button class="btn ghost" data-play-g="${esc(g.id)}" style="margin:8px 0">Putar audio</button>` : ''}<div class="transcript">${transcriptHTML(g.content)}</div>`}</details>`;
+      html += `<details class="rv"><summary>${esc(g.title)} · ${q.part === 'R' ? 'lihat bacaan' : 'lihat transkrip'}</summary>${q.part === 'R' ? `<div class="passage">${passageHTML(g.content)}</div>` : `${canAudio() ? `<button class="btn ghost" data-play-g="${esc(g.id)}" style="margin:8px 0">Putar audio</button>` : ''}<div class="transcript">${transcriptHTML(g.content)}</div>`}</details>`;
     }
     lastG = g ? g.id : null;
     const qtext = q.part === 'W' ? `<div class="we">${esc(q.question).replace(/\{([A-D])\|([^}]*)\}/g, '<u>$2</u><sup>$1</sup>')}</div>` : `<div>${esc(q.question).replace(/_{2,}/g, '_____')}</div>`;
@@ -908,7 +935,7 @@ function vBank() {
   <h1>Bank soal</h1>
   <p class="lead">Soal bisa diganti kapan saja tanpa mengubah kode: lewat Google Sheets, file CSV/JSON, atau file di repo GitHub.</p>
   <div class="card" style="margin-top:18px">
-    <div class="row between"><div><b>Sumber aktif:</b> ${esc(BANK.source || '–')}<div class="small muted">${BANK.at ? 'Dimuat ' + fmtDate(BANK.at) : ''} · ${bankQs().length} soal, ${Object.keys(BANK.groups).filter(k => !BANK.groups[k].modul).length} percakapan/bacaan</div></div>
+    <div class="row between"><div><b>Bank soal aktif</b><div class="small muted">${BANK.at ? 'Dimuat ' + fmtDate(BANK.at) : ''} · ${bankQs().length} soal, ${Object.keys(BANK.groups).filter(k => !BANK.groups[k].modul).length} percakapan/bacaan</div></div>
     ${custom ? '<button class="btn ghost" id="rst">Kembali ke bank bawaan</button>' : ''}</div>
     <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Paket</th>${PORDER.map(p => `<th class="num">${p}</th>`).join('')}<th class="num">Total</th></tr></thead><tbody>
       ${pk.map(p => `<tr><td>${esc(p)}</td>${PORDER.map(x => `<td class="num">${cnt(p, x)}</td>`).join('')}<td class="num"><b>${BANK.qs.filter(q => q.paket === p).length}</b></td></tr>`).join('')}
@@ -982,11 +1009,11 @@ const GUIDE = `
 <tr><td><code>part</code></td><td><code>LA</code>, <code>LB</code>, <code>LC</code>, <code>S</code>, <code>W</code>, atau <code>R</code>.</td></tr>
 <tr><td><code>group</code></td><td>Untuk soal Part B/C/Reading: ID baris <code>group</code> yang menjadi induknya.</td></tr>
 <tr><td><code>title</code></td><td>Judul percakapan/bacaan (baris group).</td></tr>
-<tr><td><code>content</code></td><td>Naskah audio atau teks bacaan. Naskah audio ditulis per baris dengan awalan <code>M:</code> (pria), <code>W:</code> (wanita), atau <code>N:</code> (narator). Pisahkan paragraf bacaan dengan baris kosong. Untuk Part A, naskah ditaruh di baris soal.</td></tr>
+<tr><td><code>content</code></td><td>Naskah audio atau teks bacaan. Naskah audio ditulis per baris dengan awalan <code>M:</code> (pria), <code>W:</code> (wanita), atau <code>N:</code> (narator). Pisahkan paragraf bacaan dengan baris kosong. Jika soal merujuk nomor baris, tulis bacaan per baris (satu enter per baris) dan nomor baris muncul otomatis. Untuk Part A, naskah ditaruh di baris soal.</td></tr>
 <tr><td><code>question</code></td><td>Pertanyaan. Structure: tulis rumpang sebagai <code>____</code>. Written Expression: tandai 4 bagian bergaris dengan <code>{A|teks}</code> sampai <code>{D|teks}</code>; kolom a-d boleh kosong.</td></tr>
 <tr><td><code>a</code> <code>b</code> <code>c</code> <code>d</code></td><td>Pilihan jawaban.</td></tr>
 <tr><td><code>answer</code></td><td>Kunci: A, B, C, atau D.</td></tr>
-<tr><td><code>explanation</code></td><td>Pembahasan: mengapa kunci jawaban benar.</td></tr>
+<tr><td><code>explanation</code></td><td>Pembahasan: mengapa kunci jawaban benar. Mendukung Markdown sederhana: <code>**tebal**</code>, <code>*miring*</code>, daftar <code>- </code>, kutipan <code>&gt; </code>.</td></tr>
 <tr><td><code>fix</code></td><td>Opsional. Perbaikan bagian yang salah (Written Expression), misalnya <code>student</code>.</td></tr>
 <tr><td><code>why_a</code> … <code>why_d</code></td><td>Opsional. Mengapa pilihan itu salah. Yang muncul adalah alasan untuk jawaban yang dipilih pengguna. Kolom untuk kunci jawaban dikosongkan.</td></tr>
 <tr><td><code>concept</code></td><td>Opsional. Konsep atau pola yang diuji, misalnya <code>Determiner + noun tunggal</code>.</td></tr>

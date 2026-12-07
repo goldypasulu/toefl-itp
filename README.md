@@ -4,13 +4,14 @@ Aplikasi web statis untuk persiapan TOEFL ITP: latihan per section dengan pembah
 
 ## Fitur
 
-- **Belajar dulu sebelum tes**: 64 topik (29 modul Structure, 15 unit Listening, 20 bacaan Reading). Tiap topik berisi materi lalu latihan yang langsung dibahas, dengan progres dan skor per topik. Saat ini materi dan soal tersedia untuk Structure modul 1–5 dan Listening unit 1–3; topik lain berstatus "Segera".
+- **Belajar dulu sebelum tes**: 64 topik (29 modul Structure, 15 unit Listening, 20 bacaan Reading). Tiap topik berisi materi lalu latihan yang langsung dibahas, dengan progres dan skor per topik. Semua 64 topik sudah berisi materi dan soal.
+- **Latih titik lemah**: pintasan di halaman Latihan untuk Listening Part B, Structure, dan Written Expression, memakai 100 soal paket `Fokus 1`. Paket yang namanya diawali `Fokus` hanya untuk latihan dan tidak muncul di Full tryout.
 - **Latihan bebas per section**: Listening Part A/B/C, Structure, Written Expression, dan Reading dari paket tryout. Pembahasan bisa muncul langsung setelah menjawab atau di akhir latihan.
 - **Full tryout**: 3 section berurutan (Listening ± 35 menit, Structure 25 menit, Reading 55 menit). Audio listening diputar sekali dengan mode lanjut otomatis seperti ujian asli.
 - **Pembahasan** untuk setiap soal, lengkap dengan transkrip listening dan bacaan.
 - **Prediksi skor** (310-677) dari rata-rata tiga hasil terakhir tiap section, memakai tabel konversi ITP yang umum dipakai buku persiapan. Ini perkiraan, bukan skor resmi.
 - **Audio listening natural**: rekaman MP3 dari TTS neural (Kokoro open source, Microsoft Neural, atau Google Cloud) dibuat sekali lalu di-hosting gratis bersama situs. Tidak ada suara robot browser. Kecepatan bisa diatur.
-- **Bank soal dinamis**: Google Sheets, file CSV/JSON, atau file di repo. Bank bawaan berisi 1 paket lengkap (140 soal orisinal).
+- **Bank soal dinamis**: Google Sheets, file CSV/JSON, atau file di repo. Bank bawaan berisi 1 paket tryout lengkap (140 soal orisinal) dan paket latihan `Fokus 1` (100 soal).
 - Riwayat bisa diklik untuk membuka jawaban dan pembahasan sesi itu. Riwayat dan pengaturan tersimpan di browser (localStorage), tidak dikirim ke mana pun.
 
 ## Hosting gratis (GitHub Pages + GitHub Actions)
@@ -119,11 +120,11 @@ Topik tanpa soal tampil dengan status "Segera". Audio listening untuk modul ikut
 | `part` | `LA`, `LB`, `LC` (Listening Part A/B/C), `S` (Structure), `W` (Written Expression), `R` (Reading) |
 | `group` | Untuk soal Part B/C/Reading: ID baris `group` induknya |
 | `title` | Judul percakapan/bacaan (baris group) |
-| `content` | Naskah audio atau teks bacaan. Naskah per baris dengan awalan `M:` pria, `W:` wanita, `N:` narator. Paragraf bacaan dipisah baris kosong. Untuk Part A, naskah ada di baris soal |
+| `content` | Naskah audio atau teks bacaan. Naskah per baris dengan awalan `M:` pria, `W:` wanita, `N:` narator. Paragraf bacaan dipisah baris kosong; jika bacaan ditulis per baris (satu enter per baris), nomor baris muncul otomatis. Untuk Part A, naskah ada di baris soal |
 | `question` | Pertanyaan. Structure: rumpang ditulis `____`. Written Expression: tandai 4 bagian bergaris dengan `{A|teks}` … `{D|teks}`, kolom a-d boleh kosong |
 | `a` `b` `c` `d` | Pilihan jawaban |
 | `answer` | Kunci: A, B, C, atau D |
-| `explanation` | Pembahasan: mengapa kunci jawaban benar |
+| `explanation` | Pembahasan: mengapa kunci jawaban benar. Mendukung Markdown sederhana (`**tebal**`, `*miring*`, daftar `- `, kutipan `> `) |
 | `fix` | Opsional. Perbaikan bagian yang salah (Written Expression), misalnya `student` |
 | `why_a` … `why_d` | Opsional. Mengapa pilihan itu salah. Pengguna melihat alasan untuk pilihan yang ia jawab, pilihan lain bisa dibuka. Kolom kunci jawaban dikosongkan |
 | `concept` | Opsional. Konsep yang diuji, misalnya `Determiner + noun tunggal` |
