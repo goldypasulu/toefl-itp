@@ -12,7 +12,7 @@
 // audioUrl: folder audio listening natural hasil tools/generate_audio.py (default "audio/").
 // Kalimat yang belum punya rekaman otomatis memakai suara browser. Isi "" untuk mematikan.
 window.TOEFL_CONFIG = {
-  dataUrl: "data/bank-soal.json",
+  dataUrl: ["data/bank-soal.json", "data/paket-prediction-1.json"],
   modulUrl: "data/modul.json",
   audioUrl: "audio/"
 };
